@@ -10,6 +10,7 @@ functional fake ``tk`` widgets and the ``gate`` fixture live in
 
 from __future__ import annotations
 
+import sys
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
@@ -28,7 +29,7 @@ from diet_guard._gatelock import (
 )
 from diet_guard._gatelock_core import _safe_float
 from diet_guard._gatelock_nutrition import _format_preview
-from diet_guard._gatelock_support import wait_for_display
+from diet_guard._gatelock_support import display_error_types, wait_for_display
 from diet_guard.tests.conftest import (
     _FakeTclError,
     _nutrition,
@@ -231,3 +232,13 @@ class TestDisplayReadiness:
         with patch.object(_gatelock_support, "_display_is_ready", return_value=False):
             assert wait_for_display(sleep=sleep, monotonic=monotonic) is False
         sleep.assert_not_called()
+
+    def test_display_error_types_is_python_xlib_display_error(self) -> None:
+        """With python-xlib installed the guard matches its DisplayError."""
+        xlib_error = pytest.importorskip("Xlib.error")
+        assert display_error_types() == (xlib_error.DisplayError,)
+
+    def test_display_error_types_empty_without_python_xlib(self) -> None:
+        """Without python-xlib nothing can raise it, so the guard matches nothing."""
+        with patch.dict(sys.modules, {"Xlib": None, "Xlib.error": None}):
+            assert display_error_types() == ()

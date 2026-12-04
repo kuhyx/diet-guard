@@ -9,16 +9,19 @@ just the thin CLI glue, same as ``_cli_sync.py`` is for ``sync``.
 from __future__ import annotations
 
 from importlib import import_module
+import logging
 import sys
 from typing import TYPE_CHECKING
 
 from diet_guard._gate import gate_is_due
 from diet_guard._gatelock_lockfile import acquire_gate_lock, release_gate_lock
-from diet_guard._gatelock_support import wait_for_display
+from diet_guard._gatelock_support import display_error_types, wait_for_display
 from diet_guard._sync_events import publish_after_log
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+_logger = logging.getLogger(__name__)
 
 # Names resolved lazily below. Importing ``_gatelock`` eagerly costs ~120ms:
 # it reaches ``_resolve`` -> ``_estimator_off`` -> ``requests`` (~78ms) on top
@@ -133,7 +136,24 @@ def cmd_gate(emit: Callable[[str], None], *, check: bool, demo: bool) -> int:
         # Via the module object, not a bare name: ``MealGate`` is resolved by
         # the lazy ``__getattr__`` above, and a test's ``patch.object`` sets a
         # real module attribute that must win over it.
-        sys.modules[__name__].MealGate(demo_mode=demo).run()
+        #
+        # Only the window build is guarded. Building it opens a python-xlib
+        # connection (gatelock's RandR enumeration) that the gatelock backend
+        # does not catch, so an X server that drops between the Tk probe above
+        # and this line raises ``DisplayConnectionError``. Treat that like the
+        # not-ready case: end now, with the lock released by ``finally``, and let
+        # the next timer tick retry. No retry loop here, so the failure path ends
+        # within a second.
+        try:
+            gate = sys.modules[__name__].MealGate(demo_mode=demo)
+        except display_error_types() as exc:
+            _logger.warning("X display dropped while building the gate: %s", exc)
+            emit(
+                "display dropped while opening the gate; "
+                "will retry on the next timer tick."
+            )
+            return 0
+        gate.run()
     finally:
         release_gate_lock(handle)
     # Publish only once ``run()`` has returned -- i.e. the mainloop has ended and

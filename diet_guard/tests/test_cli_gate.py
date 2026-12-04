@@ -7,6 +7,8 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from diet_guard import _cli_gate
 from diet_guard._cli_gate import _should_lock, cmd_gate
 from diet_guard._estimator import Nutrition
@@ -151,6 +153,24 @@ class TestCmdGate:
             assert cmd_gate(lines.append, check=False, demo=False) == 0
         factory.assert_not_called()
         assert "display not ready" in lines[0]
+
+    def test_display_dropped_while_building_defers_without_crash(self) -> None:
+        """X dropping inside the window build ends the gate cleanly, lock freed."""
+        xlib_error = pytest.importorskip("Xlib.error")
+        lines: list[str] = []
+        release = MagicMock()
+        dropped = xlib_error.DisplayConnectionError(":0", "Connection refused")
+        with (
+            patch.object(_cli_gate, "gate_is_due", return_value=True),
+            _no_sync(),
+            patch.object(_cli_gate, "acquire_gate_lock", return_value=MagicMock()),
+            patch.object(_cli_gate, "release_gate_lock", release),
+            patch.object(_cli_gate, "wait_for_display", return_value=True),
+            patch.object(_cli_gate, "MealGate", side_effect=dropped),
+        ):
+            assert cmd_gate(lines.append, check=False, demo=False) == 0
+        release.assert_called_once()
+        assert "display dropped while opening the gate" in lines[0]
 
 
 class TestShouldLock:

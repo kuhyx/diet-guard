@@ -14,6 +14,7 @@ tick retries, instead of crashing.
 
 from __future__ import annotations
 
+import importlib
 import logging
 import time
 import tkinter as tk
@@ -42,6 +43,30 @@ def _display_is_ready() -> bool:
         return False
     probe.destroy()
     return True
+
+
+def display_error_types() -> tuple[type[BaseException], ...]:
+    """Return the python-xlib exception classes that mean "X went away".
+
+    ``gatelock`` opens a python-xlib connection while it builds the lock window
+    (RandR output enumeration). When the X server refuses or drops that
+    connection, python-xlib raises ``Xlib.error.DisplayConnectionError``, which
+    derives from ``Exception`` and not ``OSError``, so the gatelock backend does
+    not catch it and it escapes as an uncaught error. The caller catches this
+    tuple around the window build and treats it as "display not ready".
+
+    python-xlib is optional, so it is imported on demand. Without it nothing can
+    raise these errors and the tuple is empty, which an ``except`` clause matches
+    against nothing.
+
+    Returns:
+        ``(Xlib.error.DisplayError,)`` when python-xlib is importable, else ``()``.
+    """
+    try:
+        xerror = importlib.import_module("Xlib.error")
+    except ImportError:
+        return ()
+    return (xerror.DisplayError,)
 
 
 def wait_for_display(

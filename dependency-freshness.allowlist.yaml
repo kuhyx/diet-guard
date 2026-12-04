@@ -2,4 +2,16 @@
 # entries are predicates: they clear themselves when the blocker moves, so
 # they carry no `expires`; everything else is discretionary and expires.
 
-exceptions: []
+exceptions:
+  - ecosystem: pub
+    package: material_ui
+    pinned: "1.11.1"
+    latest_known: "1.12.0"
+    reason: >-
+      github_device_auth 0.5.1 (kuhyx/utils, its latest tag) pins material_ui
+      1.11.1 exactly, and sync_settings_ui 0.8.6 pins the same. pub cannot
+      resolve material_ui 1.12.0 alongside them ("diet_guard_app depends on
+      github_device_auth from git which depends on material_ui 1.11.1"). The
+      fix is a github_device_auth release in kuhyx/utils, which is outside this
+      repo. Clears itself once github_device_auth moves off 0.5.1.
+    blocked_by: "transitive:github_device_auth@0.5.1"
