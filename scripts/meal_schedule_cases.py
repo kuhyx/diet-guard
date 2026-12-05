@@ -73,7 +73,21 @@ SATISFIED: list[tuple[str, Triple, list[int]]] = [
     ("empty input satisfies nothing", DEFAULT, []),
     # Logged 07:00 and 10:00 under 07:00-19:00 x5, then the schedule moved.
     ("old 07:00/10:00 meals after moving to 07:15", (435, 1140, 5), [420, 600]),
-    ("two meals snap onto one slot", DEFAULT, [480, 540]),
+    ("a double breakfast satisfies only that slot", DEFAULT, [480, 480]),
+    ("two distinct minutes near one slot claim two slots", DEFAULT, [480, 540]),
+    # 2026-12-05: catering logged 10:30/13:00/15:15/17:45/20:00, then the
+    # window moved to 12:00-20:00 x5; 10:30 and 13:00 both snapped to 12:00.
+    (
+        "meals refill the slots after the window moves",
+        (12 * H, 20 * H, 5),
+        [630, 780, 915, 1065, 1200],
+    ),
+    (
+        "more distinct minutes than slots fill every slot",
+        DEFAULT,
+        [420, 480, 700, 960, 1000, 1300],
+    ),
+    ("a lone dinner stays at dinner", DEFAULT, [1200]),
     ("legacy hour entries under five meals", (8 * H, 20 * H, 5), [480, 720]),
     ("exact halfway goes to the earlier slot", DEFAULT, [600, 840]),
     ("out-of-window minutes clamp to the ends", DEFAULT, [0, 1439]),

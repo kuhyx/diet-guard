@@ -17,7 +17,7 @@ older build reads only that field.  So the wire rule is additive:
 ignores is the cross-device split brain the shared fixture exists to catch.
 
 KEEP IN SYNC WITH ``app/lib/models/slot.dart`` (``slotFields``,
-``entrySlotMinute``); ``tests/fixtures/meal_schedule_vectors.json`` gates both.
+``entrySlotMinute``); ``tests/fixtures/meal_schedule_vectors/`` gates both.
 """
 
 from __future__ import annotations
@@ -72,8 +72,8 @@ def entry_slot_minute(entry: Mapping[str, object]) -> int | None:
     Returns:
         ``entry["slot_min"]`` if it is an int, else ``entry["slot"] * 60`` if
         that is an int, else None.  Values are not range-checked: an entry is
-        reported as written, and :func:`diet_guard._slots.nearest_slot` maps
-        anything onto a real slot.
+        reported as written, and :func:`diet_guard._slots.satisfied_slots`
+        maps anything onto a real slot.
     """
     slot_min = entry.get("slot_min")
     if is_wire_int(slot_min):
@@ -90,7 +90,8 @@ def satisfied_by_entries(
     """Return the slots of ``schedule`` that ``entries`` satisfy.
 
     The one composition every "is this slot logged?" site goes through: read
-    each entry's recorded minute, then snap it to its nearest slot.  Routing
+    each entry's recorded minute, then assign the minutes to slots one-to-one
+    (:func:`diet_guard._slots.satisfied_slots`).  Routing
     every site through here is what keeps the gate, the CLI, MCP and the
     catering import from disagreeing about one entry after a schedule edit --
     an exact-match site would re-nag for a meal another site counts.

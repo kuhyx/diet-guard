@@ -201,10 +201,22 @@ void main() {
     });
 
     test('snaps an off-slot minute to the nearest slot', () async {
-      // 07:30 under the default 08/12/16/20 schedule satisfies 08:00, and
-      // two meals snapping onto one slot satisfy only that slot.
+      // 07:30 under the default 08/12/16/20 schedule satisfies 08:00.
+      await LogStorageService.instance.logMeal('a', _manual, slotMinute: 450);
+      expect(await LogStorageService.instance.loggedSlotsToday(), {480});
+    });
+
+    test('two old-schedule meals near one slot fill two slots', () async {
+      // Each distinct recorded minute claims its own slot (one-to-one), so
+      // meals logged before the window moved do not re-open a checkpoint.
       await LogStorageService.instance.logMeal('a', _manual, slotMinute: 450);
       await LogStorageService.instance.logMeal('b', _manual, slotMinute: 500);
+      expect(await LogStorageService.instance.loggedSlotsToday(), {480, 720});
+    });
+
+    test('two meals for the same slot satisfy only that slot', () async {
+      await LogStorageService.instance.logMeal('a', _manual, slotMinute: 480);
+      await LogStorageService.instance.logMeal('b', _manual, slotMinute: 480);
       expect(await LogStorageService.instance.loggedSlotsToday(), {480});
     });
   });

@@ -1,0 +1,13 @@
+[
+{"entry_minutes": [], "name": "empty input satisfies nothing", "satisfied": [], "schedule": [480, 1200, 4]},
+{"entry_minutes": [420, 600], "name": "old 07:00/10:00 meals after moving to 07:15", "satisfied": [435, 615], "schedule": [435, 1140, 5]},
+{"entry_minutes": [480, 480], "name": "a double breakfast satisfies only that slot", "satisfied": [480], "schedule": [480, 1200, 4]},
+{"entry_minutes": [480, 540], "name": "two distinct minutes near one slot claim two slots", "satisfied": [480, 720], "schedule": [480, 1200, 4]},
+{"entry_minutes": [630, 780, 915, 1065, 1200], "name": "meals refill the slots after the window moves", "satisfied": [720, 840, 960, 1080, 1200], "schedule": [720, 1200, 5]},
+{"entry_minutes": [420, 480, 700, 960, 1000, 1300], "name": "more distinct minutes than slots fill every slot", "satisfied": [480, 720, 960, 1200], "schedule": [480, 1200, 4]},
+{"entry_minutes": [1200], "name": "a lone dinner stays at dinner", "satisfied": [1200], "schedule": [480, 1200, 4]},
+{"entry_minutes": [480, 720], "name": "legacy hour entries under five meals", "satisfied": [480, 660], "schedule": [480, 1200, 5]},
+{"entry_minutes": [600, 840], "name": "exact halfway goes to the earlier slot", "satisfied": [480, 720], "schedule": [480, 1200, 4]},
+{"entry_minutes": [0, 1439], "name": "out-of-window minutes clamp to the ends", "satisfied": [480, 1200], "schedule": [480, 1200, 4]},
+{"entry_minutes": [480, 720, 960, 1200], "name": "every slot exactly", "satisfied": [480, 720, 960, 1200], "schedule": [480, 1200, 4]}
+]

@@ -1,7 +1,8 @@
 """The Python half of the cross-language meal-slot parity gate.
 
 ``app/test/models/meal_schedule_vectors_test.dart`` asserts the *same*
-expectations against the *same* ``tests/fixtures/meal_schedule_vectors.json``.
+expectations against the *same* ``tests/fixtures/meal_schedule_vectors/``
+(one ``<section>.json`` per section).
 Two independently written suites from the same prose is not a gate -- one
 shared input with one shared expected result is: a device that derives a slot
 its peer never offers has a checkpoint that can never be satisfied, i.e. a
@@ -34,17 +35,19 @@ from diet_guard._slots import (
     within_enforcement_window,
 )
 
-FIXTURE = (
-    Path(__file__).resolve().parents[2] / "tests/fixtures/meal_schedule_vectors.json"
+FIXTURE_DIR = (
+    Path(__file__).resolve().parents[2] / "tests/fixtures/meal_schedule_vectors"
 )
 
 
 @pytest.fixture(name="vectors", scope="module")
 def _vectors() -> dict[str, Any]:
     """The shared fixture.  ``Any``: decoded JSON whose shape is the contract."""
-    with FIXTURE.open(encoding="utf-8") as handle:
-        data: dict[str, Any] = json.load(handle)
-        return data
+    data: dict[str, Any] = {}
+    for path in sorted(FIXTURE_DIR.glob("*.json")):
+        with path.open(encoding="utf-8") as handle:
+            data[path.stem] = json.load(handle)
+    return data
 
 
 def _schedule(row: list[int]) -> MealSchedule:
@@ -57,9 +60,26 @@ def _at(minute: int) -> datetime:
     return datetime(2026, 1, 1, minute // 60, minute % 60, tzinfo=UTC)
 
 
+#: Every section the builder writes; a missing file fails by name, up front.
+_SECTIONS = (
+    "entry_slot_minute",
+    "labels",
+    "missing",
+    "nearest",
+    "satisfied",
+    "schedule_wire_decode",
+    "schedules",
+    "slot_fields",
+    "time_edges",
+)
+
+
 def test_fixture_is_present() -> None:
     """A relocation fails here with a clear reason, not as a KeyError later."""
-    assert FIXTURE.is_file(), f"shared parity fixture missing at {FIXTURE}"
+    assert FIXTURE_DIR.is_dir(), f"shared parity fixture missing at {FIXTURE_DIR}"
+    for section in _SECTIONS:
+        path = FIXTURE_DIR / f"{section}.json"
+        assert path.is_file(), f"fixture section missing at {path}"
 
 
 def test_schedules(vectors: dict[str, Any]) -> None:

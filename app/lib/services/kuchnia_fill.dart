@@ -28,8 +28,8 @@ const kuchniaSource = 'kuchnia wikinga';
 /// Keeps only the dishes whose slot has nothing logged in it today.
 ///
 /// [occupied] holds slot minutes *satisfied* today (see
-/// `LogStorageService.loggedSlotsToday`), i.e. entries already snapped to
-/// the nearest current slot -- not raw recorded minutes, or a meal logged
+/// `LogStorageService.loggedSlotsToday`), i.e. entries already assigned to
+/// the current slots -- not raw recorded minutes, or a meal logged
 /// under yesterday's schedule would leave its slot looking empty.
 ///
 /// Fills *empty* slots: a slot the user already logged something into keeps

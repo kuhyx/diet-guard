@@ -9,9 +9,10 @@
 /// decision.
 ///
 /// A slot is a *minute of day* (`0..1439`): 480, 720, 960, 1200 by default.
-/// A logged meal satisfies the slot nearest its recorded slot minute
-/// ([satisfiedSlots]), so an entry written under an older schedule still
-/// counts after the schedule moves -- nothing stored is ever rewritten.
+/// Logged meals are assigned to the day's slots one-to-one, each as near its
+/// recorded slot minute as the others allow ([satisfiedSlots]), so entries
+/// written under an older schedule still fill the slots after the eating
+/// window moves -- nothing stored is ever rewritten.
 ///
 /// `schedule` is a required argument on every function here, deliberately: it
 /// used to be read from module constants, and a default would let a call site
@@ -26,7 +27,7 @@
 /// off the hour, so whole-hour entries stay byte-identical to the pre-minute
 /// format and an older peer still reads an hour. Readers prefer an int
 /// `slot_min`, then `slot * 60`, else no slot. See [slotFields] and
-/// [entrySlotMinute]; `tests/fixtures/meal_schedule_vectors.json` gates both
+/// [entrySlotMinute]; `tests/fixtures/meal_schedule_vectors/` gates both
 /// languages.
 library;
 
@@ -113,11 +114,57 @@ int nearestSlot(int minute, MealSchedule schedule) {
 
 /// Returns the slots covered by meals recorded at [entryMinutes].
 ///
-/// Mirrors `_slots.satisfied_slots`. Many-to-one is intended: two meals
-/// snapping onto one slot satisfy only that slot.
-Set<int> satisfiedSlots(Iterable<int> entryMinutes, MealSchedule schedule) => {
-  for (final minute in entryMinutes) nearestSlot(minute, schedule),
-};
+/// Each *distinct* minute claims its own slot: one-to-one, covering as many
+/// slots as there are distinct minutes (or slots, if fewer), with the least
+/// total distance -- so meals logged before the eating window moved still
+/// fill the new slots. Identical minutes collapse first, so a double
+/// breakfast does not also clear lunch; an exact tie goes to the earlier slot.
+///
+/// Mirrors `_slots.satisfied_slots` step for step (same DP, same walk-back
+/// preference: match, skip the slot, skip the minute); see its docstring.
+Set<int> satisfiedSlots(Iterable<int> entryMinutes, MealSchedule schedule) {
+  final minutes = entryMinutes.toSet().toList()..sort();
+  final slots = daySlots(schedule);
+  final rows = minutes.length;
+  final cols = slots.length;
+  // best[i][j]: (matched, -distance) for minutes[i..] against slots[j..].
+  final best = List.generate(
+    rows + 1,
+    (_) => List<(int, int)>.filled(cols + 1, (0, 0)),
+  );
+  (int, int) matched(int i, int j) {
+    final (count, score) = best[i + 1][j + 1];
+    return (count + 1, score - (minutes[i] - slots[j]).abs());
+  }
+
+  for (var i = rows - 1; i >= 0; i--) {
+    for (var j = cols - 1; j >= 0; j--) {
+      best[i][j] = _better(
+        matched(i, j),
+        _better(best[i][j + 1], best[i + 1][j]),
+      );
+    }
+  }
+  final satisfied = <int>{};
+  var i = 0;
+  var j = 0;
+  while (i < rows && j < cols) {
+    if (matched(i, j) == best[i][j]) {
+      satisfied.add(slots[j]);
+      i++;
+      j++;
+    } else if (best[i][j + 1] == best[i][j]) {
+      j++;
+    } else {
+      i++;
+    }
+  }
+  return satisfied;
+}
+
+/// The larger of two `(matched, -distance)` scores, compared like a tuple.
+(int, int) _better((int, int) a, (int, int) b) =>
+    (a.$1 > b.$1 || (a.$1 == b.$1 && a.$2 >= b.$2)) ? a : b;
 
 /// Returns the entry fields that record [minute] as its slot.
 ///

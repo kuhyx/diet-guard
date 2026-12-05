@@ -1,0 +1,7 @@
+[
+{"logged": [480, 720], "minute": 780, "missing": [], "schedule": [480, 1200, 4]},
+{"logged": [480], "minute": 1020, "missing": [720, 960], "schedule": [480, 1200, 4]},
+{"logged": [], "minute": 1380, "missing": [], "schedule": [480, 1200, 4]},
+{"logged": [435], "minute": 615, "missing": [615], "schedule": [435, 1140, 5]},
+{"logged": [], "minute": 614, "missing": [435], "schedule": [435, 1140, 5]}
+]

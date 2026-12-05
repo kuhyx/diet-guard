@@ -14,10 +14,11 @@ enforcement window; an elapsed slot with no logged meal is what makes the gate
 fire.  How a log entry records its slot on the wire, and how the old
 hour-valued ``slot`` field is read back, lives in :mod:`diet_guard._slot_wire`.
 
-A logged meal satisfies the slot *nearest* its recorded slot minute
-(:func:`satisfied_slots`), not only an exact match.  That is how a meal logged
-under an old schedule (or an old hour-valued entry) still counts after the
-schedule moves by a few minutes -- nothing on disk is ever rewritten.
+Logged meals are *assigned* to the day's slots one-to-one, each as near its
+recorded slot minute as the others allow (:func:`satisfied_slots`), not only
+by exact match.  That is how meals logged under an old schedule (or old
+hour-valued entries) still fill the new slots after the eating window moves --
+nothing on disk is ever rewritten.
 
 ``schedule`` is a required argument on every function here, deliberately: it
 used to be read from module constants, and a default would let a call site that
@@ -29,7 +30,7 @@ Callers resolve the value at the impure edge, mirroring how
 :mod:`diet_guard._daystatus` takes an explicit budget schedule.
 
 KEEP IN SYNC WITH ``app/lib/models/slot.dart``; the shared vectors in
-``tests/fixtures/meal_schedule_vectors.json`` gate the two.
+``tests/fixtures/meal_schedule_vectors/`` gate the two.
 """
 
 from __future__ import annotations
@@ -176,13 +177,57 @@ def nearest_slot(minute: int, schedule: MealSchedule) -> int:
 def satisfied_slots(entry_minutes: Iterable[int], schedule: MealSchedule) -> set[int]:
     """Return the slots covered by meals recorded at ``entry_minutes``.
 
-    Each recorded slot minute satisfies its :func:`nearest_slot`.  Many-to-one
-    is intended: two meals snapping onto one slot satisfy only that slot, so a
-    double breakfast does not also clear lunch.  This is what lets an entry
-    written under an older schedule count toward today's nearest checkpoint
-    without rewriting it on disk.
+    Each *distinct* recorded slot minute claims its own slot: the assignment
+    is one-to-one, covers as many slots as there are distinct minutes (or
+    slots, if fewer), and among those minimises the total distance.  So after
+    the eating window moves, five meals logged under the old schedule still
+    fill five checkpoints instead of two of them snapping onto one slot and
+    re-opening another (kuhy, 2026-12-05: "logged meals do not get moved to
+    time slots").
+
+    Identical minutes collapse first, so a double breakfast logged for one
+    slot still does not also clear lunch.  When every minute's nearest slot is
+    distinct this is exactly :func:`nearest_slot` per minute.
+
+    The assignment is a DP over the sorted minutes and slots (an optimal 1-D
+    matching never crosses); ``best[i][j]`` is ``(matched, -distance)`` for
+    ``minutes[i:]`` against ``slots[j:]``.  The walk back prefers, in order,
+    matching, skipping the slot, skipping the minute -- so an exact tie still
+    goes to the earlier slot.  Integer-only and mirrored step for step by
+    ``satisfiedSlots`` in Dart; the shared vectors gate the two.
     """
-    return {nearest_slot(minute, schedule) for minute in entry_minutes}
+    minutes = sorted(set(entry_minutes))
+    slots = day_slots(schedule)
+    rows, cols = len(minutes), len(slots)
+    best = [[(0, 0)] * (cols + 1) for _ in range(rows + 1)]
+    for i in reversed(range(rows)):
+        for j in reversed(range(cols)):
+            best[i][j] = max(
+                _matched(best, minutes, slots, i, j), best[i][j + 1], best[i + 1][j]
+            )
+    satisfied: set[int] = set()
+    i = j = 0
+    while i < rows and j < cols:
+        if _matched(best, minutes, slots, i, j) == best[i][j]:
+            satisfied.add(slots[j])
+            i, j = i + 1, j + 1
+        elif best[i][j + 1] == best[i][j]:
+            j += 1
+        else:
+            i += 1
+    return satisfied
+
+
+def _matched(
+    best: list[list[tuple[int, int]]],
+    minutes: list[int],
+    slots: tuple[int, ...],
+    i: int,
+    j: int,
+) -> tuple[int, int]:
+    """Return ``best[i][j]``'s score if ``minutes[i]`` takes ``slots[j]``."""
+    matched, score = best[i + 1][j + 1]
+    return matched + 1, score - abs(minutes[i] - slots[j])
 
 
 def resolve_future_when(

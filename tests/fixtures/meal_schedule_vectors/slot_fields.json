@@ -1,0 +1,11 @@
+[
+{"fields": {"slot": 0}, "minute": 0},
+{"fields": {"slot": 0, "slot_min": 59}, "minute": 59},
+{"fields": {"slot": 1}, "minute": 60},
+{"fields": {"slot": 7, "slot_min": 435}, "minute": 435},
+{"fields": {"slot": 8}, "minute": 480},
+{"fields": {"slot": 20}, "minute": 1200},
+{"fields": {"slot": 23, "slot_min": 1439}, "minute": 1439},
+{"error": true, "minute": -1},
+{"error": true, "minute": 1440}
+]

@@ -15,3 +15,15 @@ exceptions:
       fix is a github_device_auth release in kuhyx/utils, which is outside this
       repo. Clears itself once github_device_auth moves off 0.5.1.
     blocked_by: "transitive:github_device_auth@0.5.1"
+  - ecosystem: gittag
+    package: sync_settings_ui
+    pinned: "0.8.6"
+    latest_known: "0.8.7"
+    reason: >-
+      sync_settings_ui 0.8.7 requires material_ui 1.12.0, which the
+      material_ui entry above cannot take while github_device_auth 0.5.1
+      (kuhyx/utils, its latest tag) pins 1.11.1 exactly; pub fails with
+      "every version of sync_settings_ui from git depends on material_ui
+      1.12.0 and diet_guard_app depends on material_ui 1.11.1". Same blocker,
+      same fix: a github_device_auth release. Clears itself once it moves.
+    blocked_by: "transitive:github_device_auth@0.5.1"

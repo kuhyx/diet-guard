@@ -1,7 +1,8 @@
 /// The Dart half of the cross-language meal-slot parity gate.
 ///
 /// `diet_guard/tests/test_meal_schedule_vectors.py` asserts the *same*
-/// expectations against the *same* `tests/fixtures/meal_schedule_vectors.json`.
+/// expectations against the *same* `tests/fixtures/meal_schedule_vectors/`
+/// (one `<section>.json` per section).
 /// Two independently written suites from the same prose is not a gate -- one
 /// shared input with one shared expected result is: a device that derives a
 /// slot its peer never offers has a checkpoint that can never be satisfied,
@@ -30,8 +31,23 @@ Directory get _repoRoot {
   return dir.parent;
 }
 
-File get _fixtureFile =>
-    File('${_repoRoot.path}/tests/fixtures/meal_schedule_vectors.json');
+Directory get _fixtureDir =>
+    Directory('${_repoRoot.path}/tests/fixtures/meal_schedule_vectors');
+
+/// Every section the builder writes; a missing file fails by name, up front.
+const _sections = [
+  'entry_slot_minute',
+  'labels',
+  'missing',
+  'nearest',
+  'satisfied',
+  'schedule_wire_decode',
+  'schedules',
+  'slot_fields',
+  'time_edges',
+];
+
+File _sectionFile(String name) => File('${_fixtureDir.path}/$name.json');
 
 MealSchedule _schedule(Object? row) {
   final values = (row! as List).cast<int>();
@@ -50,19 +66,24 @@ void main() {
   late Map<String, dynamic> vectors;
 
   setUpAll(() {
-    vectors =
-        jsonDecode(_fixtureFile.readAsStringSync()) as Map<String, dynamic>;
+    vectors = {
+      for (final name in _sections)
+        if (_sectionFile(name).existsSync())
+          name: jsonDecode(_sectionFile(name).readAsStringSync()),
+    };
   });
 
   List<Map<String, dynamic>> rows(String key) =>
       (vectors[key] as List).cast<Map<String, dynamic>>();
 
   test('the shared fixture is present', () {
-    expect(
-      _fixtureFile.existsSync(),
-      isTrue,
-      reason: 'shared parity fixture missing at ${_fixtureFile.path}',
-    );
+    for (final name in _sections) {
+      expect(
+        _sectionFile(name).existsSync(),
+        isTrue,
+        reason: 'fixture section missing at ${_sectionFile(name).path}',
+      );
+    }
   });
 
   test('schedules: normalised form, slots, cutoff and wire', () {

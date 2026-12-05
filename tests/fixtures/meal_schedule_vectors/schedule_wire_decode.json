@@ -1,0 +1,15 @@
+[
+{"raw": {"f": 8, "l": 20, "n": 4}, "schedule": [480, 1200, 4]},
+{"raw": {"f": 7, "fm": 435, "l": 19, "n": 5}, "schedule": [435, 1140, 5]},
+{"raw": {"f": 7, "fm": 443, "l": 19, "lm": 1181, "n": 5}, "schedule": [443, 1181, 5]},
+{"raw": {"f": 7, "fm": 600, "l": 19, "n": 5}, "schedule": [600, 1140, 5]},
+{"raw": {"f": 7, "fm": true, "l": 19, "n": 5}, "schedule": [420, 1140, 5]},
+{"raw": {"f": 7, "fm": 435.0, "l": 19, "n": 5}, "schedule": [420, 1140, 5]},
+{"raw": {"f": 7, "l": 19, "lm": null, "n": 5}, "schedule": [420, 1140, 5]},
+{"raw": {"f": true, "l": 20, "n": 4}, "schedule": null},
+{"raw": {"f": 8, "l": 20}, "schedule": null},
+{"raw": {"f": "8", "l": 20, "n": 4}, "schedule": null},
+{"raw": {"f": 99, "l": -5, "n": 999}, "schedule": [1424, 1439, 2]},
+{"raw": [8, 20, 4], "schedule": null},
+{"raw": null, "schedule": null}
+]

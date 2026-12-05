@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Regenerate the shared cross-language meal-schedule parity fixture.
 
-The fixture (``tests/fixtures/meal_schedule_vectors.json``) is read by *both*
+The fixture (``tests/fixtures/meal_schedule_vectors/``, one ``<section>.json``
+per top-level section) is read by *both*
 ``diet_guard/tests/test_meal_schedule_vectors.py`` and
 ``app/test/models/meal_schedule_vectors_test.dart``: one shared input, one
 shared expected result, so the PC and the phone derive the same slot minutes,
@@ -48,9 +49,13 @@ from diet_guard._slots import (
     within_enforcement_window,
 )
 
-FIXTURE = (
-    Path(__file__).resolve().parent.parent / "tests/fixtures/meal_schedule_vectors.json"
+FIXTURE_DIR = (
+    Path(__file__).resolve().parent.parent / "tests/fixtures/meal_schedule_vectors"
 )
+
+#: The repo's per-file cap (every file must fit one whole Read).  A section
+#: over it must be split, not committed -- see ``main``.
+MAX_FILE_BYTES = 15000
 
 
 def _triple(schedule: MealSchedule | None) -> list[int] | None:
@@ -140,12 +145,6 @@ def build() -> dict[str, object]:
     """Return the whole fixture: every input with its expected result."""
     edge = [(t, MealSchedule(*t)) for t in cases.EDGE_SCHEDULES]
     return {
-        "_comment": (
-            "Shared parity fixture for meal-slot minutes. Read by BOTH "
-            "diet_guard/tests/test_meal_schedule_vectors.py and "
-            "app/test/models/meal_schedule_vectors_test.dart. Regenerate with "
-            "scripts/build_meal_schedule_fixture.py."
-        ),
         "schedules": [_schedule_row(t) for t in cases.SCHEDULES],
         "time_edges": [_edge_row(t, m) for t, s in edge for m in _edge_minutes(s)],
         "missing": [_missing_row(*case) for case in cases.MISSING],
@@ -169,15 +168,41 @@ def build() -> dict[str, object]:
 
 
 def main() -> None:
-    """Write the fixture to disk.
+    """Write each section to ``FIXTURE_DIR/<section>.json``, one row per line.
 
     Deliberately silent: ``T201`` bans ``print`` here, and the script's output
-    is the file itself -- ``git diff`` is how you check what changed.
+    is the files themselves -- ``git diff`` is how you check what changed.
+    Stale section files are removed so a dropped section cannot linger.
+
+    Raises:
+        SystemExit: A section would exceed ``MAX_FILE_BYTES``; split its cases.
     """
-    FIXTURE.parent.mkdir(parents=True, exist_ok=True)
-    with FIXTURE.open("w", encoding="utf-8") as handle:
-        json.dump(build(), handle, ensure_ascii=False, indent=2, sort_keys=True)
-        handle.write("\n")
+    FIXTURE_DIR.mkdir(parents=True, exist_ok=True)
+    sections = build()
+    for stale in FIXTURE_DIR.glob("*.json"):
+        if stale.stem not in sections:
+            stale.unlink()
+    for name, rows in sections.items():
+        text = _section_text(rows)
+        if len(text.encode("utf-8")) > MAX_FILE_BYTES:
+            msg = f"{name}.json would exceed {MAX_FILE_BYTES} bytes; split it"
+            raise SystemExit(msg)
+        (FIXTURE_DIR / f"{name}.json").write_text(text, encoding="utf-8")
+
+
+def _section_text(rows: object) -> str:
+    """Return a section as a JSON array with one compact row per line.
+
+    Raises:
+        TypeError: ``rows`` is not a list (every section is one).
+    """
+    if not isinstance(rows, list):
+        msg = f"a fixture section must be a list, got {type(rows).__name__}"
+        raise TypeError(msg)
+    body = ",\n".join(
+        json.dumps(row, ensure_ascii=False, sort_keys=True) for row in rows
+    )
+    return f"[\n{body}\n]\n"
 
 
 if __name__ == "__main__":

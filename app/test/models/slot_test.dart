@@ -136,9 +136,21 @@ void main() {
       expect(satisfiedSlots([420, 600], _s(435, 1140, 5)), {435, 615});
     });
 
-    test('two meals on one slot satisfy only that slot', () {
-      expect(satisfiedSlots([480, 540], kDefaultSchedule), {480});
+    test('a double breakfast satisfies only that slot', () {
+      expect(satisfiedSlots([480, 480], kDefaultSchedule), {480});
       expect(satisfiedSlots(const [], kDefaultSchedule), isEmpty);
+    });
+
+    test('meals refill the slots after the eating window moves', () {
+      // kuhy, 2026-12-05: 10:30 and 13:00 both snapped to 12:00 and 14:00
+      // showed as not logged. One-to-one, five meals fill five slots.
+      final moved = _s(720, 1200, 5);
+      expect(
+        satisfiedSlots([630, 780, 915, 1065, 1200], moved),
+        moved.slots().toSet(),
+      );
+      expect(satisfiedSlots([480, 540], kDefaultSchedule), {480, 720});
+      expect(satisfiedSlots([1200], kDefaultSchedule), {1200});
     });
   });
 

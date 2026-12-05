@@ -1,0 +1,13 @@
+[
+{"label": "00:00", "minute": 0},
+{"label": "00:05", "minute": 5},
+{"label": "00:59", "minute": 59},
+{"label": "01:00", "minute": 60},
+{"label": "07:15", "minute": 435},
+{"label": "08:00", "minute": 480},
+{"label": "10:15", "minute": 615},
+{"label": "20:00", "minute": 1200},
+{"label": "23:59", "minute": 1439},
+{"label": "00:00", "minute": 1440},
+{"label": "23:45", "minute": -15}
+]

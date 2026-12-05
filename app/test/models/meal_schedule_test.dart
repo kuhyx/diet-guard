@@ -1,7 +1,7 @@
 /// Tests for the pure meal-schedule derivation.
 ///
 /// The cross-language exact values live in the shared fixture
-/// `tests/fixtures/meal_schedule_vectors.json`, asserted by
+/// `tests/fixtures/meal_schedule_vectors/`, asserted by
 /// `meal_schedule_vectors_test.dart` (and by its Python mirror). This file
 /// holds the properties: the grid sweep, the hour-formula regression and the
 /// clamps a human should read without opening the fixture. The sweeps are

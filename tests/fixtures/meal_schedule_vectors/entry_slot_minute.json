@@ -1,0 +1,14 @@
+[
+{"entry": {"slot": 8}, "minute": 480},
+{"entry": {"slot": 0}, "minute": 0},
+{"entry": {"slot": 7, "slot_min": 435}, "minute": 435},
+{"entry": {"slot_min": 435}, "minute": 435},
+{"entry": {"slot": 5, "slot_min": 0}, "minute": 0},
+{"entry": {"slot": 8, "slot_min": true}, "minute": 480},
+{"entry": {"slot": 8, "slot_min": false}, "minute": 480},
+{"entry": {"slot": true}, "minute": null},
+{"entry": {"slot": "8"}, "minute": null},
+{"entry": {"slot": 8.0}, "minute": null},
+{"entry": {"slot": null}, "minute": null},
+{"entry": {}, "minute": null}
+]

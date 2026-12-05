@@ -45,9 +45,33 @@ class TestSatisfiedSlots:
         moved = MealSchedule(435, 1140, 5)
         assert satisfied_slots([420, 600], moved) == {435, 615}
 
-    def test_two_meals_on_one_slot_satisfy_only_that_slot(self) -> None:
-        """A double breakfast does not also clear lunch."""
-        assert satisfied_slots([480, 540], DEFAULT_SCHEDULE) == {480}
+    def test_double_breakfast_satisfies_only_that_slot(self) -> None:
+        """Two meals logged for one slot do not also clear lunch."""
+        assert satisfied_slots([480, 480], DEFAULT_SCHEDULE) == {480}
+
+    def test_meals_refill_slots_after_the_window_moves(self) -> None:
+        """kuhy, 2026-12-05: five meals logged, window moved, a slot re-opened.
+
+        Catering logged 10:30/13:00/15:15/17:45/20:00; under 12:00-20:00 x5
+        both 10:30 and 13:00 are nearest 12:00 (13:00 a tie), which left 14:00
+        "not logged".  One-to-one, the five meals fill the five slots.
+        """
+        moved = MealSchedule(720, 1200, 5)
+        logged = [630, 780, 915, 1065, 1200]
+        assert satisfied_slots(logged, moved) == set(moved.slots())
+
+    def test_distinct_minutes_near_one_slot_claim_their_own(self) -> None:
+        """Two meals from two old checkpoints are two meals, not one."""
+        assert satisfied_slots([480, 540], DEFAULT_SCHEDULE) == {480, 720}
+
+    def test_more_minutes_than_slots_fill_every_slot(self) -> None:
+        """Surplus minutes are dropped, never double-counted."""
+        logged = [420, 480, 700, 960, 1000, 1300]
+        assert satisfied_slots(logged, DEFAULT_SCHEDULE) == {480, 720, 960, 1200}
+
+    def test_lone_dinner_does_not_slide_to_breakfast(self) -> None:
+        """One meal keeps its own nearest slot; the earlier ones stay open."""
+        assert satisfied_slots([1200], DEFAULT_SCHEDULE) == {1200}
 
     def test_legacy_hour_entries_map_onto_five_meals(self) -> None:
         """Entries tagged 08 and 12 under four meals, read under five."""

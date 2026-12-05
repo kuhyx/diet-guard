@@ -18,7 +18,7 @@
 /// KEEP IN SYNC WITH `diet_guard/_meal_schedule.py`. The two must agree on
 /// every input, because a device that derives different slots than its peer
 /// nags for checkpoints the other never offers -- and a slot that can never be
-/// satisfied is a permanent lock. `tests/fixtures/meal_schedule_vectors.json`
+/// satisfied is a permanent lock. `tests/fixtures/meal_schedule_vectors/`
 /// is read by both test suites; three rules make that agreement checkable:
 ///
 /// * **Integer arithmetic only.** No doubles and no `round()` anywhere in the
