@@ -1,7 +1,7 @@
 # Diet Guard — runtime + development dependencies
 # Runtime: tkinter/json/hmac/fcntl (stdlib) plus gatelock and requests below.
 bandit==1.9.4
-claude-agent-sdk==0.2.189
+claude-agent-sdk==0.2.190
 codespell==2.4.3
 coverage==7.18.0
 crdt-sync @ git+https://github.com/kuhyx/utils@crdt-sync-v0.11.1#subdirectory=crdt-sync
@@ -26,4 +26,4 @@ pytest-xvfb==3.1.1
 requests==2.34.2
 rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.2.3#subdirectory=rtdb_relay
 ruff==0.17.6
-sickdays @ git+https://github.com/kuhyx/utils@sickdays-v0.5.9#subdirectory=sickdays
+sickdays @ git+https://github.com/kuhyx/utils@sickdays-v0.5.10#subdirectory=sickdays

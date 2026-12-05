@@ -27,3 +27,14 @@ exceptions:
       1.12.0 and diet_guard_app depends on material_ui 1.11.1". Same blocker,
       same fix: a github_device_auth release. Clears itself once it moves.
     blocked_by: "transitive:github_device_auth@0.5.1"
+  - ecosystem: gittag
+    package: kuhy-credit
+    pinned: "0.3.2"
+    latest_known: "0.3.3"
+    reason: >-
+      Python side only (the app already takes 0.3.3). freedays 0.4.4 and
+      sickdays 0.5.10 (kuhyx/utils, both their latest tags) pin kuhy-credit
+      0.3.2 exactly, so pip reports ResolutionImpossible ("freedays 0.4.4
+      depends on kuhy-credit 0.3.2"). The fix is a freedays release in
+      kuhyx/utils. Clears itself once freedays moves off 0.4.4.
+    blocked_by: "transitive:freedays@0.4.4"
