@@ -167,7 +167,7 @@ Slots are **minutes of day**: a first meal and a last meal (any `HH:MM`) and how
 between them; interior slots round to the 15-min grid. Default `(480, 1200, 4)` is the old hardcoded
 08/12/16/20. The load-bearing rules (integer-only arithmetic, the additive `slot`+`slot_min` /
 `f`/`l`/`n`+`fm`/`lm` wire, the count clamp, the `last + 120 min` cutoff, one-to-one
-slot satisfaction), the forward-only history, and the two edit surfaces are in
+slot satisfaction, the mid-day-edit waiver), the forward-only history, and the two edit surfaces are in
 [docs/DOCS-meal-schedule.md](docs/DOCS-meal-schedule.md) — read it before touching `_slots.py` /
 `_slot_wire.py` / `slot.dart`.
 

@@ -1,0 +1,11 @@
+[
+{"after": [480, 1140, 5], "before": [630, 1200, 5], "edit_minute": 600, "later_minutes": [], "name": "start moved earlier: the passed 08:00 is skipped", "pre_edit_minutes": [600], "satisfied": [645], "waived": [480]},
+{"after": [480, 1140, 5], "before": [630, 1200, 5], "edit_minute": 600, "later_minutes": [810], "name": "meals after the edit fill the rest", "pre_edit_minutes": [600], "satisfied": [645, 810], "waived": [480]},
+{"after": [450, 1200, 4], "before": [480, 1200, 4], "edit_minute": 420, "later_minutes": [], "name": "an edit before the new first slot waives nothing", "pre_edit_minutes": [], "satisfied": [], "waived": []},
+{"after": [720, 1200, 4], "before": [480, 1200, 4], "edit_minute": 600, "later_minutes": [], "name": "moving the start later waives nothing", "pre_edit_minutes": [], "satisfied": [], "waived": []},
+{"after": [420, 1200, 4], "before": [480, 1200, 4], "edit_minute": 1410, "later_minutes": [], "name": "an edit after the window waives nothing", "pre_edit_minutes": [], "satisfied": [], "waived": []},
+{"after": [480, 1140, 5], "before": [600, 1200, 5], "edit_minute": 620, "later_minutes": [], "name": "a missed old slot stays owed", "pre_edit_minutes": [], "satisfied": [], "waived": []},
+{"after": [480, 1140, 5], "before": [600, 1200, 5], "edit_minute": 620, "later_minutes": [], "name": "a logged old slot does not block the waiver", "pre_edit_minutes": [600], "satisfied": [645], "waived": [480]},
+{"after": [480, 1200, 5], "before": [720, 1200, 4], "edit_minute": 780, "later_minutes": [], "name": "the old debt keeps the latest passed slot", "pre_edit_minutes": [], "satisfied": [], "waived": [480]},
+{"after": [480, 1200, 5], "before": [720, 1200, 4], "edit_minute": 780, "later_minutes": [], "name": "every passed slot waived when nothing was owed", "pre_edit_minutes": [720], "satisfied": [840], "waived": [480, 660]}
+]

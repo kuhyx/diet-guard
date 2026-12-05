@@ -137,3 +137,83 @@ ENTRIES: list[dict[str, object]] = [
     {"slot": None},
     {},
 ]
+
+#: (name, edit minute, schedule before, schedule after, meal minutes logged
+#: before the edit, meal minutes logged after it) for waived_slots, plus the
+#: day's satisfied_slots with that waiver.
+WaivedCase = tuple[str, int, Triple, Triple, list[int], list[int]]
+WAIVED: list[WaivedCase] = [
+    # 2026-12-05: 10:30-20:00 x5 -> 08:00-19:00 x5 at 10:00, pancakes at 10:00.
+    (
+        "start moved earlier: the passed 08:00 is skipped",
+        10 * H,
+        (10 * H + 30, 20 * H, 5),
+        (8 * H, 19 * H, 5),
+        [10 * H],
+        [],
+    ),
+    (
+        "meals after the edit fill the rest",
+        10 * H,
+        (10 * H + 30, 20 * H, 5),
+        (8 * H, 19 * H, 5),
+        [10 * H],
+        [13 * H + 30],
+    ),
+    (
+        "an edit before the new first slot waives nothing",
+        7 * H,
+        DEFAULT,
+        (7 * H + 30, 20 * H, 4),
+        [],
+        [],
+    ),
+    (
+        "moving the start later waives nothing",
+        10 * H,
+        DEFAULT,
+        (12 * H, 20 * H, 4),
+        [],
+        [],
+    ),
+    (
+        "an edit after the window waives nothing",
+        23 * H + 30,
+        DEFAULT,
+        (7 * H, 20 * H, 4),
+        [],
+        [],
+    ),
+    (
+        "a missed old slot stays owed",
+        10 * H + 20,
+        (10 * H, 20 * H, 5),
+        (8 * H, 19 * H, 5),
+        [],
+        [],
+    ),
+    (
+        "a logged old slot does not block the waiver",
+        10 * H + 20,
+        (10 * H, 20 * H, 5),
+        (8 * H, 19 * H, 5),
+        [10 * H],
+        [],
+    ),
+    (
+        "the old debt keeps the latest passed slot",
+        13 * H,
+        (12 * H, 20 * H, 4),
+        (8 * H, 20 * H, 5),
+        [],
+        [],
+    ),
+    (
+        "every passed slot waived when nothing was owed",
+        13 * H,
+        (12 * H, 20 * H, 4),
+        (8 * H, 20 * H, 5),
+        [12 * H],
+        [],
+    ),
+]

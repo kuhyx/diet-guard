@@ -63,8 +63,12 @@ void main() {
       final due = state as LogMealDueMixin<LogMealScreen>;
       expect(due.dueSlots, [480, 720]);
 
+      // Saved at 00:00, before any slot: a mid-day edit waives the slots
+      // already passed (`editWaiver`), which would tie this to the clock.
+      final today = DateTime.now();
       await MealScheduleService.instance.recordChange(
         const MealSchedule(firstMinute: 9 * 60, lastMinute: 21 * 60, count: 4),
+        when: DateTime(today.year, today.month, today.day),
       );
       await (state as LogMealNavMixin<LogMealScreen>)
           .onScheduleMayHaveChanged();

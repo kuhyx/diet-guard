@@ -45,6 +45,7 @@ const _sections = [
   'schedules',
   'slot_fields',
   'time_edges',
+  'waived',
 ];
 
 File _sectionFile(String name) => File('${_fixtureDir.path}/$name.json');
@@ -160,6 +161,31 @@ void main() {
         _schedule(row['schedule']),
       ).toList()..sort();
       expect(actual, _ints(row['satisfied']), reason: '${row['name']}');
+    }
+  });
+
+  test('waived slots after a same-day edit', () {
+    expect(rows('waived'), isNotEmpty);
+    for (final row in rows('waived')) {
+      final after = _schedule(row['after']);
+      final preEdit = _ints(row['pre_edit_minutes']);
+      final waived = waivedSlots(
+        row['edit_minute'] as int,
+        _schedule(row['before']),
+        after,
+        preEdit,
+      );
+      expect(
+        waived.toList()..sort(),
+        _ints(row['waived']),
+        reason: '${row['name']}',
+      );
+      final satisfied = satisfiedSlots(
+        [...preEdit, ..._ints(row['later_minutes'])],
+        after,
+        waived: waived,
+      ).toList()..sort();
+      expect(satisfied, _ints(row['satisfied']), reason: '${row['name']}');
     }
   });
 

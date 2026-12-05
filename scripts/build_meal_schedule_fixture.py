@@ -46,6 +46,7 @@ from diet_guard._slots import (
     satisfied_slots,
     slot_for_log,
     slot_label,
+    waived_slots,
     within_enforcement_window,
 )
 
@@ -141,6 +142,23 @@ def _satisfied_row(name: str, triple: cases.Triple, minutes: list[int]) -> objec
     }
 
 
+def _waived_row(case: cases.WaivedCase) -> object:
+    """Return the slots a case's edit waives, and what the day's meals fill."""
+    name, edit_minute, before, after, pre_edit, later = case
+    schedule = MealSchedule(*after)
+    waived = waived_slots(edit_minute, MealSchedule(*before), schedule, pre_edit)
+    return {
+        "name": name,
+        "edit_minute": edit_minute,
+        "before": list(before),
+        "after": list(after),
+        "pre_edit_minutes": pre_edit,
+        "later_minutes": later,
+        "waived": sorted(waived),
+        "satisfied": sorted(satisfied_slots([*pre_edit, *later], schedule, waived)),
+    }
+
+
 def build() -> dict[str, object]:
     """Return the whole fixture: every input with its expected result."""
     edge = [(t, MealSchedule(*t)) for t in cases.EDGE_SCHEDULES]
@@ -154,6 +172,7 @@ def build() -> dict[str, object]:
             for m in _nearest_minutes(s)
         ],
         "satisfied": [_satisfied_row(*case) for case in cases.SATISFIED],
+        "waived": [_waived_row(case) for case in cases.WAIVED],
         "labels": [{"minute": m, "label": slot_label(m)} for m in cases.LABELS],
         "schedule_wire_decode": [
             {"raw": raw, "schedule": _triple(schedule_from_wire(raw))}

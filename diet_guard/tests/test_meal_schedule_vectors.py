@@ -32,6 +32,7 @@ from diet_guard._slots import (
     satisfied_slots,
     slot_for_log,
     slot_label,
+    waived_slots,
     within_enforcement_window,
 )
 
@@ -71,6 +72,7 @@ _SECTIONS = (
     "schedules",
     "slot_fields",
     "time_edges",
+    "waived",
 )
 
 
@@ -131,6 +133,20 @@ def test_satisfied(vectors: dict[str, Any]) -> None:
     for row in vectors["satisfied"]:
         actual = satisfied_slots(row["entry_minutes"], _schedule(row["schedule"]))
         assert sorted(actual) == row["satisfied"], row["name"]
+
+
+def test_waived(vectors: dict[str, Any]) -> None:
+    """Slots a same-day edit waives, and what the day's meals then fill."""
+    for row in vectors["waived"]:
+        after = _schedule(row["after"])
+        waived = waived_slots(
+            row["edit_minute"], _schedule(row["before"]), after, row["pre_edit_minutes"]
+        )
+        assert sorted(waived) == row["waived"], row["name"]
+        meals = [*row["pre_edit_minutes"], *row["later_minutes"]]
+        assert sorted(satisfied_slots(meals, after, waived)) == row["satisfied"], row[
+            "name"
+        ]
 
 
 def test_labels(vectors: dict[str, Any]) -> None:

@@ -14,8 +14,8 @@ from diet_guard._budget import write_budget
 from diet_guard._cli import main
 from diet_guard._estimator import Nutrition
 from diet_guard._meal_schedule import MealSchedule
-from diet_guard._meal_schedule_store import record_schedule_change
 from diet_guard._state import load_log, now_local
+from diet_guard.tests._schedule_helpers import record_schedule_at_midnight
 
 if TYPE_CHECKING:
     import pytest
@@ -64,7 +64,7 @@ class TestAteFutureDate:
         self, capsys: pytest.CaptureFixture[str]
     ) -> None:
         """--hour 07:15 names a minute slot and is echoed as HH:MM."""
-        record_schedule_change(MealSchedule(435, 1140, 5))
+        record_schedule_at_midnight(MealSchedule(435, 1140, 5))
         tomorrow = (now_local() + timedelta(days=1)).date().isoformat()
         with patch.object(_cli_log, "resolve_nutrition", return_value=_NUT):
             assert main(["ate", "oats", "--date", tomorrow, "--hour", "07:15"]) == 0

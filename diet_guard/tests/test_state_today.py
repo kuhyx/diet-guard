@@ -15,7 +15,6 @@ from diet_guard import _state
 from diet_guard._budget import BudgetNotInitializedError, write_budget
 from diet_guard._estimator import Nutrition
 from diet_guard._meal_schedule import MealSchedule
-from diet_guard._meal_schedule_store import record_schedule_change
 from diet_guard._state import (
     log_meal,
 )
@@ -24,6 +23,7 @@ from diet_guard._state_today import (
     logged_slots_today,
     remaining_budget,
 )
+from diet_guard.tests._schedule_helpers import record_schedule_at_midnight
 
 
 def _nut(
@@ -58,13 +58,13 @@ class TestLoggedSlots:
 
     def test_an_off_hour_slot_is_written_and_read_as_minutes(self) -> None:
         """07:15 survives the round trip through disk and the HMAC check."""
-        record_schedule_change(MealSchedule(435, 1140, 5))
+        record_schedule_at_midnight(MealSchedule(435, 1140, 5))
         log_meal("a", _nut(1), slot=435)
         assert logged_slots_today() == {435}
 
     def test_a_legacy_hour_entry_counts_toward_the_nearest_slot(self) -> None:
         """An old ``{"slot": 7}`` entry still covers a 07:15 checkpoint."""
-        record_schedule_change(MealSchedule(435, 1140, 5))
+        record_schedule_at_midnight(MealSchedule(435, 1140, 5))
         log_meal("a", _nut(1), slot=420)
         assert logged_slots_today() == {435}
 

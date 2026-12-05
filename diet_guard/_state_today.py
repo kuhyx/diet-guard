@@ -22,7 +22,8 @@ from typing import TYPE_CHECKING
 
 from diet_guard._budget import daily_budget
 from diet_guard._constants import BUDGET_WARN_FRACTION
-from diet_guard._meal_schedule_store import current_schedule
+from diet_guard._meal_schedule_store import current_schedule, load_entries
+from diet_guard._slot_waiver import edit_waiver
 from diet_guard._slot_wire import satisfied_by_entries
 from diet_guard._state import (
     _entry_float,
@@ -95,6 +96,11 @@ def logged_slots_today(schedule: MealSchedule | None = None) -> set[int]:
     entries already on disk and arriving over sync -- removing it would make
     every historical snack retroactively satisfy a meal slot.
 
+    Slots a same-day schedule edit waived (:func:`diet_guard._slot_waiver.
+    edit_waiver`: they had already passed when the edit was saved, and the old
+    schedule owed nothing for them) count as covered, so moving the window's
+    start earlier mid-day does not open them as overdue.
+
     Args:
         schedule: The schedule to snap onto; defaults to today's.
 
@@ -102,7 +108,9 @@ def logged_slots_today(schedule: MealSchedule | None = None) -> set[int]:
         The distinct slot minutes satisfied today (possibly empty).
     """
     resolved = schedule if schedule is not None else current_schedule()
-    return satisfied_by_entries(today_entries(), resolved)
+    entries = today_entries()
+    waived = edit_waiver(load_entries(), _today(), resolved, entries)
+    return satisfied_by_entries(entries, resolved, waived) | waived
 
 
 def remaining_budget() -> float:

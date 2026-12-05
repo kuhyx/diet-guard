@@ -42,6 +42,7 @@ from diet_guard._meal_schedule import MINUTES_PER_DAY
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from collections.abc import Set as AbstractSet
 
     from diet_guard._meal_schedule import MealSchedule
 
@@ -93,10 +94,15 @@ def elapsed_slots(now: datetime, schedule: MealSchedule) -> tuple[int, ...]:
     Returns:
         The elapsed slot minutes, ascending (possibly empty).
     """
-    if not within_enforcement_window(now, schedule):
+    return _elapsed_at(minute_of_day(now), schedule)
+
+
+def _elapsed_at(minute: int, schedule: MealSchedule) -> tuple[int, ...]:
+    """Return :func:`elapsed_slots` for a bare minute of day."""
+    slots = day_slots(schedule)
+    if not slots[0] <= minute < schedule.enforcement_end_minute:
         return ()
-    minute = minute_of_day(now)
-    return tuple(slot for slot in day_slots(schedule) if slot <= minute)
+    return tuple(slot for slot in slots if slot <= minute)
 
 
 def missing_slots(
@@ -174,8 +180,15 @@ def nearest_slot(minute: int, schedule: MealSchedule) -> int:
     return min(day_slots(schedule), key=lambda slot: abs(slot - minute))
 
 
-def satisfied_slots(entry_minutes: Iterable[int], schedule: MealSchedule) -> set[int]:
+def satisfied_slots(
+    entry_minutes: Iterable[int],
+    schedule: MealSchedule,
+    waived: AbstractSet[int] = frozenset(),
+) -> set[int]:
     """Return the slots covered by meals recorded at ``entry_minutes``.
+
+    ``waived`` slots (:func:`waived_slots`) are left out of the assignment, so
+    no meal is spent on a checkpoint that is not owed anyway.
 
     Each *distinct* recorded slot minute claims its own slot: the assignment
     is one-to-one, covers as many slots as there are distinct minutes (or
@@ -197,7 +210,7 @@ def satisfied_slots(entry_minutes: Iterable[int], schedule: MealSchedule) -> set
     ``satisfiedSlots`` in Dart; the shared vectors gate the two.
     """
     minutes = sorted(set(entry_minutes))
-    slots = day_slots(schedule)
+    slots = tuple(slot for slot in day_slots(schedule) if slot not in waived)
     rows, cols = len(minutes), len(slots)
     best = [[(0, 0)] * (cols + 1) for _ in range(rows + 1)]
     for i in reversed(range(rows)):
@@ -228,6 +241,43 @@ def _matched(
     """Return ``best[i][j]``'s score if ``minutes[i]`` takes ``slots[j]``."""
     matched, score = best[i + 1][j + 1]
     return matched + 1, score - abs(minutes[i] - slots[j])
+
+
+def waived_slots(
+    edit_minute: int,
+    before: MealSchedule,
+    after: MealSchedule,
+    pre_edit_minutes: Iterable[int],
+) -> frozenset[int]:
+    """Return the slots of ``after`` that are not owed on the day of an edit.
+
+    Moving the eating window's start earlier during the day creates slots that
+    had already passed when the edit was saved -- overdue the moment they
+    exist, with no meal that could have been logged for them (kuhy,
+    2026-12-05: 10:30 -> 08:00 at 10:00 opened 08:00 as "no meal logged").
+    So on the edit day those slots are skipped; the next day applies the new
+    schedule in full.
+
+    It must not double as a way to clear a missed checkpoint, so the old
+    schedule's debt carries over: the slots ``before`` had elapsed at the edit
+    and the meals logged until then did not cover (:func:`satisfied_slots`
+    over ``pre_edit_minutes``) stay owed.  That many of ``after``'s
+    pre-edit slots -- the latest ones -- are kept; only the earlier rest is
+    waived.
+
+    Args:
+        edit_minute: Minute of day the edit was saved.
+        before: The schedule in force before the edit.
+        after: The schedule the edit saved (in force for the rest of the day).
+        pre_edit_minutes: Slot minutes of the meals logged before the edit.
+
+    Returns:
+        The waived slot minutes of ``after`` (empty when nothing is skipped).
+    """
+    passed = _elapsed_at(edit_minute, after)
+    covered = satisfied_slots(pre_edit_minutes, before)
+    owed = sum(1 for slot in _elapsed_at(edit_minute, before) if slot not in covered)
+    return frozenset(passed[: max(0, len(passed) - owed)])
 
 
 def resolve_future_when(

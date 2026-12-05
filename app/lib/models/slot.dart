@@ -55,10 +55,16 @@ bool withinEnforcementWindow(DateTime now, MealSchedule schedule) {
 /// Returns today's slots whose minute has arrived as of [now].
 ///
 /// Empty outside the enforcement window. Mirrors `_slots.elapsed_slots`.
-List<int> elapsedSlots(DateTime now, MealSchedule schedule) {
-  if (!withinEnforcementWindow(now, schedule)) return const [];
-  final minute = minuteOfDay(now);
-  return daySlots(schedule).where((slot) => slot <= minute).toList();
+List<int> elapsedSlots(DateTime now, MealSchedule schedule) =>
+    _elapsedAt(minuteOfDay(now), schedule);
+
+/// [elapsedSlots] for a bare minute of day; mirrors `_slots._elapsed_at`.
+List<int> _elapsedAt(int minute, MealSchedule schedule) {
+  final slots = daySlots(schedule);
+  if (!(slots.first <= minute && minute < schedule.enforcementEndMinute)) {
+    return const [];
+  }
+  return slots.where((slot) => slot <= minute).toList();
 }
 
 /// Returns elapsed slots not yet covered by [logged] (normally
@@ -120,11 +126,20 @@ int nearestSlot(int minute, MealSchedule schedule) {
 /// fill the new slots. Identical minutes collapse first, so a double
 /// breakfast does not also clear lunch; an exact tie goes to the earlier slot.
 ///
+/// [waived] slots ([waivedSlots]) are left out of the assignment, so no meal
+/// is spent on a checkpoint that is not owed anyway.
+///
 /// Mirrors `_slots.satisfied_slots` step for step (same DP, same walk-back
 /// preference: match, skip the slot, skip the minute); see its docstring.
-Set<int> satisfiedSlots(Iterable<int> entryMinutes, MealSchedule schedule) {
+Set<int> satisfiedSlots(
+  Iterable<int> entryMinutes,
+  MealSchedule schedule, {
+  Set<int> waived = const {},
+}) {
   final minutes = entryMinutes.toSet().toList()..sort();
-  final slots = daySlots(schedule);
+  final slots = daySlots(
+    schedule,
+  ).where((slot) => !waived.contains(slot)).toList();
   final rows = minutes.length;
   final cols = slots.length;
   // best[i][j]: (matched, -distance) for minutes[i..] against slots[j..].
@@ -160,6 +175,32 @@ Set<int> satisfiedSlots(Iterable<int> entryMinutes, MealSchedule schedule) {
     }
   }
   return satisfied;
+}
+
+/// Returns the slots of [after] that are not owed on the day of an edit.
+///
+/// Moving the eating window's start earlier during the day creates slots that
+/// had already passed when the edit was saved -- overdue the moment they
+/// exist. Those are skipped on the edit day, but the old schedule's debt
+/// carries over: the slots [before] had elapsed at [editMinute] and the meals
+/// logged until then ([preEditMinutes]) did not cover stay owed, as that many
+/// of [after]'s latest pre-edit slots. Only the earlier rest is waived.
+///
+/// Mirrors `_slots.waived_slots`; see its docstring.
+Set<int> waivedSlots(
+  int editMinute,
+  MealSchedule before,
+  MealSchedule after,
+  Iterable<int> preEditMinutes,
+) {
+  final passed = _elapsedAt(editMinute, after);
+  final covered = satisfiedSlots(preEditMinutes, before);
+  final owed = _elapsedAt(
+    editMinute,
+    before,
+  ).where((slot) => !covered.contains(slot)).length;
+  final waivedCount = passed.length - owed;
+  return waivedCount > 0 ? passed.take(waivedCount).toSet() : <int>{};
 }
 
 /// The larger of two `(matched, -distance)` scores, compared like a tuple.

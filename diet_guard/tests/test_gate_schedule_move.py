@@ -16,9 +16,9 @@ from datetime import UTC, datetime
 from diet_guard._estimator import Nutrition
 from diet_guard._gate import due_slots, gate_is_due
 from diet_guard._meal_schedule import MealSchedule
-from diet_guard._meal_schedule_store import record_schedule_change
 from diet_guard._state import log_meal
 from diet_guard._state_today import logged_slots_today
+from diet_guard.tests._schedule_helpers import record_schedule_at_midnight
 
 
 def _today_at(hour: int, minute: int = 0) -> datetime:
@@ -29,11 +29,11 @@ def _today_at(hour: int, minute: int = 0) -> datetime:
 
 def _log_breakfast_and_snack_then_move_the_schedule() -> None:
     """07:00 and 10:00 logged under 07:00-19:00 x5, then moved to 07:15."""
-    record_schedule_change(MealSchedule(420, 1140, 5))
+    record_schedule_at_midnight(MealSchedule(420, 1140, 5))
     meal = Nutrition(300, 10, 40, 8, 200, "manual")
     log_meal("oats", meal, slot=420)
     log_meal("apple", meal, slot=600)
-    record_schedule_change(MealSchedule(435, 1140, 5))
+    record_schedule_at_midnight(MealSchedule(435, 1140, 5))
 
 
 class TestScheduleMoveKeepsLoggedMeals:
@@ -60,6 +60,6 @@ class TestScheduleMoveKeepsLoggedMeals:
 
     def test_the_moved_first_slot_opens_on_its_minute(self) -> None:
         """With nothing logged, 07:15 is due at 07:15 and not at 07:14."""
-        record_schedule_change(MealSchedule(435, 1140, 5))
+        record_schedule_at_midnight(MealSchedule(435, 1140, 5))
         assert not gate_is_due(_today_at(7, 14))
         assert due_slots(_today_at(7, 15)) == (435,)

@@ -30,6 +30,7 @@ from diet_guard._slots import satisfied_slots
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
+    from collections.abc import Set as AbstractSet
 
     from diet_guard._meal_schedule import MealSchedule
 
@@ -85,7 +86,9 @@ def entry_slot_minute(entry: Mapping[str, object]) -> int | None:
 
 
 def satisfied_by_entries(
-    entries: Iterable[Mapping[str, object]], schedule: MealSchedule
+    entries: Iterable[Mapping[str, object]],
+    schedule: MealSchedule,
+    waived: AbstractSet[int] = frozenset(),
 ) -> set[int]:
     """Return the slots of ``schedule`` that ``entries`` satisfy.
 
@@ -99,13 +102,15 @@ def satisfied_by_entries(
     Args:
         entries: Decoded log entries; ones recording no slot are ignored.
         schedule: The schedule in force on the entries' day.
+        waived: Slots not owed that day (:func:`diet_guard._slots.waived_slots`),
+            kept out of the assignment.
 
     Returns:
         The satisfied slot minutes (possibly empty).
     """
     minutes = (entry_slot_minute(entry) for entry in entries)
     return satisfied_slots(
-        (minute for minute in minutes if minute is not None), schedule
+        (minute for minute in minutes if minute is not None), schedule, waived
     )
 
 

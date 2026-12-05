@@ -15,7 +15,7 @@ import pytest
 from diet_guard import _mcp
 from diet_guard._estimator import Nutrition
 from diet_guard._meal_schedule import MealSchedule
-from diet_guard._meal_schedule_store import record_schedule_change
+from diet_guard.tests._schedule_helpers import record_schedule_at_midnight
 
 _MEAL = Nutrition(250.0, 10.0, 20.0, 5.0, 150.0, "manual")
 
@@ -28,7 +28,7 @@ def _preview(slot: int | str) -> dict[str, object]:
 
 class TestSlotArgument:
     def test_an_hhmm_string_names_an_off_hour_slot(self) -> None:
-        record_schedule_change(MealSchedule(435, 1140, 5))
+        record_schedule_at_midnight(MealSchedule(435, 1140, 5))
         assert _preview("07:15")["target_slot"] == 435
 
     def test_a_legacy_int_hour_is_read_as_that_hour(self) -> None:
@@ -60,6 +60,6 @@ class TestSlotArgument:
         assert reason in str(out["reason"])
 
     def test_the_refusal_lists_the_valid_slots(self) -> None:
-        record_schedule_change(MealSchedule(435, 1140, 5))
+        record_schedule_at_midnight(MealSchedule(435, 1140, 5))
         reason = str(_preview("07:00")["reason"])
         assert "07:15, 10:15, 13:15, 16:00, 19:00" in reason

@@ -12,6 +12,7 @@ import 'package:diet_guard_app/services/document_store.dart';
 import 'package:diet_guard_app/services/document_store_factory.dart';
 import 'package:diet_guard_app/services/log_entry_lookup.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
+import 'package:diet_guard_app/services/slot_waiver.dart';
 import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -240,10 +241,27 @@ class LogStorageService {
   /// schedule in force now. Stored minutes are never rewritten, so an exact
   /// match would let a schedule edit (07:00 -> 07:15) un-log a meal already
   /// eaten and re-nag for it -- and disagree with the PC, which snaps too.
+  ///
+  /// Slots a same-day schedule edit waived ([editWaiver]: already passed when
+  /// the edit was saved, and the old schedule owed nothing for them) count as
+  /// covered, so moving the window's start earlier mid-day does not open them
+  /// as overdue.
   Future<Set<int>> loggedSlotsToday() async {
     final entries = await todayEntries();
-    return satisfiedSlots([
-      for (final entry in entries) ?entry.slotMinute,
-    ], MealScheduleService.current);
+    final schedule = MealScheduleService.current;
+    final waived = editWaiver(
+      MealScheduleService.history,
+      localDateKey(DateTime.now()),
+      schedule,
+      entries,
+    );
+    return {
+      ...satisfiedSlots(
+        [for (final entry in entries) ?entry.slotMinute],
+        schedule,
+        waived: waived,
+      ),
+      ...waived,
+    };
   }
 }

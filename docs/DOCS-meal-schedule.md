@@ -76,6 +76,24 @@ checker enumerated every caller still thinking in hours.
     matching never crosses), integer-only, walked back preferring match, skip
     slot, skip minute. Python and Dart mirror it step for step; the shared
     vectors gate both.
+- **A mid-day edit does not open slots that had already passed** (`waived_slots`
+  / `waivedSlots`, inputs dug out by `_slot_waiver.edit_waiver` /
+  `slot_waiver.dart`'s `editWaiver`). On the day an entry was saved, the new
+  schedule's slots that had elapsed at the edit minute are skipped: moving the
+  start from 10:30 to 08:00 at 10:00 used to make 08:00 overdue at once, with
+  the pancakes logged at 10:00 filling 10:45 (2026-12-05, "no meal logged").
+  The next day applies the new schedule in full.
+  - The old schedule's debt carries over, so an edit cannot clear a missed
+    checkpoint: the old slots elapsed at the edit and not covered by meals
+    logged before it stay owed, as that many of the latest passed new slots.
+  - Waived slots are left out of the one-to-one assignment and reported as
+    covered by `logged_slots_today` / `loggedSlotsToday`, so the gate, the
+    phone's due screen and its notifications all skip them.
+  - Only the day's own entry counts, and only if its `t` stamp falls on that
+    day (PC stamps carry an offset, the phone's are naive local time; both
+    are read as local wall time). Tests that judge today after an edit save
+    it at 00:00 (`tests/_schedule_helpers.py`), or the waiver follows the
+    clock they run at.
 
 `_slots.py` / `slot.dart` take the schedule as a **required** argument. A
 default there would let a call site missed in a refactor keep deriving the old
