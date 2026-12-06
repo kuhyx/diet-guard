@@ -1,0 +1,25 @@
+lang: en
+terms:
+  budget:
+    forms: [budget, budgets]
+    means: The budget caps the kcal that you may eat in one day.
+  calorie:
+    forms: [calorie, calories]
+    means: A calorie counts the heat that food gives you.
+  macro:
+    forms: [macro, macros]
+    means: The macros count the protein, carbs, and fat in a meal.
+  protein:
+    means: Protein helps you build and fix your cells.
+  carbs:
+    means: Carbs give you quick fuel.
+  timer:
+    forms: [timer, timers]
+    means: A timer in systemd starts a job at set times.
+names:
+  kcal: One kcal counts one calorie.
+  HMAC: An HMAC key signs data, so no one can fake it.
+  Tk: Tk draws small windows for Python.
+  History: The History tab lists the meals of past days.
+  Monday: Each week has Monday as its first day.
+  systemd: Systemd starts and stops the jobs on this PC.
