@@ -6,6 +6,7 @@
 library;
 
 import 'dart:developer';
+
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
@@ -93,12 +94,12 @@ Future<bool> backgroundSyncPush({http.Client? httpClient}) async {
   final client = createGitHubClient(settings, httpClient: httpClient);
   // Never silent: attemptSync records the outcome, the only signal that a
   // background push failed. False -> WorkManager retries with backoff.
-  final landed = await attemptSync(() async {
-    try {
+  try {
+    // The client outlives attemptSync: it may re-run the tick once.
+    return await attemptSync(() async {
       await runSync(await syncBackend(client));
-    } finally {
-      client.close();
-    }
-  });
-  return landed;
+    });
+  } finally {
+    client.close();
+  }
 }

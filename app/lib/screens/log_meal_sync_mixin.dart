@@ -89,16 +89,17 @@ mixin LogMealSyncMixin<T extends StatefulWidget> on State<T>
         return;
       }
       final client = createGitHubClient(settings, httpClient: syncHttpClient);
-      landed = await attemptSync(() async {
-        try {
+      try {
+        // The client outlives attemptSync: it may re-run the tick once.
+        landed = await attemptSync(() async {
           // Foreground only (this mixin is UI), and never prompts: fresh
           // Health Connect steps ride along in this tick's body.json.
           await refreshSteps();
           await runSync(await syncBackend(client));
-        } finally {
-          client.close();
-        }
-      });
+        });
+      } finally {
+        client.close();
+      }
       if (!mounted) return;
       // Outside attemptSync: a refresh error is no sync failure.
       if (landed) await refreshSlots();

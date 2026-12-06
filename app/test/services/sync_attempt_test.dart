@@ -1,3 +1,4 @@
+import 'package:crdt_sync/crdt_sync.dart' show FirebaseSyncError;
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart'
     show AppErrors, AppErrorsConfig, ErrorQueue;
 import 'package:diet_guard_app/services/sync_attempt.dart';
@@ -54,5 +55,58 @@ void main() {
     final status = await SyncHealth.read();
     expect(status.failureKind, isNull);
     expect(status.message, isNull);
+  });
+
+  group('a dropped connection', () {
+    final drop = FirebaseSyncError(
+      'network error writing diet-guard-sync/devices-e2e/x/budget.json: '
+      'Software caused connection abort',
+    );
+
+    test('is retried once; a landed retry records success quietly', () async {
+      var calls = 0;
+      final ok = await attemptSync(() async {
+        if (++calls == 1) throw drop;
+      }, retryDelay: Duration.zero);
+      expect(ok, isTrue);
+      expect(calls, 2);
+      final status = await SyncHealth.read();
+      expect(status.lastSuccess, isNotNull);
+      expect(status.failureKind, isNull);
+      expect(queue.entries, isEmpty);
+    });
+
+    test('that persists is recorded but not filed as a bug', () async {
+      var calls = 0;
+      final ok = await attemptSync(() async {
+        calls++;
+        throw drop;
+      }, retryDelay: Duration.zero);
+      expect(ok, isFalse);
+      expect(calls, 2, reason: 'one retry, no more');
+      expect((await SyncHealth.read()).failureKind, SyncFailureKind.failed);
+      expect(queue.entries, isEmpty);
+    });
+
+    test('then a real error on the retry is still filed', () async {
+      var calls = 0;
+      final ok = await attemptSync(() async {
+        if (++calls == 1) throw drop;
+        throw StateError('locked');
+      }, retryDelay: Duration.zero);
+      expect(ok, isFalse);
+      expect(queue.entries.single.error, contains('locked'));
+    });
+  });
+
+  test('a non-network sync error is attempted once and filed', () async {
+    var calls = 0;
+    final ok = await attemptSync(() async {
+      calls++;
+      throw FirebaseSyncError('HTTP 401 writing budget.json');
+    }, retryDelay: Duration.zero);
+    expect(ok, isFalse);
+    expect(calls, 1);
+    expect(queue.entries.single.kind, 'sync.failed');
   });
 }

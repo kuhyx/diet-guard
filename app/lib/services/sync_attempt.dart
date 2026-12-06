@@ -13,29 +13,63 @@ library;
 
 import 'dart:developer';
 
+import 'package:crdt_sync/crdt_sync.dart' show RemoteSyncError;
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show AppErrors;
 import 'package:diet_guard_app/services/sync_health.dart';
 
+/// Whether [error] is a dropped connection rather than a fault of the app.
+///
+/// `FirebaseRestClient` and `GitHubClient` word every transport drop (reset,
+/// "Software caused connection abort", DNS, timeout) as `network error ...`,
+/// and `MirrorStore` wraps both backends' messages the same way. HTTP status
+/// errors, locked keys and parse errors never start with that text.
+bool isTransientNetworkError(Object error) =>
+    error is RemoteSyncError && error.message.startsWith('network error');
+
 /// Runs [sync]; records success, or failure plus a `sync.failed` report.
 ///
+/// A dropped connection is retried once after [retryDelay]: a tick reads
+/// before it writes and skips unchanged pushes, so running it again is safe.
+/// If the retry drops too, the failure is recorded (the banner stays honest
+/// and a background run returns false so WorkManager retries) but not
+/// reported: being offline is no app bug. Every other error is attempted
+/// once, recorded and reported.
+///
+/// [sync] must be re-runnable, so it must not close anything it reuses.
 /// Returns whether the sync landed. Never throws.
-Future<bool> attemptSync(Future<void> Function() sync) async {
-  try {
-    await sync();
-  } on Object catch (error, stackTrace) {
-    log(
-      'diet_guard sync failed',
-      level: 1000,
-      error: error,
-      stackTrace: stackTrace,
-    );
-    AppErrors.instance?.reporter.report(
-      'sync.failed',
-      error,
-      stack: stackTrace,
-    );
-    await SyncHealth.recordFailure();
-    return false;
+Future<bool> attemptSync(
+  Future<void> Function() sync, {
+  Duration retryDelay = const Duration(seconds: 5),
+}) async {
+  var retried = false;
+  while (true) {
+    try {
+      await sync();
+      break;
+    } on Object catch (error, stackTrace) {
+      final transient = isTransientNetworkError(error);
+      if (transient && !retried) {
+        retried = true;
+        log('diet_guard sync dropped, retrying', level: 900, error: error);
+        await Future<void>.delayed(retryDelay);
+        continue;
+      }
+      log(
+        'diet_guard sync failed',
+        level: 1000,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      if (!transient) {
+        AppErrors.instance?.reporter.report(
+          'sync.failed',
+          error,
+          stack: stackTrace,
+        );
+      }
+      await SyncHealth.recordFailure();
+      return false;
+    }
   }
   await SyncHealth.recordSuccess();
   return true;
