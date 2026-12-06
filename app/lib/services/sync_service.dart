@@ -168,29 +168,42 @@ Future<void> _syncExportKeys(RemoteStore client) async {
 /// A device that has no credential contributes an empty log, so it neither
 /// blocks nor clobbers a peer's real value -- it relays it. Mirrors
 /// `diet_guard/_sync_kuchnia.py`.
+///
+/// Best effort, like [_syncExportKeys]: a remote read that fails on both
+/// backends is logged and skipped, so it cannot abort the whole tick. The
+/// read happens before any write, so a skipped step leaves nothing half-done.
 Future<void> _syncKuchniaCredential(RemoteStore client) async {
   if (!KuchniaCredentialService.isInitialized) return;
-  final merged = await syncLog(
-    client: client,
-    deviceId: currentSyncDeviceId,
-    legacyDeviceId: legacySyncDeviceId,
-    pathPrefix: _devicesDir,
-    revsPath: syncRevsDir,
-    localLog: credentialToLog(
-      KuchniaCredentialService.username,
-      KuchniaCredentialService.password,
-      KuchniaCredentialService.editedAt,
-    ),
-    encode: encodeCredentialForPush,
-    decode: parseRemoteCredential,
-    filename: 'kuchnia.json',
-    commitMessage: 'diet_guard_app sync',
-  );
-  final credential = logToCredential(merged);
-  if (credential == null) return;
-  await KuchniaCredentialService.instance.applySynced(
-    credential.username,
-    credential.password,
-    credential.editedAt,
-  );
+  try {
+    final merged = await syncLog(
+      client: client,
+      deviceId: currentSyncDeviceId,
+      legacyDeviceId: legacySyncDeviceId,
+      pathPrefix: _devicesDir,
+      revsPath: syncRevsDir,
+      localLog: credentialToLog(
+        KuchniaCredentialService.username,
+        KuchniaCredentialService.password,
+        KuchniaCredentialService.editedAt,
+      ),
+      encode: encodeCredentialForPush,
+      decode: parseRemoteCredential,
+      filename: 'kuchnia.json',
+      commitMessage: 'diet_guard_app sync',
+    );
+    final credential = logToCredential(merged);
+    if (credential == null) return;
+    await KuchniaCredentialService.instance.applySynced(
+      credential.username,
+      credential.password,
+      credential.editedAt,
+    );
+  } on RemoteSyncError catch (error, stackTrace) {
+    log(
+      'kuchnia credential sync failed',
+      level: 900,
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
 }
