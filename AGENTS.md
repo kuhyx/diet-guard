@@ -18,7 +18,7 @@ show adherence, streaks, a YTD tally and weekly/monthly averages, all derived fr
 - "Send to Claude" worker: `python -m diet_guard claude-worker` ([relay](docs/DOCS-claude-relay.md), [screen](docs/DOCS-log-screen.md))
 - Install: `bash install.sh` (production); app: `cd app && bash install_arch.sh`; run app: `bash run.sh`; phone: `flutter build apk --release`
 - run: `python -m diet_guard gate --demo`
-- test: `python -m pytest -n auto -p no:sugar -q` (python, 100% branch bar from pyproject) then `cd app && flutter test --reporter=compact`
+- test: `python -m pytest -n auto -p no:sugar -q` (python, 100% branch bar from pyproject) then `cd app && flutter test --reporter=compact --concurrency=12` (161 files, ~290 s of CPU, mostly per-file load: the build shim's default of 4 isolates took 69 s, a build-slot overrun; 12 isolates ~40 s, ~3 GiB peak. Shards in ci_mirror.sh keep 2 for the 2 GiB cap)
 - test-changed: `scripts/test_changed.sh` (maps py and app/ dart changes to their tests, no coverage)
 - lint: n/a: dropped (kuhy, 2026-11-27)
 - coverage: n/a: dropped (kuhy, 2026-11-27)
