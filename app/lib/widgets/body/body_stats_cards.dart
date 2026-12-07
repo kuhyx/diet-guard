@@ -8,6 +8,8 @@ import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:material_ui/material_ui.dart';
 
+export 'package:diet_guard_app/widgets/body/ideal_weight_card.dart';
+
 /// The BMI band as glyph + colour (never colour alone): a green check inside
 /// the healthy range, an amber or red arrow towards the side it is off by.
 (IconData, CueKind) bmiBandCue(String category) {
@@ -62,41 +64,6 @@ class BmiCard extends StatelessWidget {
           'Healthy weight for your height (BMI 18.5-24.9)',
           '${oneDecimal(low)}-${oneDecimal(high)} kg',
         ),
-      ],
-    );
-  }
-}
-
-/// Every ideal-weight formula; a dash where one is undefined.
-class IdealWeightCard extends StatelessWidget {
-  /// Creates the card for [bio].
-  const IdealWeightCard({required this.bio, super.key});
-
-  /// The person.
-  final Biometrics bio;
-
-  @override
-  Widget build(BuildContext context) {
-    final formulas = idealWeights(bio);
-    final summary = idealSummary(formulas);
-    return BodySection(
-      semanticLabel: 'Ideal weight',
-      children: [
-        for (final formula in formulas)
-          BodyStatRow.named(formula.name, formatKg(formula.value)),
-        if (summary != null) ...[
-          const Divider(),
-          BodyStatRow.icon(
-            Icons.functions,
-            'Average of all',
-            formatKg(summary.$1),
-          ),
-          BodyStatRow.icon(
-            Icons.swap_horiz,
-            'Ideal range',
-            '${oneDecimal(summary.$2)}-${oneDecimal(summary.$3)} kg',
-          ),
-        ],
       ],
     );
   }

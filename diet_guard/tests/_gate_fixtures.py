@@ -23,6 +23,8 @@ import pytest
 
 from diet_guard import (
     _gatelock,
+    _gatelock_body_goalrow,
+    _gatelock_body_parts,
     _gatelock_body_vars,
     _gatelock_body_widgets,
     _gatelock_budgetedit,
@@ -168,6 +170,8 @@ _GATE_TK_MODULES = (
     # wires them).
     _gatelock_body_vars,
     _gatelock_body_widgets,
+    _gatelock_body_goalrow,
+    _gatelock_body_parts,
     # The History tab's meal-schedule row builds its own tk widgets.
     _gatelock_calendar_schedule,
     # Builds the History tab's StringVars (make_calendar_vars); without the

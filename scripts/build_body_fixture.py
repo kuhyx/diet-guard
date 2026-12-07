@@ -90,6 +90,11 @@ _GOALS = (
     Goal("lose", 0.5, "st", "month", "measured:ACSM"),
     Goal("lose", 12.0, "kg", "year", "measured:Per-km"),
     Goal("lose", 3.0, "kg", "week", "sedentary"),  # far below the floor
+    # Auto rates: the largest 0.05 step keeping the target >= the floor.
+    Goal("lose", 0.3, "kg", "week", "sedentary", auto=True),
+    Goal("lose", 0.3, "kg", "month", "moderate", auto=True, floor=2100),
+    Goal("lose", 1.0, "lb", "week", "extra", auto=True, floor=1500),
+    Goal("gain", 0.25, "kg", "week", "light", auto=True),  # auto is lose-only
 )
 # Phone-published steps outside workouts (one day under the baseline).
 _STEPS = {"2026-09-20": 9000, "2026-09-21": 3500, "2026-09-25": 12000}

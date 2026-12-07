@@ -179,6 +179,12 @@ List<Formula> idealWeights(Biometrics bio) {
   );
 }
 
+/// The target weight until one is typed: the ideal average, rounded up.
+double? defaultTargetKg(Biometrics bio) {
+  final summary = idealSummary(idealWeights(bio));
+  return summary?.$1.ceilToDouble();
+}
+
 /// Resting metabolic rate by every formula, kcal/day.
 ///
 /// Katch-McArdle and Cunningham work from lean mass, so they are null until

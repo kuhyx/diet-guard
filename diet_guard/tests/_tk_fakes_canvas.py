@@ -73,6 +73,9 @@ class FakeCanvas(FakeWidget):
     def create_text(self, *args: object, **kwargs: object) -> int:
         return self._draw("text", args, kwargs)
 
+    def create_polygon(self, *args: object, **kwargs: object) -> int:
+        return self._draw("polygon", args, kwargs)
+
     def coords(self, *args: object, **kwargs: object) -> None:
         pass
 

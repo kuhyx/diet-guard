@@ -17,12 +17,18 @@ from diet_guard._activity_kcal import (
     session_kcal,
 )
 from diet_guard._body_calc import BMI_PRIME_NOTE, TREFETHEN_NOTE, half_up
-from diet_guard._body_energy import KCAL_PER_KG, MIN_TARGET_KCAL, activity_label
+from diet_guard._body_energy import (
+    CALIBRATED,
+    KCAL_PER_KG,
+    MIN_TARGET_KCAL,
+    activity_label,
+)
+from diet_guard._body_report_outlook import calibration_need, kg
 from diet_guard._body_steps import STEP_BASELINE
 from diet_guard._body_store import age_on
 
 if TYPE_CHECKING:
-    from diet_guard._body_energy import Goal
+    from diet_guard._body_energy import Goal, Target
     from diet_guard._body_view import BodyView
     from diet_guard._week_plan import WeekPlan
 
@@ -128,13 +134,23 @@ def bmr_lines(view: BodyView) -> list[str]:
     return lines
 
 
-def goal_sentence(goal: Goal) -> str:
-    """``To lose 0.5 kg / week on Moderate`` -- the goal as words."""
+def goal_sentence(goal: Goal, target: Target | None = None) -> str:
+    """``To lose 0.5 kg / week on Moderate`` -- the goal as words.
+
+    With ``target``: the auto rate actually used, or maintain once the
+    target weight is reached (auto-maintain).
+    """
     activity = activity_label(goal.activity)
+    if target is not None and target.maintained:
+        return f"Target weight reached: to maintain on {activity}"
     if goal.direction == "maintain":
         return f"To maintain on {activity}"
-    amount = f"{goal.amount:g} {goal.weight_unit} / {goal.time_unit}"
-    return f"To {goal.direction} {amount} on {activity}"
+    auto = goal.auto and goal.direction == "lose"
+    used = target is not None and target.kcal is not None and auto
+    amount = target.amount if used and target is not None else goal.amount
+    extra = f" (auto, floor {goal.floor} kcal)" if auto else ""
+    unit = f"{amount:g} {goal.weight_unit} / {goal.time_unit}"
+    return f"To {goal.direction} {unit}{extra} on {activity}"
 
 
 def target_lines(view: BodyView) -> list[str]:
@@ -143,19 +159,25 @@ def target_lines(view: BodyView) -> list[str]:
         return [_NEEDS]
     target = view.numbers.target
     if target.kcal is None or target.tdee is None:
+        if view.goal.activity == CALIBRATED:
+            acc = None if view.outlook is None else view.outlook.accuracy
+            need = calibration_need(acc)
+            return [f"{goal_sentence(view.goal)}: not enough data ({need})."]
         return [
             (
                 f"{goal_sentence(view.goal)}: no workouts published yet "
                 "(the PC publishes them on sync)."
             )
         ]
-    lines = [f"{goal_sentence(view.goal)} eat {target.kcal} kcal a day."]
+    lines = [f"{goal_sentence(view.goal, target)} eat {target.kcal} kcal a day."]
     if target.below_floor:
         lines.append(f"  That is below the {MIN_TARGET_KCAL} kcal floor.")
     lines.append(
         f"  Maintenance {_num(target.tdee)} kcal ({target.bmr_name} resting burn "
         f"x activity); 1 kg of fat = {KCAL_PER_KG:g} kcal."
     )
+    if view.numbers.at_kg != view.weight:
+        lines.append(f"  Computed at {kg(view.numbers.at_kg)} kg (not saved).")
     lines.extend(_wrap("Informational only -- the budget is never changed here.", "  "))
     return lines
 

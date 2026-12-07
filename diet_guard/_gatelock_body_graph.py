@@ -2,9 +2,10 @@
 
 No plotting dependency: the gate runs on system ``/usr/bin/python`` and a
 line, some dots, four gridlines and a shaded healthy band are all a weight
-trend needs. The geometry (:func:`graph_points`, :func:`value_ticks`) is pure
-so it is tested without Tk; :func:`draw_weight_graph` only issues canvas
-calls.
+log needs. The trend, projection, band and target date are an
+:class:`~diet_guard._gatelock_body_projection.Overlay` drawn on top. The
+geometry (:class:`Axis`, :func:`graph_points`, :func:`value_ticks`) is pure so
+it is tested without Tk; :func:`draw_weight_graph` only issues canvas calls.
 
 .. note::
    Imports ``tkinter`` for types only; it never builds widgets, so it is not
@@ -15,8 +16,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
+import math
 from typing import TYPE_CHECKING
 
+from diet_guard._gatelock_body_projection import draw_overlay
 from diet_guard._gatelock_calendar_types import _ACCENT, _COLORS, _MUTED
 from diet_guard._gatelock_glyphs import EMPTY, INFINITE, OK
 from diet_guard._gatelock_typography import CAPTION
@@ -25,8 +28,11 @@ from diet_guard._gatelock_ui import BG, FG
 if TYPE_CHECKING:
     import tkinter as tk
 
+    from diet_guard._gatelock_body_projection import Overlay
+
 __all__ = [
     "GRAPH_RANGES",
+    "Axis",
     "GraphBox",
     "draw_weight_graph",
     "graph_points",
@@ -41,6 +47,8 @@ GRAPH_RANGES: tuple[tuple[str, int | None], ...] = (
     (INFINITE, None),
 )
 _HEALTHY_FILL = "#1f3a2a"
+# The raw weigh-ins sit behind the smoothed trend, so they are drawn thin.
+_RAW_LINE = "#4a5a7a"
 _GRID = "#33363d"
 _DOT_R = 3
 _TICKS = 4
@@ -102,23 +110,55 @@ def value_span(
     return low - pad, high + pad
 
 
-def graph_points(
-    weights: dict[str, float], box: GraphBox, span: tuple[float, float]
-) -> list[tuple[float, float]]:
-    """Canvas points for each weigh-in, time on x (by date), kg on y."""
-    days = sorted(weights)
+@dataclass(frozen=True)
+class Axis:
+    """Maps a day (plus fractional days) and a kg to canvas coordinates.
+
+    ``days`` is the span from ``first`` to the axis end; 0 (one weigh-in,
+    nothing projected) centres everything.
+    """
+
+    box: GraphBox
+    first: date
+    days: float
+    span: tuple[float, float]
+
+    def x(self, day: str, plus: float = 0.0) -> float:
+        """Canvas x for ``day`` plus ``plus`` days."""
+        if self.days <= 0:
+            return self.box.x(0.5)
+        offset = (date.fromisoformat(day) - self.first).days + plus
+        return self.box.x(offset / self.days)
+
+    def y(self, kg: float) -> float:
+        """Canvas y for ``kg``."""
+        low, high = self.span
+        return self.box.y((kg - low) / (high - low))
+
+
+def _axis(
+    days: list[str], box: GraphBox, span: tuple[float, float], end: float
+) -> Axis:
+    """The time axis from the first weigh-in to ``end`` days past the last."""
     first = date.fromisoformat(days[0])
-    total = max((date.fromisoformat(days[-1]) - first).days, 1)
-    low, high = span
-    return [
-        (
-            box.x(
-                (date.fromisoformat(day) - first).days / total if len(days) > 1 else 0.5
-            ),
-            box.y((weights[day] - low) / (high - low)),
-        )
-        for day in days
-    ]
+    last = (date.fromisoformat(days[-1]) - first).days
+    return Axis(box, first, float(last) + end, span)
+
+
+def graph_points(
+    weights: dict[str, float],
+    box: GraphBox,
+    span: tuple[float, float],
+    end: float = 0.0,
+) -> list[tuple[float, float]]:
+    """Canvas points for each weigh-in, time on x (by date), kg on y.
+
+    ``end`` extends the time axis that many days past the last weigh-in (the
+    projection's room).
+    """
+    days = sorted(weights)
+    axis = _axis(days, box, span, end)
+    return [(axis.x(day), axis.y(weights[day])) for day in days]
 
 
 def value_ticks(span: tuple[float, float]) -> list[float]:
@@ -154,6 +194,7 @@ def draw_weight_graph(
     weights: dict[str, float],
     box: GraphBox,
     healthy: tuple[float, float] | None,
+    overlay: Overlay | None = None,
 ) -> None:
     """Redraw the whole graph; an empty range shows a large empty-set mark."""
     canvas.delete("all")
@@ -167,7 +208,8 @@ def draw_weight_graph(
             font=(_COLORS.typography.font_family, _EMPTY_SIZE),
         )
         return
-    span = value_span(list(weights.values()), healthy)
+    extra = [] if overlay is None else overlay.values()
+    span = value_span([*weights.values(), *extra], healthy)
     low, high = span
     if healthy is not None:
         _draw_band(canvas, box, span, healthy)
@@ -177,14 +219,22 @@ def draw_weight_graph(
         canvas.create_text(
             box.left - 6, y, text=f"{value:.1f}", anchor="e", fill=_MUTED, font=font
         )
-    points = graph_points(weights, box, span)
+    days = sorted(weights)
+    end = 0.0 if overlay is None else overlay.end_after(days[-1])
+    axis = _axis(days, box, span, end)
+    points = graph_points(weights, box, span, end)
     if len(points) > 1:
-        canvas.create_line(*[c for p in points for c in p], fill=_ACCENT, width=2)
+        raw = _ACCENT if overlay is None else _RAW_LINE
+        canvas.create_line(*[c for p in points for c in p], fill=raw, width=1)
     for x, y in points:
         canvas.create_oval(
             x - _DOT_R, y - _DOT_R, x + _DOT_R, y + _DOT_R, fill=_ACCENT, outline=BG
         )
-    days = sorted(weights)
+    if overlay is not None:
+        draw_overlay(canvas, axis, overlay)
     base = box.height - box.bottom + 14
+    last = axis.first + timedelta(days=math.ceil(axis.days))
     canvas.create_text(box.x(0), base, text=days[0], anchor="w", fill=FG, font=font)
-    canvas.create_text(box.x(1), base, text=days[-1], anchor="e", fill=FG, font=font)
+    canvas.create_text(
+        box.x(1), base, text=last.isoformat(), anchor="e", fill=FG, font=font
+    )

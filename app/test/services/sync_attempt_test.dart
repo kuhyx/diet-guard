@@ -3,6 +3,7 @@ import 'package:crdt_sync_flutter/crdt_sync_flutter.dart'
     show AppErrors, AppErrorsConfig, ErrorQueue;
 import 'package:diet_guard_app/services/sync_attempt.dart';
 import 'package:diet_guard_app/services/sync_health.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -87,6 +88,21 @@ void main() {
       expect((await SyncHealth.read()).failureKind, SyncFailureKind.failed);
       expect(queue.entries, isEmpty);
     });
+
+    test(
+      'prints the retry and the offline failure (logcat in release)',
+      () async {
+        final printed = <String>[];
+        final saved = debugPrint;
+        debugPrint = (message, {wrapWidth}) => printed.add(message ?? '');
+        addTearDown(() => debugPrint = saved);
+        await attemptSync(() async => throw drop, retryDelay: Duration.zero);
+        expect(printed, hasLength(2));
+        expect(printed[0], startsWith('diet_guard sync dropped, retrying: '));
+        expect(printed[0], contains('Software caused connection abort'));
+        expect(printed[1], startsWith('diet_guard sync failed (offline): '));
+      },
+    );
 
     test('then a real error on the retry is still filed', () async {
       var calls = 0;

@@ -21,7 +21,9 @@ rather than merely asserting that a widget was constructed.
 from __future__ import annotations
 
 __all__ = [
+    "FakeMenu",
     "FakeNotebook",
+    "FakeOptionMenu",
     "FakeRadiobutton",
     "FakeSpinbox",
     "FakeStyle",
@@ -107,6 +109,31 @@ class FakeWidget:
 
     def winfo_screenheight(self) -> int:
         return 768
+
+
+class FakeMenu:
+    """The drop-down menu inside a :class:`FakeOptionMenu`.
+
+    Records each ``entryconfigure`` as ``states[index]`` so a test can assert
+    an entry was disabled (the Body tab's Calibrated choice without data).
+    """
+
+    def __init__(self) -> None:
+        self.states: dict[int, object] = {}
+
+    def entryconfigure(self, index: int, **kwargs: object) -> None:
+        self.states[index] = kwargs.get("state")
+
+
+class FakeOptionMenu(FakeWidget):
+    """``tk.OptionMenu``: ``widget["menu"]`` is its :class:`FakeMenu`."""
+
+    def __getitem__(self, key: str) -> FakeMenu:
+        if key != "menu":
+            raise KeyError(key)
+        menu = self.__dict__.setdefault("_menu", FakeMenu())
+        assert isinstance(menu, FakeMenu)
+        return menu
 
 
 class FakeNotebook(FakeWidget):

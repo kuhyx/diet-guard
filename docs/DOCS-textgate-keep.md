@@ -48,6 +48,11 @@ Chrome window answer errors with a status code and an empty body.
 ## DOUBT rows (kuhy to confirm or file a task)
 
 - `MET` next to kcal figures (activity rows), and unit symbols `kcal kg lb st cm km min`: bare identifiers beside a number.
+  - The `Body` target and goal views paint them too.
+    `app/lib/widgets/body/goal_amount_dialog.dart` paints the `kcal` floor.
+    `app/lib/widgets/body/goal_card.dart` paints `@ n kg`.
+    `app/lib/widgets/body/kg_dialog.dart` paints `kg`.
+    `app/lib/widgets/body/weight_chart_projection.dart` paints the target `kg`.
 - Formula proper names painted outside the activity sheet: `app/lib/widgets/body/body_stats_cards.dart`, `goal_card.dart` (BMI Prime, Trefethen, ideal-weight and resting-burn formula names). The Tk gate dropped them.
 - Workout names (`session.label`, `session.kind`) are PC-published content.
 

@@ -16,13 +16,16 @@ import 'dart:developer';
 import 'package:crdt_sync/crdt_sync.dart' show RemoteSyncError;
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show AppErrors;
 import 'package:diet_guard_app/services/sync_health.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 
 /// Whether [error] is a dropped connection rather than a fault of the app.
 ///
 /// `FirebaseRestClient` and `GitHubClient` word every transport drop (reset,
-/// "Software caused connection abort", DNS, timeout) as `network error ...`,
-/// and `MirrorStore` wraps both backends' messages the same way. HTTP status
-/// errors, locked keys and parse errors never start with that text.
+/// "Software caused connection abort", DNS, timeout) as `network error ...`.
+/// `MirrorStore` drops both causes from its both-failed message, so
+/// `syncBackend()` wraps it (`sync_backend_causes.dart`) to say
+/// `network error: both backends unreachable ...` when both were drops. HTTP
+/// status errors, locked keys and parse errors never start with that text.
 bool isTransientNetworkError(Object error) =>
     error is RemoteSyncError && error.message.startsWith('network error');
 
@@ -51,6 +54,9 @@ Future<bool> attemptSync(
       if (transient && !retried) {
         retried = true;
         log('diet_guard sync dropped, retrying', level: 900, error: error);
+        // `log` only feeds the VM service; this line reaches logcat in a
+        // release build too, so a retry can be seen on the phone.
+        debugPrint('diet_guard sync dropped, retrying: $error');
         await Future<void>.delayed(retryDelay);
         continue;
       }
@@ -59,6 +65,10 @@ Future<bool> attemptSync(
         level: 1000,
         error: error,
         stackTrace: stackTrace,
+      );
+      debugPrint(
+        'diet_guard sync failed (${transient ? 'offline' : 'reported'}): '
+        '$error',
       );
       if (!transient) {
         AppErrors.instance?.reporter.report(

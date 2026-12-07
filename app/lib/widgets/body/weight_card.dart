@@ -14,10 +14,13 @@ export 'package:diet_guard_app/widgets/body/dated_value_card.dart';
 /// Weight: 20-400 kg; wake-alarm weigh-ins land here too.
 class WeightCard extends StatelessWidget {
   /// Creates the card.
-  const WeightCard({required this.onChanged, super.key});
+  const WeightCard({required this.onChanged, this.targetWeight, super.key});
 
   /// Called once a value has been written or deleted.
   final VoidCallback onChanged;
+
+  /// The effective target weight (saved or default), or null.
+  final double? targetWeight;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +37,7 @@ class WeightCard extends StatelessWidget {
       onSave: body.setWeight,
       onDelete: body.deleteWeight,
       onChanged: onChanged,
+      targetWeight: targetWeight,
     );
   }
 }

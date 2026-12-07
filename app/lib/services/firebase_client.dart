@@ -12,6 +12,7 @@ import 'dart:developer';
 import 'package:crdt_sync/crdt_sync.dart';
 import 'package:diet_guard_app/services/firebase_backend.dart';
 import 'package:diet_guard_app/services/google_sign_in_backend.dart';
+import 'package:diet_guard_app/services/sync_backend_causes.dart';
 import 'package:http/http.dart' as http;
 
 /// Returns a signed-in Firebase client, or null when not configured.
@@ -187,9 +188,13 @@ Future<FirebaseRestClient?> openFirebaseWithGoogle({
 /// Firebase — a normal state during the cutover, not an error, and also the
 /// rollback. Reads union both, so a device that has not moved yet still
 /// converges.
+///
+/// The mirror keeps each backend's error, so a read that fails on both sides
+/// because the phone went offline is retried as a drop rather than filed as
+/// `sync.failed` (see `sync_backend_causes.dart`).
 Future<RemoteStore> syncBackend(RemoteStore github) async {
   final firebase = await openFirebase();
   return firebase == null
       ? github
-      : MirrorStore(primary: firebase, mirror: github);
+      : mirrorWithCauses(primary: firebase, mirror: github);
 }

@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from diet_guard import _gatelock_glyphs as g
 from diet_guard._activity_kcal import FORMULAS, session_kcal
 from diet_guard._body_calc import half_up
-from diet_guard._body_energy import MEASURED_PREFIX, MIN_TARGET_KCAL
+from diet_guard._body_energy import CALIBRATED, MEASURED_PREFIX, MIN_TARGET_KCAL
 from diet_guard._body_store import age_on
 
 if TYPE_CHECKING:
@@ -26,6 +26,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "ACTIVITY",
+    "CALIBRATED_GLYPH",
     "activity_glyphs",
     "bmi_glyphs",
     "bmr_glyphs",
@@ -40,7 +41,10 @@ _SESSIONS_SHOWN = 10
 # Measured-exercise methods: MET keeps its acronym (a DOUBT row in keep.md),
 # ACSM's speed equations are a slope, Per-km is its own unit.
 METHOD: dict[str, str] = {"MET": "MET", "ACSM": "↗", "Per-km": "/km"}
-# The activity picker: a rising bar per level, then the measured methods.
+# Calibrated: maintenance learned from the user's own intake and trend.
+CALIBRATED_GLYPH = "◈"
+# The activity picker: a rising bar per level, the measured methods, then
+# Calibrated.
 ACTIVITY: dict[str, str] = {
     "sedentary": "▁",
     "light": "▂",
@@ -48,6 +52,7 @@ ACTIVITY: dict[str, str] = {
     "very": "▆",
     "extra": "█",
     **{f"{MEASURED_PREFIX}{n}": f"{g.MEASURED} {METHOD[n]}" for n in FORMULAS},
+    CALIBRATED: CALIBRATED_GLYPH,
 }
 # Week-plan day sources: logged, typed, still planned, missed.
 _SOURCE = {"logged": g.OK, "typed": g.EDIT, "plan": "○", "unlogged": "?"}

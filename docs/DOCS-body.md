@@ -48,7 +48,8 @@ Pushed as `diet-guard-sync/devices/<device-id>/body.json`, a `crdt_sync` Log:
 | `profile`        | `birth`    | `"YYYY-MM-DD"`                          |
 | `profile`        | `height_cm`| number                                  |
 | `profile`        | `sex`      | `"m"` / `"f"`                           |
-| `profile`        | `goal`     | `{"dir","amt","wu","tu","act"}`         |
+| `profile`        | `goal`     | `{"dir","amt","wu","tu","act","auto","fl"}` |
+| `profile`        | `target_kg`| `number` / `null`                       |
 | `w:<YYYY-MM-DD>` | `kg`       | `{"kg": number or null, "src": string}` |
 | `bf:<YYYY-MM-DD>`| `pct`      | `{"pct": number or null}`               |
 | `st:<YYYY-MM-DD>`| `n`        | `{"n": integer}`                        |
@@ -134,6 +135,75 @@ every formula's daily total. Heart-rate input was dropped at the user's call.
   `unlogged` and planned like a remaining day.
 
 Rounding is `half_up` on both sides, never `round`.
+
+## The trend line tells you when you reach the target
+
+`_body_trend.py`, `_body_accuracy.py` and `_body_outlook.py` hold the code.
+The phone keeps the same code in `body_trend.dart` and `body_accuracy.dart`.
+Both sides share one test file, `tests/fixtures/body_trend.json`.
+
+- The trend line smooths the weigh-ins on the graph.
+  Each day, it moves 10 % of the way to that day's weight.
+  A straight line fills the days with no weigh-in.
+  So one meal with lots of salt does not shift it much.
+- We fit a straight line to the weigh-ins in the range you pick.
+  The graph lets you pick 30, 90, or 365 days, or all of them.
+  It picks 90 days at first.
+  The CLI fits the line on 90 days each time.
+  Each range button fits the line once more.
+- The old rule says that each 1 kg of loss takes 7700 kcal.
+  So that rule sees too much loss in the long run (Thomas and others, 2013).
+  We use the model of Hall and others instead (2011, *Lancet* 378:826).
+  Each kg you lose cuts your burn by about 24 kcal a day.
+  So you lose less each week, and the curve nears a floor.
+  We give the date when that curve meets the target.
+- The rate we fit has an error.
+  Its 95 % range gives a slow curve and a fast curve.
+  The graph shades the band between them.
+  The two curves also give the range of dates.
+- `not on track` means that the curve never meets the target.
+  Two things can cause it.
+  You gain weight, or the floor sits above the target.
+  If the date lies past 2 years, the text reads `> 2 y`.
+  We cut the line there too.
+  `Target reached` means that the trend sits at or below the target.
+
+The `target_kg` field holds the target weight.
+An empty field (`null`) means the default.
+The default takes the mean of the ideal weights and rounds it up.
+It gives 65 kg, say.
+You set it in the ⊙ field on the gate, or with `body --target-kg 66`.
+`--target-kg 0` clears it.
+
+The goal keeps two more fields: `auto` and `fl`.
+With `auto` on, a lose goal picks the top rate the floor lets pass.
+The floor keeps the day's kcal at 2000 or more by default.
+The rate drops in steps of 0.05 till the day's kcal meets the floor.
+`amt` keeps the last rate you typed.
+
+The goal row shows `@ n kg`, your last weigh-in.
+You can type a new weight there to see its kcal.
+The app does not save it.
+
+Once the trend hits the target, the app treats a lose goal as `maintain`.
+The app drops this once the trend tops the target plus 1 kg.
+This does not change the saved goal.
+
+A check tests each activity choice on your past days.
+It reads the last 28 full days.
+It counts only the days with food in the log.
+A day with no log tells us nothing.
+For each activity choice, it adds up burn less food on those days.
+Each 7700 kcal of that sum makes 1 kg of the guessed loss.
+It sets that guess next to how much the trend moved.
+From your food and the trend, it works out your true burn.
+The code calls it `implied_tdee`.
+A mark shows the choice that fits best.
+
+The `Calibrated` choice takes that true burn and moves it to your weight now.
+The move adds the change in Mifflin BMR, times 1.2.
+It needs 14 days in the check with both food and a weigh-in.
+Till then it shows `not enough data`, and the gate locks the choice.
 
 ## Parity
 

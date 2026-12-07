@@ -29,6 +29,7 @@ __all__ = [
     "Formula",
     "bmi_report",
     "bmr_formulas",
+    "default_target_kg",
     "half_up",
     "healthy_range",
     "ideal_summary",
@@ -176,6 +177,12 @@ def ideal_summary(formulas: tuple[Formula, ...]) -> tuple[float, float, float] |
     if not values:
         return None
     return sum(values) / len(values), min(values), max(values)
+
+
+def default_target_kg(bio: Biometrics) -> float | None:
+    """The target weight until one is typed: the ideal average, rounded up."""
+    summary = ideal_summary(ideal_weights(bio))
+    return None if summary is None else float(math.ceil(summary[0]))
 
 
 def bmr_formulas(

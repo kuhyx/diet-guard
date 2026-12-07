@@ -47,6 +47,8 @@ void main() {
       'wu': 'lb',
       'tu': 'month',
       'act': 'measured:ACSM',
+      'auto': false,
+      'fl': 2000,
     });
     expect(
       BodyService.instance.document.profile[profileBirth]!.t,

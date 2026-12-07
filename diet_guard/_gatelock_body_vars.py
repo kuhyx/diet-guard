@@ -37,6 +37,8 @@ BLOCKS: tuple[str, ...] = (
     "bmr",
     "workouts",
     "plan",
+    "outlook",
+    "accuracy",
 )
 
 
@@ -66,7 +68,13 @@ class LogVars:
 
 @dataclass
 class GoalVars:
-    """The goal sentence's five choices (activity holds its menu label)."""
+    """The goal sentence's choices (activity holds its menu label).
+
+    ``auto`` is ``"1"``/``"0"`` (the auto-rate toggle) and ``floor`` its kcal
+    floor, both saved in the goal; ``at_kg`` is the @ weight the target is
+    computed at (never saved); ``target`` is the typed target weight (empty
+    = the ideal-average default).
+    """
 
     direction: tk.StringVar = field(default_factory=_var)
     amount: tk.StringVar = field(default_factory=_var)
@@ -74,6 +82,10 @@ class GoalVars:
     time_unit: tk.StringVar = field(default_factory=_var)
     activity: tk.StringVar = field(default_factory=_var)
     answer: tk.StringVar = field(default_factory=_var)
+    auto: tk.StringVar = field(default_factory=lambda: _var("0"))
+    floor: tk.StringVar = field(default_factory=_var)
+    at_kg: tk.StringVar = field(default_factory=_var)
+    target: tk.StringVar = field(default_factory=_var)
 
 
 @dataclass
@@ -110,6 +122,7 @@ class BodyCallbacks:
     save_body_fat: Callable[[], None]
     delete_body_fat: Callable[[], None]
     goal_changed: Callable[[], None]
+    save_target: Callable[[], None]
     set_range: Callable[[int | None], None]
     recalc: Callable[[], None]
 
@@ -120,3 +133,4 @@ class BodyWidgets:
 
     frame: tk.Frame
     canvas: tk.Canvas
+    activity_menu: tk.OptionMenu

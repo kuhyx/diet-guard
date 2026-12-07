@@ -14,8 +14,12 @@ class BodySection extends StatelessWidget {
   const BodySection({
     required this.semanticLabel,
     required this.children,
+    this.onTap,
     super.key,
   });
+
+  /// Makes the whole card tappable (e.g. to edit what it shows), or null.
+  final VoidCallback? onTap;
 
   /// Spoken name of the section.
   final String semanticLabel;
@@ -30,11 +34,15 @@ class BodySection extends StatelessWidget {
       label: semanticLabel,
       child: Card(
         margin: const EdgeInsets.only(bottom: AppSpacing.md),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: children,
+        clipBehavior: onTap == null ? Clip.none : Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: children,
+            ),
           ),
         ),
       ),

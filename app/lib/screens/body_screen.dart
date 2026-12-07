@@ -11,21 +11,18 @@ library;
 import 'dart:async';
 
 import 'package:diet_guard_app/screens/body_screen_data.dart';
+import 'package:diet_guard_app/screens/body_screen_tiles.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/services/body_energy.dart';
-import 'package:diet_guard_app/services/body_prefs.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/health_steps.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
-import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
 import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/activity_card.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:diet_guard_app/widgets/body/body_stats_cards.dart';
 import 'package:diet_guard_app/widgets/body/body_tile_grid.dart';
-import 'package:diet_guard_app/widgets/body/goal_card.dart';
 import 'package:diet_guard_app/widgets/body/profile_card.dart';
 import 'package:diet_guard_app/widgets/body/week_plan_card.dart';
 import 'package:diet_guard_app/widgets/body/weight_card.dart';
@@ -105,11 +102,9 @@ class _BodyScreenState extends State<BodyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final body = BodyService.instance;
-    final today = DateTime.now();
-    final bio = currentBiometrics(body, today);
-    final (exercise, _, _) = bodyExercise(body, bio, today);
-    final tiles = _tiles(body, bio, exercise);
+    final tiles = _tiles(
+      BodyDerived.of(BodyService.instance, _logged, DateTime.now()),
+    );
     return Scaffold(
       appBar: AppBar(),
       body: Padding(
@@ -145,14 +140,11 @@ class _BodyScreenState extends State<BodyScreen> {
 
   /// Every section as a tile: the profile first while it is incomplete, last
   /// otherwise (decided once, see [_profileAtTop]).
-  List<BodyTileSpec> _tiles(
-    BodyService body,
-    Biometrics? bio,
-    Map<String, double>? exercise,
-  ) {
-    final weight = body.latestWeight?.$2;
-    final bodyFat = body.latestBodyFat?.$2;
-    final age = bodyAgeText(body, DateTime.now());
+  List<BodyTileSpec> _tiles(BodyDerived d) {
+    final body = d.body;
+    final bio = d.bio;
+    final bodyFat = d.bodyFat;
+    final age = bodyAgeText(body, d.today);
     final profile = BodyTileSpec(
       semanticLabel: 'Profile',
       icon: Icons.person,
@@ -160,45 +152,10 @@ class _BodyScreenState extends State<BodyScreen> {
       valueIcon: age == null ? null : Icons.cake,
       builder: (_) => ProfileCard(onSaved: _onChanged),
     );
-    final goal = bio == null
-        ? null
-        : goalTarget(
-            savedGoal(body),
-            tableBmr(bio, bodyFat).value!,
-            tableBmr(bio, bodyFat).name,
-            exercise,
-          ).kcal;
     return [
       if (_profileAtTop) profile,
-      BodyTileSpec(
-        semanticLabel: 'Daily calorie target',
-        icon: Icons.flag,
-        value: goal == null ? null : '$goal',
-        valueIcon: goal == null ? null : MacroKind.kcal.icon,
-        builder: (_) => bio == null
-            ? BodySection(
-                semanticLabel: 'Daily calorie target',
-                children: [
-                  Row(
-                    children: [
-                      for (final icon in bodyMissingIcons(body))
-                        StatusCue(
-                          kind: CueKind.warn,
-                          icon: icon,
-                          semanticLabel: bodyMissingNote(body),
-                        ),
-                    ],
-                  ),
-                ],
-              )
-            : GoalCard(bio: bio, exercise: exercise, bodyFatPct: bodyFat),
-      ),
-      BodyTileSpec(
-        semanticLabel: 'Weight',
-        icon: Icons.monitor_weight,
-        value: weight == null ? null : formatKg(weight),
-        builder: (_) => WeightCard(onChanged: _onChanged),
-      ),
+      goalTile(d),
+      weightTile(d, _onChanged),
       if (bio != null) ...[
         BodyTileSpec(
           semanticLabel: 'BMI',
@@ -206,11 +163,7 @@ class _BodyScreenState extends State<BodyScreen> {
           value: oneDecimal(bmiReport(bio).bmi),
           builder: (_) => BmiCard(bio: bio),
         ),
-        BodyTileSpec(
-          semanticLabel: 'Ideal weight',
-          icon: Icons.balance,
-          builder: (_) => IdealWeightCard(bio: bio),
-        ),
+        idealTile(d, bio, _onChanged),
         BodyTileSpec(
           semanticLabel: 'Resting metabolism (BMR)',
           icon: Icons.bedtime,
@@ -227,6 +180,7 @@ class _BodyScreenState extends State<BodyScreen> {
           builder: (_, canConnect, _) => _activityCard(canConnect: canConnect),
         ),
       ),
+      if (bio != null) accuracyTile(d),
       BodyTileSpec(
         semanticLabel: 'Week planner',
         icon: Icons.calendar_view_week,

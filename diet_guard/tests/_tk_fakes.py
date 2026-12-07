@@ -26,6 +26,7 @@ from types import SimpleNamespace
 from diet_guard.tests._tk_fakes_canvas import FakeCanvas, FakeScrollbar
 from diet_guard.tests._tk_fakes_containers import (
     FakeNotebook,
+    FakeOptionMenu,
     FakeRadiobutton,
     FakeSpinbox,
     FakeStyle,
@@ -44,6 +45,7 @@ __all__ = [
     "FakeEntry",
     "FakeListbox",
     "FakeNotebook",
+    "FakeOptionMenu",
     "FakeRadiobutton",
     "FakeScrollbar",
     "FakeSpinbox",
@@ -164,7 +166,7 @@ _FAKE_TK = SimpleNamespace(
     Frame=FakeWidget,
     Label=FakeWidget,
     Button=FakeWidget,
-    OptionMenu=FakeWidget,
+    OptionMenu=FakeOptionMenu,
     Radiobutton=FakeRadiobutton,
     Checkbutton=FakeWidget,
     Entry=FakeEntry,

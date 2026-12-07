@@ -22,13 +22,15 @@ IconData timeUnitIcon(String unit) => switch (unit) {
 };
 
 /// The five levels ramp from a chair to a barbell; a measured choice wears
-/// its formula's glyph (the same one the Activity sheet shows next to kcal).
+/// its formula's glyph (the same one the Activity sheet shows next to kcal);
+/// Calibrated (learned from the scale and the food log) is a tuning dial.
 IconData activityIcon(String key) => switch (key) {
   'sedentary' => Icons.chair,
   'light' => Icons.directions_walk,
   'moderate' => Icons.directions_bike,
   'very' => Icons.directions_run,
   'extra' => Icons.fitness_center,
+  calibrated => Icons.tune,
   _ when key.startsWith(measuredPrefix) =>
     formulaIcons[key.substring(measuredPrefix.length)] ?? Icons.speed,
   _ => Icons.speed,

@@ -112,11 +112,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2209,
      "tdee": 2759.0,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -125,11 +129,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2411,
      "tdee": 2136.0,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -138,11 +146,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 3382,
      "tdee": 3382.0,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -151,11 +163,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1949,
      "tdee": 2447.5,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -164,11 +180,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -779,
      "tdee": 3070.5,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -177,11 +197,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1563,
      "tdee": 2366.26,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -190,11 +214,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2104,
      "tdee": 2357.054285714286,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -203,11 +231,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1164,
      "tdee": 2136.0,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2026,
+     "tdee": 2136.0,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.1,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 2101,
+     "tdee": 2759.0,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 2.6,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1511,
+     "tdee": 3382.0,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 3.75,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2723,
+     "tdee": 2447.5,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -216,11 +316,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2206,
      "tdee": 2756.396,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -229,11 +333,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2409,
      "tdee": 2133.984,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -242,11 +350,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 3379,
      "tdee": 3378.8079999999995,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -255,11 +367,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1946,
      "tdee": 2445.19,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -268,11 +384,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -782,
      "tdee": 3067.602,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -281,11 +401,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1561,
      "tdee": 2364.2439999999997,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -294,11 +418,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2102,
      "tdee": 2355.038285714286,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -307,11 +435,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1166,
      "tdee": 2133.984,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2024,
+     "tdee": 2133.984,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.1,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 2111,
+     "tdee": 2756.396,
+     "bmr_name": "Katch-McArdle",
+     "amount": 2.55,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1508,
+     "tdee": 3378.8079999999995,
+     "bmr_name": "Katch-McArdle",
+     "amount": 3.75,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2720,
+     "tdee": 2445.19,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     }
    ]
   },
@@ -426,11 +626,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1419,
      "tdee": 1968.8875,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -439,11 +643,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1799,
      "tdee": 1524.3,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -452,11 +660,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2413,
      "tdee": 2413.475,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -465,11 +677,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1248,
      "tdee": 1746.59375,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -478,11 +694,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1659,
      "tdee": 2191.18125,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -491,11 +711,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 899,
      "tdee": 1702.2885044642858,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -504,11 +728,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1442,
      "tdee": 1695.0965401785713,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -517,11 +745,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1776,
      "tdee": 1524.3,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 1524,
+     "tdee": 1524.3,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 1969,
+     "tdee": 1968.8875,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1515,
+     "tdee": 2413.475,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 1.8,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2022,
+     "tdee": 1746.59375,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -530,11 +830,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1729,
      "tdee": 2278.8875000000003,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -543,11 +847,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2039,
      "tdee": 1764.3,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -556,11 +864,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2793,
      "tdee": 2793.475,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -569,11 +881,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1523,
      "tdee": 2021.59375,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -582,11 +898,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1314,
      "tdee": 2536.18125,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -595,11 +915,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1139,
      "tdee": 1942.2885044642858,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -608,11 +932,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1682,
      "tdee": 1935.0965401785713,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -621,11 +949,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1536,
      "tdee": 1764.3,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 1764,
+     "tdee": 1764.3,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 2102,
+     "tdee": 2278.8875000000003,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.7,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1521,
+     "tdee": 2793.475,
+     "bmr_name": "Katch-McArdle",
+     "amount": 2.55,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2297,
+     "tdee": 2021.59375,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     }
    ]
   },
@@ -740,11 +1140,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1235,
      "tdee": 1784.825,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -753,11 +1157,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1657,
      "tdee": 1381.8,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -766,11 +1174,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2188,
      "tdee": 2187.85,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -779,11 +1191,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1084,
      "tdee": 1583.3125,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -792,11 +1208,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1864,
      "tdee": 1986.3375,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -805,11 +1225,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 719,
      "tdee": 1522.7526785714285,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -818,11 +1242,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1264,
      "tdee": 1516.9991071428572,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -831,11 +1259,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1918,
      "tdee": 1381.8,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 1382,
+     "tdee": 1381.8,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 1785,
+     "tdee": 1784.825,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1514,
+     "tdee": 2187.85,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 1.35,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 1858,
+     "tdee": 1583.3125,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -844,11 +1344,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1388,
      "tdee": 1937.8100000000002,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -857,11 +1361,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1775,
      "tdee": 1500.24,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -870,11 +1378,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2375,
      "tdee": 2375.38,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -883,11 +1395,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1220,
      "tdee": 1719.025,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -896,11 +1412,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1693,
      "tdee": 2156.5950000000003,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -909,11 +1429,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 838,
      "tdee": 1641.1926785714286,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -922,11 +1446,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1382,
      "tdee": 1635.4391071428572,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -935,11 +1463,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1800,
      "tdee": 1500.24,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 1500,
+     "tdee": 1500.24,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 1938,
+     "tdee": 1937.8100000000002,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1502,
+     "tdee": 2375.38,
+     "bmr_name": "Katch-McArdle",
+     "amount": 1.75,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 1994,
+     "tdee": 1719.025,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     }
    ]
   },
@@ -1054,11 +1654,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2029,
      "tdee": 2578.8125,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1067,11 +1671,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2272,
      "tdee": 1996.5,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1080,11 +1688,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 3161,
      "tdee": 3161.125,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1093,11 +1705,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1789,
      "tdee": 2287.65625,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1106,11 +1722,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -980,
      "tdee": 2869.96875,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1119,11 +1739,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1380,
      "tdee": 2182.960044642857,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1132,11 +1756,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1922,
      "tdee": 2175.480401785714,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1145,11 +1773,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1303,
      "tdee": 1996.5,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 1997,
+     "tdee": 1996.5,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 2111,
+     "tdee": 2578.8125,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 1.85,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1515,
+     "tdee": 3161.125,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 3.3,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2563,
+     "tdee": 2287.65625,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1158,11 +1858,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1797,
      "tdee": 2347.103,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1171,11 +1875,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2092,
      "tdee": 1817.1119999999999,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1184,11 +1892,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2877,
      "tdee": 2877.094,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1197,11 +1909,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1583,
      "tdee": 2082.1075,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1210,11 +1926,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1238,
      "tdee": 2612.0985,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1223,11 +1943,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1200,
      "tdee": 2003.572044642857,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1236,11 +1960,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 1743,
      "tdee": 1996.0924017857142,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1249,11 +1977,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -1483,
      "tdee": 1817.1119999999999,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 1817,
+     "tdee": 1817.1119999999999,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 2107,
+     "tdee": 2347.103,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.95,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1505,
+     "tdee": 2877.094,
+     "bmr_name": "Katch-McArdle",
+     "amount": 2.75,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2357,
+     "tdee": 2082.1075,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     }
    ]
   },
@@ -1368,11 +2168,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2870,
      "tdee": 3420.4625,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1381,11 +2185,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2923,
      "tdee": 2648.1,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1394,11 +2202,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 4193,
      "tdee": 4192.825,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1407,11 +2219,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2535,
      "tdee": 3034.28125,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1420,11 +2236,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -43,
      "tdee": 3806.64375,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1433,11 +2253,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2197,
      "tdee": 2999.802635178571,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1446,11 +2270,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2733,
      "tdee": 2985.844470892857,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": null,
@@ -1459,11 +2287,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -652,
      "tdee": 2648.1,
-     "bmr_name": "Mifflin-St Jeor"
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2043,
+     "tdee": 2648.1,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.55,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 2105,
+     "tdee": 3420.4625,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 5.2,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1523,
+     "tdee": 4192.825,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 5.35,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": null,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 3309,
+     "tdee": 3034.28125,
+     "bmr_name": "Mifflin-St Jeor",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1472,11 +2372,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "moderate"
+      "act": "moderate",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 3333,
      "tdee": 3883.3160600000006,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1485,11 +2389,15 @@
       "amt": 0.25,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 3281,
      "tdee": 3006.43824,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1498,11 +2406,15 @@
       "amt": 0.5,
       "wu": "kg",
       "tu": "week",
-      "act": "extra"
+      "act": "extra",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 4760,
      "tdee": 4760.19388,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1511,11 +2423,15 @@
       "amt": 1.0,
       "wu": "lb",
       "tu": "week",
-      "act": "light"
+      "act": "light",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2946,
      "tdee": 3444.8771500000003,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 1.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1524,11 +2440,15 @@
       "amt": 500.0,
       "wu": "g",
       "tu": "day",
-      "act": "very"
+      "act": "very",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 472,
      "tdee": 4321.754970000001,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 500.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1537,11 +2457,15 @@
       "amt": 0.5,
       "wu": "st",
       "tu": "month",
-      "act": "measured:ACSM"
+      "act": "measured:ACSM",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 2555,
      "tdee": 3358.140875178571,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.5,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1550,11 +2474,15 @@
       "amt": 12.0,
       "wu": "kg",
       "tu": "year",
-      "act": "measured:Per-km"
+      "act": "measured:Per-km",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": 3091,
      "tdee": 3344.182710892857,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 12.0,
+     "maintained": false
     },
     {
      "body_fat_pct": 18.5,
@@ -1563,11 +2491,83 @@
       "amt": 3.0,
       "wu": "kg",
       "tu": "week",
-      "act": "sedentary"
+      "act": "sedentary",
+      "auto": false,
+      "fl": 2000
      },
      "kcal": -294,
      "tdee": 3006.43824,
-     "bmr_name": "Katch-McArdle"
+     "bmr_name": "Katch-McArdle",
+     "amount": 3.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "week",
+      "act": "sedentary",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 2016,
+     "tdee": 3006.43824,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.9,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 0.3,
+      "wu": "kg",
+      "tu": "month",
+      "act": "moderate",
+      "auto": true,
+      "fl": 2100
+     },
+     "kcal": 2112,
+     "tdee": 3883.3160600000006,
+     "bmr_name": "Katch-McArdle",
+     "amount": 7.0,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "lose",
+      "amt": 1.0,
+      "wu": "lb",
+      "tu": "week",
+      "act": "extra",
+      "auto": true,
+      "fl": 1500
+     },
+     "kcal": 1517,
+     "tdee": 4760.19388,
+     "bmr_name": "Katch-McArdle",
+     "amount": 6.5,
+     "maintained": false
+    },
+    {
+     "body_fat_pct": 18.5,
+     "goal": {
+      "dir": "gain",
+      "amt": 0.25,
+      "wu": "kg",
+      "tu": "week",
+      "act": "light",
+      "auto": true,
+      "fl": 2000
+     },
+     "kcal": 3720,
+     "tdee": 3444.8771500000003,
+     "bmr_name": "Katch-McArdle",
+     "amount": 0.25,
+     "maintained": false
     }
    ]
   }

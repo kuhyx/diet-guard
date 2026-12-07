@@ -2,6 +2,7 @@
 library;
 
 import 'package:diet_guard_app/services/activity_kcal.dart';
+import 'package:diet_guard_app/services/body_accuracy.dart';
 import 'package:diet_guard_app/services/body_calc.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/body_steps.dart';
@@ -53,6 +54,34 @@ Map<String, int> stepsByDay(BodyService body) =>
     windowDays(all, today, byDay),
   );
 }
+
+/// The person at another weight [kg].
+Biometrics bioAt(Biometrics bio, double kg) => Biometrics(
+  weightKg: kg,
+  heightCm: bio.heightCm,
+  ageYears: bio.ageYears,
+  isMale: bio.isMale,
+);
+
+/// The 28-day formula-accuracy table from the stored weights, workouts and
+/// steps and the food log's [logged] kcal per day; null without a person or
+/// without data.
+Accuracy? bodyAccuracy(
+  BodyService body,
+  Biometrics? bio,
+  Map<String, double> logged,
+  DateTime today,
+) => bio == null
+    ? null
+    : accuracy(
+        weights: body.weightSeries,
+        kcalByDay: logged,
+        bio: bio,
+        bodyFatPct: body.latestBodyFat?.$2,
+        sessions: body.sessions ?? const [],
+        stepsByDay: stepsByDay(body),
+        today: today,
+      );
 
 /// Sums each day's non-deleted kcal.
 Map<String, double> kcalByDay(DayLog log) => {

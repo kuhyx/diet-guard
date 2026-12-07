@@ -171,6 +171,8 @@ void main() {
           expect(target.kcal, row['kcal'], reason: what);
           _close(target.tdee, row['tdee'], what);
           expect(target.bmrName, row['bmr_name'], reason: what);
+          _close(target.amount, row['amount'], what);
+          expect(target.maintained, row['maintained'], reason: what);
         }
       });
     }

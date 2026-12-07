@@ -19,18 +19,19 @@ from typing import TYPE_CHECKING
 from gatelock import ScrollableSurface
 
 from diet_guard import _gatelock_glyphs as g
-from diet_guard._body_fat_store import MAX_BODY_FAT, MIN_BODY_FAT, set_body_fat
-from diet_guard._body_prefs import saved_goal, set_goal
-from diet_guard._body_store import (
-    MAX_KG,
-    MIN_KG,
-    newest_weight,
-    set_profile,
-    set_weight,
+from diet_guard._body_energy import ACTIVITY_CHOICES, CALIBRATED
+from diet_guard._body_outlook import DEFAULT_RANGE_DAYS
+from diet_guard._body_prefs import (
+    saved_goal,
+    saved_target_kg,
+    set_goal,
+    set_target_kg,
 )
+from diet_guard._body_store import MAX_KG, MIN_KG, set_profile
 from diet_guard._body_view import BodyView, budget_or_default, build_view
 from diet_guard._daystatus import day_total_kcal
 from diet_guard._gatelock_body_glyphs import (
+    CALIBRATED_GLYPH,
     activity_glyphs,
     bmi_glyphs,
     bmr_glyphs,
@@ -40,18 +41,23 @@ from diet_guard._gatelock_body_glyphs import (
     profile_glyphs,
     target_glyphs,
 )
+from diet_guard._gatelock_body_glyphs_outlook import accuracy_glyphs, outlook_glyphs
+from diet_guard._gatelock_body_goalrow import AUTO
 from diet_guard._gatelock_body_graph import GraphBox, draw_weight_graph, in_range
 from diet_guard._gatelock_body_input import (
     HEIGHT_CM,
+    at_weight,
     goal_choice,
     load_goal,
     parse_day,
     parse_float,
+    parse_kg,
 )
+from diet_guard._gatelock_body_logs import BodyLogActions
+from diet_guard._gatelock_body_projection import REACHED, TARGET, build_overlay
 from diet_guard._gatelock_body_vars import BodyCallbacks, BodyVars
 from diet_guard._gatelock_body_widgets import GRAPH_H, GRAPH_W, build_body_frame
 from diet_guard._gatelock_calendar_types import _COLORS
-from diet_guard._phone_weight import update_weight
 from diet_guard._state import load_log, now_local
 from diet_guard._sync_events import publish_after_log_detached
 from diet_guard._week_plan import plan_week
@@ -60,22 +66,33 @@ if TYPE_CHECKING:
     from datetime import date
     import tkinter as tk
 
+    from diet_guard._body_energy import Goal, Target
     from diet_guard._week_plan import WeekPlan
 
-__all__ = ["BodyTab"]
+__all__ = ["BodyTab", "answer_text"]
 
-# The day field's expected shape, shown when it does not parse.
-_DAY_SHAPE = "0000-00-00"
-_DAY_HINT = f"{g.ERROR} {g.DELETE} {_DAY_SHAPE}"
+_CALIBRATED_INDEX = ACTIVITY_CHOICES.index(CALIBRATED)
 
 
-class BodyTab:
+def answer_text(target: Target | None, goal: Goal) -> str:
+    """``→ 2019 kcal``, led by the target-reached cue or the auto rate."""
+    if target is None or target.kcal is None:
+        return f"{CALIBRATED_GLYPH} {g.EMPTY}" if goal.activity == CALIBRATED else ""
+    lead = ""
+    if target.maintained:
+        lead = f"{REACHED}  "
+    elif goal.auto and goal.direction == "lose":
+        lead = f"{AUTO} {target.amount:g}  "
+    return f"{lead}→ {target.kcal} kcal"
+
+
+class BodyTab(BodyLogActions):
     """One monitor's Body tab."""
 
     def __init__(self, notebook: tk.Misc) -> None:
         """Build the tab into ``notebook`` and render it once."""
         self._budget = budget_or_default()
-        self._days: int | None = 90
+        self._days: int | None = DEFAULT_RANGE_DAYS
         self._goal = saved_goal()
         self.vars = BodyVars()
         callbacks = BodyCallbacks(
@@ -85,6 +102,7 @@ class BodyTab:
             save_body_fat=self.save_body_fat,
             delete_body_fat=self.delete_body_fat,
             goal_changed=self.goal_changed,
+            save_target=self.save_target,
             set_range=self.set_range,
             recalc=self.refresh,
         )
@@ -100,6 +118,7 @@ class BodyTab:
         surface.finalize()
         self.container = surface.container
         self._canvas = widgets.canvas
+        self._activity_menu = widgets.activity_menu
         self._load_inputs(view)
         self.refresh()
 
@@ -115,14 +134,21 @@ class BodyTab:
         logs.fat_day.set(today)
         self.vars.plan.target.set(str(self._budget))
         load_goal(self.vars.goal, self._goal)
+        # The @ weight starts at the newest weigh-in on every open (not saved).
+        self.vars.goal.at_kg.set("" if view.weight is None else f"{view.weight:g}")
+        typed = saved_target_kg()
+        self.vars.goal.target.set("" if typed is None else f"{typed:g}")
 
     def refresh(self) -> None:
         """Recompute every block and redraw the graph from local state."""
         today = now_local().date()
-        view = build_view(today, self._goal)
+        at_kg = at_weight(self.vars.goal)
+        view = build_view(today, self._goal, at_kg=at_kg, days=self._days)
         target = None if view.numbers is None else view.numbers.target
-        kcal = None if target is None else target.kcal
-        self.vars.goal.answer.set("" if kcal is None else f"→ {kcal} kcal")
+        self.vars.goal.answer.set(answer_text(target, self._goal))
+        acc = None if view.outlook is None else view.outlook.accuracy
+        state = "normal" if acc is not None and acc.calibrated_ok else "disabled"
+        self._activity_menu["menu"].entryconfigure(_CALIBRATED_INDEX, state=state)
         texts = {
             "summary": profile_glyphs(view, today),
             "table": target_glyphs(view),
@@ -132,6 +158,8 @@ class BodyTab:
             "bmr": bmr_glyphs(view),
             "workouts": activity_glyphs(view),
             "plan": plan_glyphs(self._plan(today)),
+            "outlook": outlook_glyphs(view),
+            "accuracy": accuracy_glyphs(view),
         }
         for name, lines in texts.items():
             self.vars.blocks[name].set("\n".join(lines))
@@ -156,10 +184,12 @@ class BodyTab:
         fat = self.vars.logs.graph.get() == "fat"
         values = view.body_fats if fat else view.weights
         healthy = None if fat or view.numbers is None else view.numbers.healthy
+        shown = in_range(values, today, self._days)
+        overlay = None
+        if not fat and shown:
+            overlay = build_overlay(view.outlook, min(shown))
         box = GraphBox(GRAPH_W, GRAPH_H)
-        draw_weight_graph(
-            self._canvas, in_range(values, today, self._days), box, healthy
-        )
+        draw_weight_graph(self._canvas, shown, box, healthy, overlay)
 
     def set_range(self, days: int | None) -> None:
         """Show the last ``days`` days of the graph (None = all)."""
@@ -181,6 +211,16 @@ class BodyTab:
         set_goal(self._goal)
         self._saved(g.OK)
 
+    def save_target(self) -> None:
+        """Store (synced) the typed target weight; empty = the ideal default."""
+        text = self.vars.goal.target.get().strip()
+        kg = parse_kg(text)
+        if text and kg is None:
+            self.vars.status.set(f"{g.ERROR} {MIN_KG:g}{g.DASH}{MAX_KG:g} kg")
+            return
+        set_target_kg(kg)
+        self._saved(f"{g.OK} {TARGET} {g.NO_VALUE if kg is None else f'{kg:g} kg'}")
+
     def save_profile(self) -> None:
         """Validate and store birth date, height and sex."""
         prof = self.vars.profile
@@ -196,51 +236,3 @@ class BodyTab:
             return
         set_profile(birth=birth, height_cm=height, sex=sex)
         self._saved(g.OK)
-
-    def save_weight(self) -> None:
-        """Validate and store the typed weigh-in."""
-        kg = parse_float(self.vars.logs.weight.get())
-        day = parse_day(self.vars.logs.weight_day.get())
-        if kg is None or day is None or not MIN_KG <= kg <= MAX_KG:
-            self.vars.status.set(
-                f"{g.ERROR} {MIN_KG:g}{g.DASH}{MAX_KG:g} kg  {_DAY_SHAPE}"
-            )
-            return
-        self._store_weight(day, kg)
-        self._saved(f"{g.OK} {kg:g} kg  {day}")
-
-    def delete_weight(self) -> None:
-        """Delete the weigh-in for the typed day."""
-        day = parse_day(self.vars.logs.weight_day.get())
-        if day is None:
-            self.vars.status.set(_DAY_HINT)
-            return
-        self._store_weight(day, None)
-        self._saved(f"{g.DELETE} {day}")
-
-    @staticmethod
-    def _store_weight(day: str, kg: float | None) -> None:
-        set_weight(day, kg)
-        newest = newest_weight()
-        if newest is not None and day >= newest[0]:
-            update_weight(newest[1])
-
-    def save_body_fat(self) -> None:
-        """Validate and store the typed body-fat reading."""
-        pct = parse_float(self.vars.logs.body_fat.get())
-        day = parse_day(self.vars.logs.fat_day.get())
-        if pct is None or day is None or not MIN_BODY_FAT <= pct <= MAX_BODY_FAT:
-            limits = f"{MIN_BODY_FAT:g}{g.DASH}{MAX_BODY_FAT:g}%"
-            self.vars.status.set(f"{g.ERROR} {limits}  {_DAY_SHAPE}")
-            return
-        set_body_fat(day, pct)
-        self._saved(f"{g.OK} {pct:g}%  {day}")
-
-    def delete_body_fat(self) -> None:
-        """Delete the body-fat reading for the typed day."""
-        day = parse_day(self.vars.logs.fat_day.get())
-        if day is None:
-            self.vars.status.set(_DAY_HINT)
-            return
-        set_body_fat(day, None)
-        self._saved(f"{g.DELETE} {day}")

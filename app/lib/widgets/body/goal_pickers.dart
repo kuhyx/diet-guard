@@ -6,11 +6,12 @@
 library;
 
 import 'package:diet_guard_app/services/body_energy.dart';
-import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/theme.dart';
+import 'package:diet_guard_app/widgets/body/body_section.dart' show whole;
 import 'package:diet_guard_app/widgets/body/goal_icons.dart';
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+
+export 'package:diet_guard_app/widgets/body/goal_amount_dialog.dart';
 
 /// One choice in a picker sheet.
 typedef PickerOption = ({
@@ -23,8 +24,9 @@ typedef PickerOption = ({
 Future<String?> _sheet(
   BuildContext context,
   List<PickerOption> options,
-  String selected,
-) => showModalBottomSheet<String>(
+  String selected, {
+  Map<String, String> unavailable = const {},
+}) => showModalBottomSheet<String>(
   context: context,
   builder: (context) => SafeArea(
     child: Padding(
@@ -37,6 +39,7 @@ Future<String?> _sheet(
             _OptionButton(
               option: option,
               selected: option.value == selected,
+              unavailable: unavailable[option.value],
               onTap: () => Navigator.of(context).pop(option.value),
             ),
         ],
@@ -50,22 +53,32 @@ class _OptionButton extends StatelessWidget {
     required this.option,
     required this.selected,
     required this.onTap,
+    this.unavailable,
   });
 
   final PickerOption option;
   final bool selected;
   final VoidCallback onTap;
 
+  /// Why the option cannot be picked (spoken); null = it can.
+  final String? unavailable;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final tint = selected ? scheme.primary : scheme.onSurfaceVariant;
+    final why = unavailable;
+    final tint = why != null
+        ? scheme.outline
+        : selected
+        ? scheme.primary
+        : scheme.onSurfaceVariant;
     return Semantics(
       button: true,
+      enabled: why == null,
       selected: selected,
-      label: option.spoken,
+      label: why == null ? option.spoken : '${option.spoken}: $why',
       child: InkWell(
-        onTap: onTap,
+        onTap: why == null ? onTap : null,
         borderRadius: BorderRadius.circular(AppRadius.md),
         child: Container(
           width: 72,
@@ -82,6 +95,8 @@ class _OptionButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(option.icon, color: tint, size: 28),
+                if (why != null)
+                  Icon(Icons.hourglass_empty, size: 18, color: tint),
                 if (option.caption != null)
                   Text(
                     option.caption!,
@@ -127,103 +142,31 @@ Future<Goal?> pickTimeUnit(BuildContext context, Goal goal) async {
   return value == null ? null : goal.copyWith(timeUnit: value);
 }
 
-/// The five levels, then the three measured formulas.
-Future<Goal?> pickActivity(BuildContext context, Goal goal) async {
-  final value = await _sheet(context, [
-    for (final key in activityChoices)
-      (
-        value: key,
-        spoken: activityLabel(key),
-        icon: activityIcon(key),
-        caption: activityCaption(key),
-      ),
-  ], goal.activity);
+/// Spoken on the Calibrated option while it cannot be picked.
+const String notEnoughData = 'not enough data';
+
+/// The five levels, the three measured formulas, then Calibrated captioned
+/// with its kcal ([calibratedKcal]; null = not enough data, unselectable).
+Future<Goal?> pickActivity(
+  BuildContext context,
+  Goal goal, {
+  double? calibratedKcal,
+}) async {
+  final value = await _sheet(
+    context,
+    [
+      for (final key in activityChoices)
+        (
+          value: key,
+          spoken: activityLabel(key),
+          icon: activityIcon(key),
+          caption: key == calibrated
+              ? (calibratedKcal == null ? null : whole(calibratedKcal))
+              : activityCaption(key),
+        ),
+    ],
+    goal.activity,
+    unavailable: {if (calibratedKcal == null) calibrated: notEnoughData},
+  );
   return value == null ? null : goal.copyWith(activity: value);
-}
-
-/// A preset amount, or any typed non-negative number.
-Future<Goal?> pickAmount(BuildContext context, Goal goal) async {
-  final value = await showDialog<double>(
-    context: context,
-    builder: (context) => _AmountDialog(goal: goal),
-  );
-  return value == null ? null : goal.copyWith(amount: value);
-}
-
-/// Owns its text controller, so the controller outlives the dialog's exit
-/// animation instead of being disposed while the field still paints.
-class _AmountDialog extends StatefulWidget {
-  const _AmountDialog({required this.goal});
-
-  final Goal goal;
-
-  @override
-  State<_AmountDialog> createState() => _AmountDialogState();
-}
-
-class _AmountDialogState extends State<_AmountDialog> {
-  late final _controller = TextEditingController(
-    text: formatG(widget.goal.amount),
-  );
-  bool _rejected = false;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    final typed = double.tryParse(_controller.text.replaceAll(',', '.'));
-    if (typed != null && typed >= 0) {
-      Navigator.of(context).pop(typed);
-      return;
-    }
-    setState(() => _rejected = true);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final goal = widget.goal;
-    return AlertDialog(
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Wrap(
-            spacing: AppSpacing.xs,
-            children: [
-              for (final preset in presetAmounts)
-                ChoiceChip(
-                  label: Text(formatG(preset)),
-                  selected: preset == goal.amount,
-                  onSelected: (_) => Navigator.of(context).pop(preset),
-                ),
-            ],
-          ),
-          IconField(
-            icon: Icons.edit,
-            semanticLabel: 'Other amount',
-            controller: _controller,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
-            ],
-            onSubmitted: (_) => _submit(),
-          ),
-          if (_rejected)
-            const StatusCue(kind: CueKind.error, semanticLabel: 'not a number'),
-        ],
-      ),
-      actions: [
-        IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.close, semanticLabel: 'Cancel'),
-        ),
-        IconButton.filled(
-          onPressed: _submit,
-          icon: const Icon(Icons.check, semanticLabel: 'OK'),
-        ),
-      ],
-    );
-  }
 }

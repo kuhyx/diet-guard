@@ -16,6 +16,13 @@ terms:
   timer:
     forms: [timer, timers]
     means: A timer in systemd starts a job at set times.
+  target:
+    forms: [target, targets]
+    means: The target sets the weight that you aim to reach.
+  ideal:
+    means: Each ideal weight rule maps your height to a good weight.
+  activity:
+    means: The activity choice sets how much you move in a day.
 names:
   kcal: One kcal counts one calorie.
   HMAC: An HMAC key signs data, so no one can fake it.
@@ -23,3 +30,9 @@ names:
   History: The History tab lists the meals of past days.
   Monday: Each week has Monday as its first day.
   systemd: Systemd starts and stops the jobs on this PC.
+  kg: One kg weighs 1000 grams.
+  BMR: BMR counts the kcal that you burn at rest.
+  Mifflin: The Mifflin rule gives your BMR from your age, sex, height, and weight.
+  Hall: Hall built a model that shows how fat loss slows.
+  Thomas: Thomas showed that the 7700 kcal rule sees too much loss.
+  Lancet: The Lancet prints new work on health.

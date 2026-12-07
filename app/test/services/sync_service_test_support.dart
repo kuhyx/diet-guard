@@ -107,6 +107,9 @@ class FakeGitHub {
     httpClient: MockClient(_handle),
   );
 
+  /// The fake's request handler, for a test that wraps the HTTP layer itself.
+  Future<http.Response> handle(http.Request req) => _handle(req);
+
   Future<http.Response> _handle(http.Request req) async {
     if (req.url.path == '/repos/o/r') {
       // Repo-existence probe: crdt_sync's GitHubClient calls this to

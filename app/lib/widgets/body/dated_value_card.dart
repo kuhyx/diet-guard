@@ -26,8 +26,12 @@ class DatedValueCard extends StatefulWidget {
     required this.onSave,
     required this.onDelete,
     required this.onChanged,
+    this.targetWeight,
     super.key,
   });
+
+  /// The chart's target line and projection (weight only), or null.
+  final double? targetWeight;
 
   /// Spoken name of the card; never painted.
   final String semanticLabel;
@@ -223,7 +227,7 @@ class _DatedValueCardState extends State<DatedValueCard> {
             ),
           ],
         ),
-        WeightChart(series: widget.series),
+        WeightChart(series: widget.series, targetWeight: widget.targetWeight),
       ],
     );
   }

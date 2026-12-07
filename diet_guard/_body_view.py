@@ -8,11 +8,12 @@ this on the Tk thread.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from diet_guard._activity_kcal import daily_exercise, window_days
+from diet_guard._body_accuracy import accuracy, calibrated_tdee
 from diet_guard._body_activity_store import activity
 from diet_guard._body_calc import (
     bmi_report,
@@ -24,6 +25,12 @@ from diet_guard._body_calc import (
 )
 from diet_guard._body_energy import goal_target
 from diet_guard._body_fat_store import body_fats
+from diet_guard._body_outlook import (
+    DEFAULT_RANGE_DAYS,
+    build_outlook,
+    effective_target,
+    kcal_by_day,
+)
 from diet_guard._body_prefs import saved_goal
 from diet_guard._body_steps import daily_steps, step_kcal
 from diet_guard._body_store import profile, weights
@@ -39,6 +46,7 @@ if TYPE_CHECKING:
     from diet_guard._activity_kcal import Session
     from diet_guard._body_calc import BmiReport, Formula
     from diet_guard._body_energy import Goal, Target
+    from diet_guard._body_outlook import Outlook
     from diet_guard._body_store import Profile
     from diet_guard._budget_biometrics import Biometrics
 
@@ -67,6 +75,8 @@ class BodyNumbers:
     healthy: tuple[float, float]
     bmr: tuple[Formula, ...]
     target: Target
+    at_kg: float
+    calibrated: float | None
 
 
 @dataclass(frozen=True)
@@ -99,6 +109,7 @@ class BodyView:
         exercise: Measured exercise, or None without published activity or
             steps, or without a profile to scale them by.
         numbers: The formulas, or None while profile/weight are missing.
+        outlook: Trend, target and prediction, or None without a weigh-in.
     """
 
     profile: Profile
@@ -110,6 +121,7 @@ class BodyView:
     activity_stamp: str | None
     exercise: ExerciseSummary | None
     numbers: BodyNumbers | None
+    outlook: Outlook | None = None
 
     @property
     def weight(self) -> float | None:
@@ -117,13 +129,44 @@ class BodyView:
         return self.weights[max(self.weights)] if self.weights else None
 
 
+@dataclass(frozen=True)
+class _TargetInputs:
+    """What the goal's target depends on besides the person."""
+
+    goal: Goal
+    at_kg: float | None
+    sessions: tuple[Session, ...]
+    steps: dict[str, int]
+    outlook: Outlook | None
+
+
 def _numbers(
-    bio: Biometrics, fat: float | None, goal: Goal, exercise: ExerciseSummary | None
+    bio: Biometrics,
+    fat: float | None,
+    exercise: ExerciseSummary | None,
+    inputs: _TargetInputs,
+    today: date,
 ) -> BodyNumbers:
-    """Every formula for one person."""
-    bmr = table_bmr(bio, fat)
+    """Every formula for one person; the goal's target at the @ weight.
+
+    The @ weight (``at_kg``, default the newest weigh-in) only moves the
+    target: BMR, measured exercise and Calibrated are re-evaluated there.
+    """
+    at = bio if inputs.at_kg is None else replace(bio, weight_kg=inputs.at_kg)
+    bmr = table_bmr(at, fat)
     ideal = ideal_weights(bio)
-    means = None if exercise is None else exercise.means
+    if exercise is not None and at is not bio:
+        exercise = _exercise(at, inputs.sessions, inputs.steps, today)
+    outlook = inputs.outlook
+    calibrated = calibrated_tdee(None if outlook is None else outlook.accuracy, at)
+    target = goal_target(
+        inputs.goal,
+        bmr.value or 0.0,
+        bmr.name,
+        None if exercise is None else exercise.means,
+        calibrated,
+        reached=outlook is not None and outlook.reached,
+    )
     return BodyNumbers(
         bio=bio,
         bmi=bmi_report(bio),
@@ -131,7 +174,9 @@ def _numbers(
         ideal_summary=ideal_summary(ideal),
         healthy=healthy_range(bio),
         bmr=bmr_formulas(bio, fat),
-        target=goal_target(goal, bmr.value or 0.0, bmr.name, means),
+        target=target,
+        at_kg=at.weight_kg,
+        calibrated=calibrated,
     )
 
 
@@ -150,16 +195,25 @@ def _exercise(
     )
 
 
-def build_view(today: date, goal: Goal | None = None) -> BodyView:
+def build_view(
+    today: date,
+    goal: Goal | None = None,
+    *,
+    at_kg: float | None = None,
+    days: int | None = DEFAULT_RANGE_DAYS,
+) -> BodyView:
     """Read the store and evaluate every formula for ``today``.
 
     Args:
         today: The local date (ages and the exercise window hang off it).
         goal: The calorie goal; None reads the saved one.
+        at_kg: The @ weight for the target (never saved); None = newest.
+        days: The chart range the weight rate is fitted on (None = all).
     """
     chosen = saved_goal() if goal is None else goal
     log = weights()
     fats = body_fats()
+    fat = fats[max(fats)] if fats else None
     steps = daily_steps()
     sessions, stamp = activity()
     weight = log[max(log)] if log else None
@@ -169,6 +223,15 @@ def build_view(today: date, goal: Goal | None = None) -> BodyView:
         if bio is not None and (stamp is not None or steps)
         else None
     )
+    series = list(log.items())
+    acc = (
+        None
+        if bio is None
+        else accuracy(series, kcal_by_day(), bio, fat, sessions, steps, today)
+    )
+    target = effective_target(bio)
+    outlook = build_outlook(series, today, days, target, acc) if series else None
+    inputs = _TargetInputs(chosen, at_kg, sessions, steps, outlook)
     return BodyView(
         profile=profile(),
         goal=chosen,
@@ -178,9 +241,6 @@ def build_view(today: date, goal: Goal | None = None) -> BodyView:
         sessions=sessions,
         activity_stamp=stamp,
         exercise=exercise,
-        numbers=(
-            None
-            if bio is None
-            else _numbers(bio, fats[max(fats)] if fats else None, chosen, exercise)
-        ),
+        numbers=None if bio is None else _numbers(bio, fat, exercise, inputs, today),
+        outlook=outlook,
     )

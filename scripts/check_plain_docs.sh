@@ -20,6 +20,11 @@ main() {
         exit 1
     fi
 
+    # A commit in a linked worktree runs hooks with GIT_DIR set and no
+    # GIT_WORK_TREE. The checker's `git -C <dir>` then takes <dir> as the
+    # work tree top, misses docs/*.md and checks every line, not the added
+    # ones. Let git find the repo from the file instead.
+    unset GIT_DIR GIT_WORK_TREE
     exec bash "$SHARED_GATE" "$@"
 }
 
