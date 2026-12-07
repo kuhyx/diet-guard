@@ -111,7 +111,7 @@ Future<bool> _provisionSyncAccount(String home, int port) async {
   // No --virtual-time-budget: it makes Chrome SIGKILL itself when the budget
   // expires, which both reads as a failure and can cut the sync short. Give
   // the page a real window of wall-clock time instead, then close it.
-  await Future<void>.delayed(const Duration(seconds: 40));
+  await Future<void>.delayed(const Duration(seconds: 10));
   process.kill();
   await process.exitCode;
   stdout.writeln(
