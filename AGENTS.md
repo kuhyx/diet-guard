@@ -146,7 +146,7 @@ install -e`, so the clone must persist for `git pull` to reach the running servi
 `app/` builds for **Android** and **web** only. There is no `app/linux/` — Flutter's GTK embedder
 manages ~20fps at 3840x2160 where the same Dart in Chrome sustains ~144fps
 (`~/src/todo/docs/DOCS-desktop-performance-findings.md`). The desktop app is the web build served by
-`bin/diet_guard_desktop.dart` in a Chrome `--app` window.
+`bin/diet_guard_desktop.dart` in a Chrome `--app` window. A timed or CI check must pass `--no-browser --smoke` (binds, fetches `/`, exits in ~6 s); `--no-browser` alone serves forever and would hold a build slot until killed.
 
 Enforced by `app/test/repo_invariants_test.dart`: no `app/linux/`, `dart:io` only in `*_io.dart`
 seams and `lib/desktop/`, port 8732 and the `diet-guard-desktop` Chrome profile pinned (IndexedDB is

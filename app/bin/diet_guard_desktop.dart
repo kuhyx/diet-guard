@@ -55,6 +55,15 @@ Future<void> main(List<String> args) async {
   await server.start(port);
   stdout.writeln('diet_guard desktop serving on http://localhost:$port');
 
+  // A smoke run proves the server binds and answers, then exits: without it a
+  // `--no-browser` run serves forever, so any caller timing it (a build slot,
+  // a CI step) sees a run that never finishes.
+  if (args.contains('--smoke')) {
+    final ok = await _smokeCheck(port);
+    await server.stop();
+    exit(ok ? 0 : 1);
+  }
+
   // Provisioning is a setup step, not a session: load the app once in a
   // headless browser so its own code can write the account into the
   // origin-keyed localStorage only the page can reach, then exit. No window
@@ -82,6 +91,23 @@ Future<void> main(List<String> args) async {
     }
     // Otherwise the browser owned the session: its window closed, so we exit.
     await server.stop();
+  }
+}
+
+/// Fetches the index page once from the running server.
+Future<bool> _smokeCheck(int port) async {
+  final client = HttpClient();
+  try {
+    final request = await client.getUrl(Uri.parse('http://localhost:$port/'));
+    final response = await request.close().timeout(const Duration(seconds: 10));
+    await response.drain<void>();
+    stdout.writeln('smoke: GET / -> ${response.statusCode}');
+    return response.statusCode == 200;
+  } on Object catch (e) {
+    stderr.writeln('smoke failed: $e');
+    return false;
+  } finally {
+    client.close(force: true);
   }
 }
 
