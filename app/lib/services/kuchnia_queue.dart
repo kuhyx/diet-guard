@@ -117,9 +117,7 @@ class KuchniaQueueService {
   void offer(List<KuchniaDish> dishes, {Set<String> alreadyLogged = const {}}) {
     _pending
       ..clear()
-      ..addAll(
-        dishes.where((dish) => !alreadyLogged.contains(dish.bankKey)),
-      );
+      ..addAll(dishes.where((dish) => !alreadyLogged.contains(dish.bankKey)));
   }
 
   /// Removes [dish] from the queue once it has actually been logged.

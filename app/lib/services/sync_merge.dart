@@ -154,9 +154,7 @@ bool _looksLikeNewFormat(Map<String, dynamic> raw) => raw.values.every(
 Log parseRemoteLog(String text) {
   final raw = jsonDecode(text);
   if (raw is! Map) {
-    throw const FormatException(
-      'top-level sync payload is not a JSON object',
-    );
+    throw const FormatException('top-level sync payload is not a JSON object');
   }
   final rawMap = raw.cast<String, dynamic>();
   if (_looksLikeNewFormat(rawMap)) {
@@ -169,9 +167,7 @@ Log parseRemoteLog(String text) {
   for (final mapEntry in rawMap.entries) {
     final entries = mapEntry.value;
     if (entries is! List) {
-      throw FormatException(
-        'day ${mapEntry.key} is not a JSON array',
-      );
+      throw FormatException('day ${mapEntry.key} is not a JSON array');
     }
     daylog[mapEntry.key] = entries
         .whereType<Map<String, dynamic>>()

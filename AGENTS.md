@@ -49,6 +49,15 @@ nothing is pulled or pushed. The PC keeps its derived key and copy memo in
 `~/.local/share/diet_guard/e2e`. The wake-alarm weigh-ins come from `wake-alarm-sync/devices-e2e`
 (own header).
 
+**The phone's sync login survives an uninstall** (crdt_sync_flutter 0.10.0): the Firebase session,
+account marker and E2E passphrase are mirrored to `/sdcard/kuhy-sync/login.json` (shared by the kuhy
+apps; plaintext, kuhy accepted the trade-off). `main()` calls `restoreSyncLogin()`
+(`app/lib/services/login_mirror_startup.dart`) before anything else; when the file is unreachable it
+asks for All files access once (`MANAGE_EXTERNAL_STORAGE`) and retries. Grant by hand:
+`adb shell appops set com.kuhy.diet_guard_app MANAGE_EXTERNAL_STORAGE allow`.
+`firebase_backend.dart` writes through `mirrorLoginEntry` / `keystoreCredentialStore`.
+`pubspec.yaml` overrides `material_ui` to 1.13.0 until sync_settings_ui is re-released off 1.12.0.
+
 **On the PC, sync is event-driven — there is no periodic timer.** The old `diet-guard-sync.timer`
 (~15 min) was deleted: it paid a network round-trip on every idle tick to approximate the two
 moments state actually changes here.

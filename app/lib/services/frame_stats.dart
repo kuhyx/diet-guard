@@ -49,10 +49,7 @@ void startFrameStats({Duration reportEvery = const Duration(seconds: 2)}) {
     final sample = [...intervalsMs]..sort();
     intervalsMs.clear();
     double percentile(double fraction) =>
-        sample[(sample.length * fraction).floor().clamp(
-          0,
-          sample.length - 1,
-        )];
+        sample[(sample.length * fraction).floor().clamp(0, sample.length - 1)];
     unawaited(
       http.post(
         Uri.parse(

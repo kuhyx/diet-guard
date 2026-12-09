@@ -102,10 +102,7 @@ extension FoodBankManual on FoodBankService {
     return scored.take(limit).map((s) => s.$3).toList();
   }
 
-  List<FoodSuggestion> _rankedAll(
-    Map<String, FoodBankRecord> bank,
-    int limit,
-  ) {
+  List<FoodSuggestion> _rankedAll(Map<String, FoodBankRecord> bank, int limit) {
     final ranked = bank.entries.toList()
       ..sort((a, b) => b.value.count.compareTo(a.value.count));
     return ranked

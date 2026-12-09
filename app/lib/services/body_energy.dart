@@ -240,8 +240,7 @@ double? _tdee(
 /// The largest loss ([goal]'s units, [autoStep] steps) keeping the target
 /// at or above `goal.floor`.
 double autoAmount(double tdee, Goal goal) {
-  final perPeriod =
-      (tdee - goal.floor) * timeUnits[goal.timeUnit]! / kcalPerKg;
+  final perPeriod = (tdee - goal.floor) * timeUnits[goal.timeUnit]! / kcalPerKg;
   final steps =
       (perPeriod / weightUnits[goal.weightUnit]! / autoStep + _autoEpsilon)
           .floor();

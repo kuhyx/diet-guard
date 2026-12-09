@@ -21,6 +21,7 @@ import 'package:diet_guard_app/services/kuchnia_autolog.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:diet_guard_app/services/kuchnia_queue.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/login_mirror_startup.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/notification_service.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
@@ -29,6 +30,10 @@ import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // A reinstall comes back signed in: restore the login (Firebase session and
+  // E2E passphrase) from the shared kuhy-sync mirror before the first sync or
+  // screen, asking for all-files access once if the file cannot be reached.
+  await restoreSyncLogin();
   // Every error and every wait over 1 s goes to the PC's app-errors ingest,
   // which files a board ticket (kuhyx/utils DOCS-app-errors.md). The release
   // build passes the versionCode and name as dart-defines (release-apk.yml).

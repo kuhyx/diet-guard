@@ -114,11 +114,10 @@ Future<KuchniaRefresh> refreshDelivery(
 
   final session =
       (sessionFactory ??
-          (username, password) =>
-              KuchniaSession(username: username, password: password))(
-        KuchniaCredentialService.username,
-        KuchniaCredentialService.password,
-      );
+      (username, password) => KuchniaSession(
+        username: username,
+        password: password,
+      ))(KuchniaCredentialService.username, KuchniaCredentialService.password);
   List<KuchniaDish> dishes;
   try {
     dishes = await fetchDishes(session, day);

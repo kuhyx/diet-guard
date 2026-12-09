@@ -108,11 +108,8 @@ class KuchniaCredentialService {
   ///
   /// The stamp is what the cross-device merge compares, so an edit made here
   /// beats an older one from the PC and vice versa.
-  Future<void> save(String username, String password) => _persist(
-    username.trim(),
-    password,
-    DateTime.now().toIso8601String(),
-  );
+  Future<void> save(String username, String password) =>
+      _persist(username.trim(), password, DateTime.now().toIso8601String());
 
   /// Applies a credential the sync merge resolved, keeping its edit time.
   ///

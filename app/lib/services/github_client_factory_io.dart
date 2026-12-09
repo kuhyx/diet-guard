@@ -28,7 +28,5 @@ GitHubClient createGitHubClient(
 );
 
 /// Builds the device-flow client, talking to GitHub directly.
-GitHubDeviceAuth createDeviceAuth(
-  String clientId, {
-  http.Client? httpClient,
-}) => GitHubDeviceAuth(clientId: clientId, httpClient: httpClient);
+GitHubDeviceAuth createDeviceAuth(String clientId, {http.Client? httpClient}) =>
+    GitHubDeviceAuth(clientId: clientId, httpClient: httpClient);

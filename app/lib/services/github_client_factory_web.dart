@@ -71,12 +71,11 @@ class WrapperProxyClient extends http.BaseClient {
 ///
 /// GitHub's device-flow endpoints send no CORS headers, so the page cannot
 /// call them; the wrapper does, and keeps the resulting token.
-GitHubDeviceAuth createDeviceAuth(
-  String clientId, {
-  http.Client? httpClient,
-}) => GitHubDeviceAuth(
-  clientId: clientId,
-  deviceCodeUrl: '$desktopWrapperOrigin${WrapperPaths.github}auth/device/start',
-  tokenUrl: '$desktopWrapperOrigin${WrapperPaths.github}auth/device/poll',
-  httpClient: httpClient,
-);
+GitHubDeviceAuth createDeviceAuth(String clientId, {http.Client? httpClient}) =>
+    GitHubDeviceAuth(
+      clientId: clientId,
+      deviceCodeUrl:
+          '$desktopWrapperOrigin${WrapperPaths.github}auth/device/start',
+      tokenUrl: '$desktopWrapperOrigin${WrapperPaths.github}auth/device/poll',
+      httpClient: httpClient,
+    );

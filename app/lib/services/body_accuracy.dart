@@ -163,7 +163,10 @@ Accuracy? accuracy({
     meanKg += kg;
     final dayBio = _at(bio, kg);
     final exercise = _exercise(
-      [for (final s in sessions) if (s.day == day) s],
+      [
+        for (final s in sessions)
+          if (s.day == day) s,
+      ],
       stepsByDay[day],
       dayBio,
     );

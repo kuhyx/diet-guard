@@ -61,9 +61,9 @@ Future<List<KuchniaDish>> fetchDishes(
   KuchniaSession session,
   DateTime day,
 ) async {
-  final orderIds = activeOrderIds(await session.getJson(
-    'company/customer/order/active-ids',
-  ));
+  final orderIds = activeOrderIds(
+    await session.getJson('company/customer/order/active-ids'),
+  );
   final wanted = isoDay(day);
   // Never trust the list's order: on 2026-10-10 a renewal starting 10-24
   // came first, and reading only it made every day look delivery-free.

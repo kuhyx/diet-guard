@@ -15,6 +15,12 @@
          (permission_handler's ignoreBatteryOptimizations) to actually show
          the system dialog instead of silently returning denied. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <!-- crdt_sync_flutter mirrors the sync login (Firebase session + E2E
+         passphrase) to /sdcard/kuhy-sync/login.json so an uninstall and
+         reinstall comes back signed in. Shared storage outside the app's own
+         directory needs all-files access; a fresh install is not granted it,
+         so main() asks once (login_mirror_startup.dart). -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
     <!-- Health Connect steps for the Body screen (health_steps.dart). Read
          only, foreground only: no READ_HEALTH_DATA_IN_BACKGROUND, so the
          WorkManager isolate never reads Health Connect. -->

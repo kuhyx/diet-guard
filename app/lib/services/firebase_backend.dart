@@ -14,6 +14,8 @@ library;
 
 import 'dart:developer';
 import 'package:crdt_sync/crdt_sync.dart';
+import 'package:crdt_sync_flutter/crdt_sync_flutter.dart'
+    show keystoreCredentialStore, mirrorLoginEntry, syncLoginMirror;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// The shared `kuhy-syncs` project.
@@ -39,15 +41,17 @@ const _secure = FlutterSecureStorage();
 // coverage:ignore-start
 
 /// The keystore-backed home for the Firebase refresh token.
-SecureCredentialStore credentialStore() => SecureCredentialStore(
-  read: (key) => _secure.read(key: key),
-  write: (key, value) => _secure.write(key: key, value: value),
-  delete: (key) => _secure.delete(key: key),
-);
+///
+/// Every write and delete is copied to the shared kuhy-sync login file, so a
+/// reinstall comes back signed in (crdt_sync_flutter `login_mirror.dart`).
+FirebaseCredentialStore credentialStore() => keystoreCredentialStore();
 
 /// Reads the per-device account, or null when sync has not been set up.
 Future<FirebaseAccount?> loadAccount() async {
   try {
+    // A reinstalled app has an empty keystore: restore the login from the
+    // shared file before deciding this device is not set up.
+    await syncLoginMirror();
     final stored = FirebaseAccount.tryParse(
       await _secure.read(key: kFirebaseAccountKey),
     );
@@ -86,12 +90,16 @@ Future<FirebaseAccount?> storedAccount() async =>
     FirebaseAccount.tryParse(await _secure.read(key: kFirebaseAccountKey));
 
 /// Stores the per-device account. Keystore only — never prefs, never source.
-Future<void> saveAccount(FirebaseAccount account) =>
-    _secure.write(key: kFirebaseAccountKey, value: account.toJsonString());
+Future<void> saveAccount(FirebaseAccount account) async {
+  final json = account.toJsonString();
+  await _secure.write(key: kFirebaseAccountKey, value: json);
+  mirrorLoginEntry(kFirebaseAccountKey, json);
+}
 
 /// Forgets the account and any cached session.
 Future<void> clearAccount() async {
   await _secure.delete(key: kFirebaseAccountKey);
+  mirrorLoginEntry(kFirebaseAccountKey, null);
   // Suppress wrapper re-provisioning; see loadAccount().
   await _secure.write(key: kSyncAccountOptOutKey, value: 'true');
   await credentialStore().clear();
@@ -102,6 +110,8 @@ Future<void> clearAccount() async {
 /// Deliberately narrower than [clearAccount]: a marker with no session behind
 /// it cannot sign a request, but setting the opt-out flag as well would stop
 /// the desktop wrapper re-provisioning after the next sign-in.
-Future<void> forgetAccountMarker() =>
-    _secure.delete(key: kFirebaseAccountKey);
+Future<void> forgetAccountMarker() async {
+  await _secure.delete(key: kFirebaseAccountKey);
+  mirrorLoginEntry(kFirebaseAccountKey, null);
+}
 // coverage:ignore-end

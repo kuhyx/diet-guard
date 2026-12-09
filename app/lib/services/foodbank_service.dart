@@ -99,10 +99,7 @@ class FoodBankService {
     return result;
   }
 
-  Future<void> _writeBank(
-    String name,
-    Map<String, FoodBankRecord> bank,
-  ) async {
+  Future<void> _writeBank(String name, Map<String, FoodBankRecord> bank) async {
     final encoded = <String, Object?>{
       for (final mapEntry in bank.entries)
         mapEntry.key: mapEntry.value.toJson(),

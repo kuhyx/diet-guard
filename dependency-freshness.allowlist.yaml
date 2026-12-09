@@ -5,25 +5,14 @@
 exceptions:
   - ecosystem: pub
     package: material_ui
-    pinned: "1.11.1"
-    latest_known: "1.12.0"
+    pinned: "1.13.0"
+    latest_known: "1.13.0"
     reason: >-
-      github_device_auth 0.5.1 (kuhyx/utils, its latest tag) pins material_ui
-      1.11.1 exactly, and sync_settings_ui 0.8.6 pins the same. pub cannot
-      resolve material_ui 1.12.0 alongside them ("diet_guard_app depends on
-      github_device_auth from git which depends on material_ui 1.11.1"). The
-      fix is a github_device_auth release in kuhyx/utils, which is outside this
-      repo. Clears itself once github_device_auth moves off 0.5.1.
-    blocked_by: "transitive:github_device_auth@0.5.1"
-  - ecosystem: gittag
-    package: sync_settings_ui
-    pinned: "0.8.6"
-    latest_known: "0.8.7"
-    reason: >-
-      sync_settings_ui 0.8.7 requires material_ui 1.12.0, which the
-      material_ui entry above cannot take while github_device_auth 0.5.1
-      (kuhyx/utils, its latest tag) pins 1.11.1 exactly; pub fails with
-      "every version of sync_settings_ui from git depends on material_ui
-      1.12.0 and diet_guard_app depends on material_ui 1.11.1". Same blocker,
-      same fix: a github_device_auth release. Clears itself once it moves.
+      The `dependency_overrides` entry in app/pubspec.yaml. crdt_sync_flutter
+      0.10.0 (the login mirror, so a reinstall comes back signed in) pins
+      material_ui 1.13.0 exactly, while github_device_auth 0.5.1 pins 1.11.1
+      and sync_settings_ui 0.8.7 pins 1.12.0 (kuhyx/utils, their latest tags).
+      pub cannot resolve the three without the override. The fix is a release
+      of both in kuhyx/utils on 1.13.0, which is outside this repo. Clears
+      itself once github_device_auth moves off 0.5.1.
     blocked_by: "transitive:github_device_auth@0.5.1"

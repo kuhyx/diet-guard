@@ -12,6 +12,7 @@ library;
 
 import 'package:diet_guard_app/services/background_sync_service.dart';
 import 'package:diet_guard_app/services/due_slot_check.dart';
+import 'package:diet_guard_app/services/login_mirror_startup.dart';
 import 'package:workmanager/workmanager.dart';
 
 /// Unique WorkManager task name for the periodic due-slot check.
@@ -26,6 +27,9 @@ const String backgroundCheckTaskName = 'diet_guard.background_check';
 // coverage:ignore-start
 @pragma('vm:entry-point')
 void backgroundCheckCallbackDispatcher() {
+  // This isolate has its own LoginMirror.directory: a slot build must not
+  // mirror into the shared folder from here.
+  applyMirrorNamespace();
   Workmanager().executeTask((taskName, inputData) async {
     if (taskName == syncPushTaskName) {
       // Return the push's own success flag so a still-offline / failed push

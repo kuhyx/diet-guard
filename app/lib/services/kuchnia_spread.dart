@@ -55,24 +55,22 @@ List<SlottedDish> assignSlots(List<KuchniaDish> dishes, List<int> slots) {
   // priority and name would otherwise be free to swap here and not on the PC.
   // With the index in the comparator the ordering is total, so both languages
   // agree without relying on either sort's stability.
-  final indexed = <(int, KuchniaDish)>[
-    for (var i = 0; i < dishes.length; i++) (i, dishes[i]),
-  ]..sort((a, b) {
-    final byPriority = a.$2.priority.compareTo(b.$2.priority);
-    if (byPriority != 0) return byPriority;
-    final byName = a.$2.name.compareTo(b.$2.name);
-    if (byName != 0) return byName;
-    return a.$1.compareTo(b.$1);
-  });
+  final indexed =
+      <(int, KuchniaDish)>[
+        for (var i = 0; i < dishes.length; i++) (i, dishes[i]),
+      ]..sort((a, b) {
+        final byPriority = a.$2.priority.compareTo(b.$2.priority);
+        if (byPriority != 0) return byPriority;
+        final byName = a.$2.name.compareTo(b.$2.name);
+        if (byName != 0) return byName;
+        return a.$1.compareTo(b.$1);
+      });
 
   final count = indexed.length;
   final span = slots.length;
   return [
     for (var index = 0; index < count; index++)
-      SlottedDish(
-        dish: indexed[index].$2,
-        slot: slots[index * span ~/ count],
-      ),
+      SlottedDish(dish: indexed[index].$2, slot: slots[index * span ~/ count]),
   ];
 }
 
