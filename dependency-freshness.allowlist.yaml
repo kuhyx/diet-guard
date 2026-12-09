@@ -16,3 +16,15 @@ exceptions:
       of both in kuhyx/utils on 1.13.0, which is outside this repo. Clears
       itself once github_device_auth moves off 0.5.1.
     blocked_by: "transitive:github_device_auth@0.5.1"
+
+  - ecosystem: pub
+    package: uuid
+    pinned: "4.7.0"
+    latest_known: "4.7.0"
+    reason: >-
+      The `dependency_overrides` entry in app/pubspec.yaml. crdt_sync_flutter
+      0.10.0 (kuhyx/utils, its latest tag) pins uuid 4.6.0 exactly, so pub
+      cannot take the latest uuid 4.7.0 without the override. The fix is a
+      crdt_sync_flutter release in kuhyx/utils on uuid 4.7.0, which is outside
+      this repo. Clears itself once crdt_sync_flutter moves off 0.10.0.
+    blocked_by: "transitive:crdt_sync_flutter@0.10.0"

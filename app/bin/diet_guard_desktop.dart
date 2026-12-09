@@ -55,10 +55,12 @@ Future<void> main(List<String> args) async {
   await server.start(port);
   stdout.writeln('diet_guard desktop serving on http://localhost:$port');
 
-  // A smoke run proves the server binds and answers, then exits: without it a
-  // `--no-browser` run serves forever, so any caller timing it (a build slot,
-  // a CI step) sees a run that never finishes.
-  if (args.contains('--smoke')) {
+  // A smoke run proves the server binds and answers, then exits. `--no-browser`
+  // implies it: a headless run that serves forever never finishes, so any
+  // caller timing it (a build slot, a CI step) held the slot until killed.
+  // `--serve` opts back in to serving headlessly with no end.
+  if (args.contains('--smoke') ||
+      (args.contains('--no-browser') && !args.contains('--serve'))) {
     final ok = await _smokeCheck(port);
     await server.stop();
     exit(ok ? 0 : 1);
