@@ -18,6 +18,7 @@ show adherence, streaks, a YTD tally and weekly/monthly averages, all derived fr
 - "Send to Claude" worker: `python -m diet_guard claude-worker` ([relay](docs/DOCS-claude-relay.md), [screen](docs/DOCS-log-screen.md))
 - Install: `bash install.sh` (production); app: `cd app && bash install_arch.sh`; run app: `bash run.sh`; phone: `flutter build apk --release`
 - run: `python -m diet_guard gate --demo`
+- build-time: `flutter build apk --release --target-platform android-x64` ~29 s warm Gradle cache, ~46 s with a cold `.dart_tool` (was 34/~50 s); the Gradle cache itself being cold costs 80-190 s on a loaded box and only a warm `~/.gradle/caches` fixes that. `android/build.gradle.kts` disables every `lintVital*` task (23 uncacheable analyses per release build). `~/.gradle/gradle.properties` (daemon=false, -Xmx5120m) outranks the project's `android/gradle.properties`, so jvmargs there are inert.
 - test: `python -m pytest -n auto -p no:sugar -q` (python, 100% branch bar from pyproject) then `cd app && flutter test --reporter=compact --concurrency=12` (161 files, ~290 s of CPU, mostly per-file load: the build shim's default of 4 isolates took 69 s, a build-slot overrun; 12 isolates ~40 s, ~3 GiB peak. Shards in ci_mirror.sh keep 2 for the 2 GiB cap)
 - test-changed: `scripts/test_changed.sh` (maps py and app/ dart changes to their tests, no coverage)
 - lint: n/a: dropped (kuhy, 2026-11-27)
