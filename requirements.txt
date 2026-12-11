@@ -1,7 +1,7 @@
 # Diet Guard — runtime + development dependencies
 # Runtime: tkinter/json/hmac/fcntl (stdlib) plus gatelock and requests below.
 bandit==1.9.4
-claude-agent-sdk==0.2.190
+claude-agent-sdk==0.2.192
 codespell==2.4.3
 coverage==7.18.0
 crdt-sync @ git+https://github.com/kuhyx/utils@crdt-sync-v0.11.1#subdirectory=crdt-sync
@@ -10,20 +10,20 @@ freedays @ git+https://github.com/kuhyx/utils@freedays-v0.4.5#subdirectory=freed
 gatelock @ git+https://github.com/kuhyx/utils@gatelock-v0.16.3#subdirectory=gatelock
 holds @ git+https://github.com/kuhyx/utils@holds-v0.1.0#subdirectory=holds
 httpx==0.29.0
-hypothesis==6.170.35
+hypothesis==6.173.0
 kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.3.4#subdirectory=kuhy_credit
 mcp==2.3.0
 mypy==2.4.1
 pre-commit==4.7.0
 pydantic==2.14.4
-pylint==4.1.5
+pylint==4.2.0
 pytest==9.2.0
 pytest-cov==7.1.0
 pytest-randomly==5.1.0
 pytest-sugar==1.1.1
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
 pytest-xvfb==3.1.1
 requests==2.34.2
-rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.2.3#subdirectory=rtdb_relay
-ruff==0.17.6
+rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.2.4#subdirectory=rtdb_relay
+ruff==0.17.7
 sickdays @ git+https://github.com/kuhyx/utils@sickdays-v0.5.11#subdirectory=sickdays

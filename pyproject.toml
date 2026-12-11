@@ -10,11 +10,11 @@ dependencies = [
     "kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.3.4#subdirectory=kuhy_credit",
     "holds @ git+https://github.com/kuhyx/utils@holds-v0.1.0#subdirectory=holds",
     "sickdays @ git+https://github.com/kuhyx/utils@sickdays-v0.5.11#subdirectory=sickdays",
-    "claude-agent-sdk==0.2.190",
+    "claude-agent-sdk==0.2.192",
     "defusedxml==0.7.1",
     "httpx==0.29.0",
     "requests==2.34.2",
-    "rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.2.3#subdirectory=rtdb_relay",
+    "rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.2.4#subdirectory=rtdb_relay",
 ]
 
 # Optional extras. The `mcp` group is ONLY needed by the MCP server
@@ -26,7 +26,7 @@ dependencies = [
 mcp = ["mcp==2.3.0"]
 # Test-only: the property tests (test_claude_log.py) need it; same pin as
 # requirements.txt.
-dev = ["hypothesis==6.170.35"]
+dev = ["hypothesis==6.173.0"]
 
 # Without this, setuptools' flat-layout auto-discovery treats the Flutter
 # app/ directory as a second top-level package and refuses to build.

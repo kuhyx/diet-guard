@@ -558,10 +558,10 @@ packages:
     dependency: "direct main"
     description:
       name: http
-      sha256: "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
+      sha256: "79f17b885a65319586e991fd2a5adaf1cb5d42e2a5c284ed9eb214fb7fa0346c"
       url: "https://pub.dev"
     source: hosted
-    version: "1.6.0"
+    version: "1.7.0"
   http_parser:
     dependency: transitive
     description:
@@ -574,10 +574,10 @@ packages:
     dependency: "direct main"
     description:
       name: idb_shim
-      sha256: "44f89bcbb253ac60c91d1827987c3f5967a3bccb89a0187c837f926e83ca1baa"
+      sha256: "34b1edf881c8a4564da6648ff307f11e2b3e643b2fa52898f9374520a8d943f4"
       url: "https://pub.dev"
     source: hosted
-    version: "2.11.4"
+    version: "2.11.4+1"
   image:
     dependency: transitive
     description:

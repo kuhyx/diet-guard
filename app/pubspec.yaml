@@ -2,7 +2,7 @@ name: diet_guard_app
 description: "Companion phone app for diet_guard: log meals on the go."
 publish_to: 'none'
 
-version: 1.0.215+1
+version: 1.0.216+1
 
 environment:
   sdk: ^3.12.2
@@ -49,8 +49,8 @@ dependencies:
       ref: google_account_token-v0.1.0
       path: google_account_token
   health: 14.0.0
-  http: 1.6.0
-  idb_shim: 2.11.4
+  http: 1.7.0
+  idb_shim: 2.11.4+1
   # Camera/gallery photo as transient input to Claude (never stored or synced).
   image_picker: 1.2.4
   kuhy_credit:
@@ -98,6 +98,8 @@ dependency_overrides:
   material_ui: 1.13.0
   # crdt_sync_flutter 0.10.0 pins uuid 4.6.0 exactly; 4.7.0 is the same API.
   uuid: 4.7.0
+  # github_device_auth 0.5.1 pins http 1.6.0 exactly; 1.7.0 is the same API.
+  http: 1.7.0
 
 flutter:
   uses-material-design: true
