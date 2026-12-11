@@ -27,7 +27,11 @@ pytest_run() {
 # against ~4 s alone, and the default isolate count overruns capped.sh's 2 GiB.
 flutter_run() {
     local tmp status=0
-    tmp="$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/diet-guard-flutter-test.XXXXXX")"
+    local base="${XDG_CACHE_HOME:-$HOME/.cache}"
+    # A fresh CI runner has no ~/.cache (or none we can write): fall back to the system tmp dir
+    # rather than let mktemp fail and leave TMPDIR empty.
+    mkdir -p -- "$base" 2>/dev/null || base="${TMPDIR:-/tmp}"
+    tmp="$(mktemp -d "$base/diet-guard-flutter-test.XXXXXX")"
     (cd app && TMPDIR="$tmp" flutter test --reporter=compact \
         --concurrency="${FLUTTER_TEST_CONCURRENCY:-2}" "$@") || status=$?
     rm -rf -- "$tmp"
