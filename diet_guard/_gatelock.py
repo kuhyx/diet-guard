@@ -50,7 +50,7 @@ from gatelock import (
     wait_for_turn,
 )
 
-from diet_guard import _errors
+from diet_guard import _errors, _vt_guard
 from diet_guard._constants import RANK_DIET_GUARD
 from diet_guard._gate import due_slots
 from diet_guard._gatelock_calendar import _GateCalendar, make_calendar_vars
@@ -142,8 +142,7 @@ class MealGate(_GateCalendar):
             disable_vt=config.resolved_disable_vt(),
         )
         arbiter.publish()
-        # Wait with nothing on screen for any stronger claim; never exits
-        # here, so a higher-ranked locker means "later", never "skip".
+        # Wait, nothing on screen, for a stronger claim: "later", never "skip".
         wait_for_turn(arbiter)
         arbiter.acquire_holder()
         self._lock = LockWindow(self.root, config, hooks=self, arbiter=arbiter)
@@ -217,6 +216,7 @@ class MealGate(_GateCalendar):
         watch_hold(self.root, self.close)
         _errors.watch(self.root)  # here, not at build: the turn wait is no stall
         if not self.demo_mode:  # a demo owes a synthetic slot: it would self-close
+            _vt_guard.install()  # periodic re-assert off Tk (c890f31a21)
             arm_credit_watch(
                 self.root, lambda: self._pending, self._reconcile_after_fetch
             )

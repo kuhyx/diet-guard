@@ -34,7 +34,7 @@ if systemctl --user is-enabled --quiet "$WORKER"; then
 fi
 
 # Health: the gate's own interpreter imports the code the timer will run...
-"$PY" -c 'import diet_guard._cli, diet_guard._errors, diet_guard._gatelock' \
+"$PY" -c 'import diet_guard._cli, diet_guard._errors, diet_guard._gatelock, Xlib.display' \
     || fail "system python cannot import the gate"
 systemctl --user is-enabled --quiet diet-guard-gate.timer \
     || fail "diet-guard-gate.timer is not enabled"
