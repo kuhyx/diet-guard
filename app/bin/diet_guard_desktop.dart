@@ -9,6 +9,9 @@ import 'package:diet_guard_app/desktop/wrapper_server.dart';
 import 'package:diet_guard_app/services/desktop_wrapper.dart';
 import 'package:path/path.dart' as p;
 
+/// How long a headless `--serve` run lasts unless `--serve-seconds` says otherwise.
+const _defaultServeSeconds = 30;
+
 Future<void> main(List<String> args) async {
   final home = Platform.environment['HOME'];
   if (home == null) {
@@ -58,12 +61,26 @@ Future<void> main(List<String> args) async {
   // A smoke run proves the server binds and answers, then exits. `--no-browser`
   // implies it: a headless run that serves forever never finishes, so any
   // caller timing it (a build slot, a CI step) held the slot until killed.
-  // `--serve` opts back in to serving headlessly with no end.
+  // `--serve` opts back in to serving headlessly, but only for a bounded
+  // window (`--serve-seconds`, default 30, 0 = until killed): an endless
+  // headless server held a build slot past the 60 s budget (perf.heavybuild).
   if (args.contains('--smoke') ||
       (args.contains('--no-browser') && !args.contains('--serve'))) {
     final ok = await _smokeCheck(port);
     await server.stop();
     exit(ok ? 0 : 1);
+  }
+
+  if (args.contains('--no-browser') && args.contains('--serve')) {
+    final seconds =
+        int.tryParse(_argValue(args, '--serve-seconds') ?? '') ??
+        _defaultServeSeconds;
+    if (seconds > 0) {
+      await Future<void>.delayed(Duration(seconds: seconds));
+      stdout.writeln('--serve window of ${seconds}s elapsed; exiting.');
+      await server.stop();
+      exit(0);
+    }
   }
 
   // Provisioning is a setup step, not a session: load the app once in a
