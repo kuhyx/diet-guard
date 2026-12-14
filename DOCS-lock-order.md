@@ -15,7 +15,7 @@ He put `cs2` last on 2026-12-14.
 | 4 | diet | diet_guard | 130 | diet-guard |
 | 5 | focus | focus_guard | 128 | focus-guard |
 | 6 | leetcode | leetcode_guard | 125 | leetcode-guard |
-| 7 | cs2 | cs2_guard | 120 | cs2-guard |
+| 7 | cs2 | cs2_guard | 120 | cs2-coach |
 
 The `cs2` lock takes the last place, right after the `leetcode` lock.
 He calls it "the last one to do in the queue".
