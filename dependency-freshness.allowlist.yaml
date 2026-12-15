@@ -2,4 +2,14 @@
 # entries are predicates: they clear themselves when the blocker moves, so
 # they carry no `expires`; everything else is discretionary and expires.
 
-exceptions: []
+exceptions:
+  - ecosystem: pub
+    package: material_ui
+    pinned: "1.13.0"
+    latest_known: "1.14.0"
+    reason: >-
+      sync_settings_ui-v0.8.8 (the newest) pins material_ui 1.13.0 exactly,
+      so pub cannot resolve 1.14.0 next to it. Clears when sync_settings_ui
+      is re-released on 1.14.0. 2026-12-15.
+    blocked_by: "sync_settings_ui (kuhyx/utils) pins material_ui 1.13.0"
+    expires: "2027-03-15"

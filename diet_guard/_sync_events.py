@@ -9,7 +9,7 @@ device, and it paid a network round-trip on every idle tick in between:
   phone clears the lock without a manual re-entry.
 * **after a meal is logged here** -- this module.  Publishing immediately is
   what stops the *phone* nagging for a slot already logged on the PC; the
-  mirror image of the rule in ``CLAUDE.md`` that keeps the phone's tick
+  mirror image of the rule in ``docs/CLAUDE-sync.md`` that keeps the phone's tick
   unconditional.
 
 Both go through :func:`~diet_guard._sync.pull_shared_log`, which despite its
