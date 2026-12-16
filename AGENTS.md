@@ -172,11 +172,8 @@ only); the CLI, gate and phone show both.
 
 ## Flutter/Dart AI rules
 
-_Vendored from [flutter/flutter docs/rules/rules.md](https://github.com/flutter/flutter/blob/main/docs/rules/rules.md)
-via `~/.claude/CLAUDE.md`. Re-fetch periodically. Split across five files for the 250-line cap._
-
-- [Language, style and architecture](docs/DOCS-flutter-rules-language.md)
-- [Architecture, lint rules, state and data](docs/DOCS-flutter-rules-state-and-data.md)
-- [Code generation, testing and theming](docs/DOCS-flutter-rules-testing-and-assets.md)
-- [UI: theming, layout and overlays](docs/DOCS-flutter-rules-ui.md)
-- [Colour, type, documentation and accessibility](docs/DOCS-flutter-rules-design.md)
+[docs/DOCS-flutter-rules.md](docs/DOCS-flutter-rules.md): condensed (under
+15 KB, kuhy's ask 2026-12-16) from
+[flutter/flutter docs/rules/rules.md](https://github.com/flutter/flutter/blob/main/docs/rules/rules.md),
+with kuhy's design-system overrides. The same file lives in ~/src/todo; keep
+both identical.
