@@ -13,7 +13,7 @@ httpx==0.29.0
 hypothesis==6.177.0
 kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.3.6#subdirectory=kuhy_credit
 mcp==2.3.0
-mypy==2.4.1
+mypy==2.5.0
 pre-commit==4.7.0
 pydantic==2.14.4
 pylint==4.2.0
