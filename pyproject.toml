@@ -13,7 +13,7 @@ dependencies = [
     "kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.3.6#subdirectory=kuhy_credit",
     "holds @ git+https://github.com/kuhyx/utils@holds-v0.1.0#subdirectory=holds",
     "sickdays @ git+https://github.com/kuhyx/utils@sickdays-v0.5.12#subdirectory=sickdays",
-    "claude-agent-sdk==0.2.194",
+    "claude-agent-sdk==0.2.195",
     "defusedxml==0.7.1",
     "httpx==0.29.0",
     "requests==2.34.2",
@@ -34,7 +34,7 @@ mcp = ["mcp==2.3.0"]
 # apply_dep_pins.py (the no-limit runner's bump) could not rewrite it -- the
 # bump commit then failed its own hook and every other bump was dropped.
 dev = [
-    "hypothesis==6.174.1",
+    "hypothesis==6.177.0",
 ]
 
 # Without this, setuptools' flat-layout auto-discovery treats the Flutter
