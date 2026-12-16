@@ -115,8 +115,11 @@ void main() {
   test('claimed quickly: no queued state, then the logged entry', () async {
     tick = (_) => workerLogs();
     final events = await run();
-    expect(events.map((e) => e.runtimeType), [ClaudeRelayLogged]);
-    final entry = (events.single as ClaudeRelayLogged).entry;
+    expect(events.map((e) => e.runtimeType), [
+      ClaudeRelaySent,
+      ClaudeRelayLogged,
+    ]);
+    final entry = (events.last as ClaudeRelayLogged).entry;
     expect(entry.id, claudeEntryId(_rid));
     expect(entry.kcal, 540);
   });
@@ -130,6 +133,7 @@ void main() {
       };
       final events = await run();
       expect(events.map((e) => e.runtimeType), [
+        ClaudeRelaySent,
         ClaudeRelayQueued,
         ClaudeRelayLogged,
       ]);
@@ -143,7 +147,10 @@ void main() {
       if (++polls == 8) workerLogs();
     };
     final events = await run();
-    expect(events.map((e) => e.runtimeType), [ClaudeRelayLogged]);
+    expect(events.map((e) => e.runtimeType), [
+      ClaudeRelaySent,
+      ClaudeRelayLogged,
+    ]);
   });
 
   test('locked sync sends nothing', () async {
@@ -163,7 +170,8 @@ void main() {
       });
     };
     final events = await run();
-    expect((events.single as ClaudeRelayFailed).reason, 'estimate_timeout');
+    expect(events.first, isA<ClaudeRelaySent>());
+    expect((events.last as ClaudeRelayFailed).reason, 'estimate_timeout');
     expect(nodes.deleted, [_node]);
   });
 
@@ -178,5 +186,74 @@ void main() {
   test('a failed put is a visible failure', () async {
     nodes.failPut = true;
     expect((await run()).single, isA<ClaudeRelayFailed>());
+  });
+
+  group('the key is opened once, not on every send', () {
+    late int cipherOpens;
+    late int nodeOpens;
+    late bool failCipher;
+
+    setUp(() {
+      cipherOpens = 0;
+      nodeOpens = 0;
+      failCipher = false;
+      relay = RtdbClaudeRelay(
+        openNodes: () async {
+          nodeOpens++;
+          return nodes;
+        },
+        openCipher: () async {
+          cipherOpens++;
+          if (failCipher) throw const RelayTransportError('offline');
+          return cipher;
+        },
+        deviceId: () => 'phone-1',
+        now: () => clock,
+        delay: (d) async {
+          clock = clock.add(d);
+          tick(d);
+        },
+      );
+    });
+
+    test('warm-up opens both; the sends after it reuse them', () async {
+      await relay.warmUp();
+      expect((cipherOpens, nodeOpens), (1, 1));
+      tick = (_) => workerLogs();
+      await run();
+      await run();
+      expect((cipherOpens, nodeOpens), (1, 1));
+    });
+
+    test('concurrent warm-ups share one open', () async {
+      await Future.wait([relay.warmUp(), relay.warmUp(), relay.warmUp()]);
+      expect(cipherOpens, 1);
+    });
+
+    test('a failed open is not kept: the next send opens again', () async {
+      failCipher = true;
+      await relay.warmUp(); // never throws
+      expect((await run()).single, isA<ClaudeRelayFailed>());
+      failCipher = false;
+      tick = (_) => workerLogs();
+      expect((await run()).last, isA<ClaudeRelayLogged>());
+      expect(cipherOpens, 3);
+    });
+
+    test('a send that fails drops the cached key', () async {
+      tick = (_) async {
+        nodes.data['$_node/result'] = await sealedResult({
+          'ok': false,
+          'status': 'error',
+          'id': _rid,
+          'error_code': 'estimate_timeout',
+        });
+      };
+      await run();
+      expect(cipherOpens, 1);
+      tick = (_) => workerLogs();
+      await run();
+      expect(cipherOpens, 2);
+    });
   });
 }

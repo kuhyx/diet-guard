@@ -3,7 +3,10 @@
 ///
 /// One send: seal the request with the existing E2E key (header
 /// `diet-guard-sync/e2e`, the key the log sync already uses), PUT it under
-/// `requests/<ULID>/req`, then watch the node. No claim after
+/// `requests/<ULID>/req` ([ClaudeRelaySent]: the phone's part is over, the
+/// spinner stops), then watch the node. The session and key are opened once
+/// ([warmUp] does it before the tap), so a send is one seal and one PUT. No
+/// claim after
 /// [claimWindow] means the PC is offline: [ClaudeRelayQueued], and the same
 /// stream keeps waiting. The worker's sealed `result` becomes
 /// [ClaudeRelayLogged] or [ClaudeRelayFailed], and the phone then deletes the
@@ -57,10 +60,11 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
   /// Everything resolves at send time, so building it in `main` costs nothing
   /// and a device that signs in later just works.
   factory RtdbClaudeRelay.firebase() {
-    FirebaseRestClient? client;
-    Future<FirebaseRestClient> session() async => client ??=
-        await openFirebase() ??
-        (throw const RelayTransportError('not signed in to Firebase'));
+    final session = _Once<FirebaseRestClient>(
+      () async =>
+          await openFirebase() ??
+          (throw const RelayTransportError('not signed in to Firebase')),
+    );
     return RtdbClaudeRelay(
       openNodes: () async {
         final auth = (await session()).auth;
@@ -92,6 +96,28 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
   final DateTime Function() _now;
   final Future<void> Function(Duration) _delay;
 
+  // Opened once and kept: opening the key reads the E2E header (and, on the
+  // first open in a process, copies the legacy log), which is what made the
+  // spinner slow. Dropped after any send that does not end logged, so a
+  // changed passphrase or a dead session is re-opened on the next send.
+  late final _cipher = _Once<E2eCipher>(openCipher);
+  late final _nodes = _Once<RelayNodes>(openNodes);
+
+  @override
+  Future<void> warmUp() async {
+    try {
+      await Future.wait([_cipher(), _nodes()]);
+    } on Object catch (error) {
+      // The send opens them again and reports the failure itself.
+      log('claude relay warm-up skipped: $error', level: 800);
+    }
+  }
+
+  void _forget() {
+    _cipher.forget();
+    _nodes.forget();
+  }
+
   @override
   Stream<ClaudeRelayEvent> send(ClaudeRelayRequest request) async* {
     final problem = relayBodyProblem(relayBody(request));
@@ -102,8 +128,8 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
     final RelayNodes nodes;
     final E2eCipher cipher;
     try {
-      cipher = await openCipher();
-      nodes = await openNodes();
+      cipher = await _cipher();
+      nodes = await _nodes();
       final unit = await sealRequest(
         cipher,
         request,
@@ -112,6 +138,7 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
       );
       await nodes.put('${requestNode(request.requestId)}/req', unit);
     } on SyncLockedException {
+      _forget();
       yield const ClaudeRelayLocked();
       return;
     } on Object catch (error, stackTrace) {
@@ -121,10 +148,15 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
         error: error,
         stackTrace: stackTrace,
       );
+      _forget();
       yield const ClaudeRelayFailed('could not send');
       return;
     }
-    yield* _await(nodes, cipher, request.requestId);
+    yield const ClaudeRelaySent();
+    await for (final event in _await(nodes, cipher, request.requestId)) {
+      if (event is ClaudeRelayFailed) _forget();
+      yield event;
+    }
   }
 
   Stream<ClaudeRelayEvent> _await(
@@ -198,4 +230,25 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
       return false;
     }
   }
+}
+
+/// A memoised async open: concurrent callers share one attempt, a failed
+/// attempt is not kept, and [forget] makes the next call open afresh.
+class _Once<T> {
+  _Once(this._open);
+
+  final Future<T> Function() _open;
+  Future<T>? _pending;
+
+  Future<T> call() async {
+    final pending = _pending ??= _open();
+    try {
+      return await pending;
+    } on Object {
+      if (identical(_pending, pending)) _pending = null;
+      rethrow;
+    }
+  }
+
+  void forget() => _pending = null;
 }

@@ -35,6 +35,10 @@ sparkle, a photo). The sparkle shows a spinner while sending, an hourglass when
 queued (PC offline), a lock when sync is locked, an error glyph on failure
 (a tap retries).
 
+The PC gets the meal in less than `1 s`, and the spin stops.
+Then the gold one shows `hourglass_bottom` while the PC does the work.
+You can still type a meal and log it in that time.
+
 **The food field never moves.** Spinners, logged rows and cues go *below* the
 action row. `log_meal_geometry_test.dart` asserts, on 1080x2400 at 2.625 with
 the Pixel insets and a 320 dp keyboard, that the field's top is identical in

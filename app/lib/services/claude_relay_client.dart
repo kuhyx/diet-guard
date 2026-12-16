@@ -96,6 +96,14 @@ sealed class ClaudeRelayEvent {
   const ClaudeRelayEvent();
 }
 
+/// The request is stored on the relay (not terminal): the phone's part is
+/// done, and Claude's answer follows on the same stream. The loader stops
+/// here; what is left runs on the PC, not on the phone.
+final class ClaudeRelaySent extends ClaudeRelayEvent {
+  /// Creates the event.
+  const ClaudeRelaySent();
+}
+
 /// The PC is offline; the request is stored and will run later (not terminal).
 final class ClaudeRelayQueued extends ClaudeRelayEvent {
   /// Creates the event.
@@ -128,9 +136,14 @@ final class ClaudeRelayFailed extends ClaudeRelayEvent {
 
 /// Sends a meal to Claude through the relay.
 abstract interface class ClaudeRelayClient {
-  /// Sends [request]; the stream carries zero or more [ClaudeRelayQueued]
-  /// then one terminal event, and never throws (failures are events).
+  /// Sends [request]; the stream carries [ClaudeRelaySent] once the request
+  /// is stored, zero or more [ClaudeRelayQueued], then one terminal event,
+  /// and never throws (failures are events).
   Stream<ClaudeRelayEvent> send(ClaudeRelayRequest request);
+
+  /// Opens what a send needs (session, E2E key) ahead of the tap, so the send
+  /// itself is one seal and one PUT. Best effort and idempotent; never throws.
+  Future<void> warmUp();
 
   /// Withdraws [requestId] if no worker has claimed it yet; true when it is
   /// gone. False means it was already claimed (or the call failed), and the
@@ -146,6 +159,9 @@ class UnconfiguredClaudeRelayClient implements ClaudeRelayClient {
   @override
   Stream<ClaudeRelayEvent> send(ClaudeRelayRequest request) =>
       Stream.value(const ClaudeRelayFailed('relay not configured'));
+
+  @override
+  Future<void> warmUp() async {}
 
   @override
   Future<bool> cancel(String requestId) async => true;

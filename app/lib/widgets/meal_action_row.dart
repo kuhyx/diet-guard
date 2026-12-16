@@ -17,8 +17,12 @@ enum ClaudeButtonState {
   /// Ready (sparkle), or greyed when [MealActionRow.canSend] is false.
   idle,
 
-  /// A request is in flight (spinner).
+  /// The request is being sealed and stored (spinner, well under a second).
   sending,
+
+  /// Stored; Claude is estimating on the PC (no spinner: the phone is not
+  /// waiting on itself, and the form stays usable).
+  working,
 
   /// The PC is offline; the request waits (hourglass).
   queued,
@@ -86,6 +90,7 @@ class MealActionRow extends StatelessWidget {
     final sendable =
         canSend &&
         claude != ClaudeButtonState.sending &&
+        claude != ClaudeButtonState.working &&
         claude != ClaudeButtonState.queued;
     return Row(
       children: [
@@ -135,6 +140,10 @@ class MealActionRow extends StatelessWidget {
         height: 24,
         child: CircularProgressIndicator(strokeWidth: 3),
       ),
+    ),
+    ClaudeButtonState.working => const Icon(
+      Icons.hourglass_bottom,
+      semanticLabel: 'Claude is estimating',
     ),
     ClaudeButtonState.queued => const Icon(
       Icons.hourglass_top,

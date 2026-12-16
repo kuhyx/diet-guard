@@ -111,6 +111,7 @@ class _LogMealScreenState extends State<LogMealScreen>
   /// only while the field is non-empty: [_onLogMeal]'s own `clear()` fires
   /// this listener too, and would otherwise race it and null the new card.
   Future<void> _onDescChanged() async {
+    warmClaude();
     final matches = await FoodBankService.instance.search(_descController.text);
     if (!mounted) return;
     setState(() {
@@ -170,7 +171,10 @@ class _LogMealScreenState extends State<LogMealScreen>
     final busy = claudeState == ClaudeButtonState.sending;
     // Hard rule: nothing sits under the keyboard, so the extras collapse.
     final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
-    final dim = busy || claudeState == ClaudeButtonState.queued;
+    final dim =
+        busy ||
+        claudeState == ClaudeButtonState.working ||
+        claudeState == ClaudeButtonState.queued;
     return Scaffold(
       appBar: due
           ? null

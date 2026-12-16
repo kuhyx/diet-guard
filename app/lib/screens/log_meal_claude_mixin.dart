@@ -50,6 +50,16 @@ mixin LogMealClaudeMixin<T extends StatefulWidget>
 
   StreamSubscription<ClaudeRelayEvent>? _relaySub;
   String? _pendingRid;
+  bool _warmed = false;
+
+  /// Opens the relay's session and key once there is something to send, so
+  /// the tap itself is only the seal and the PUT. Once per screen and per
+  /// send, so a locked or offline phone does not retry on every keystroke.
+  void warmClaude() {
+    if (_warmed || !canSend) return;
+    _warmed = true;
+    unawaited(relay.warmUp());
+  }
 
   /// Whether there is something to send (a description or a photo).
   bool get canSend =>
@@ -61,6 +71,7 @@ mixin LogMealClaudeMixin<T extends StatefulWidget>
     final bytes = await photoSource.pick(origin);
     if (!mounted || bytes == null) return;
     setState(() => photo = bytes);
+    warmClaude();
   }
 
   /// Drops the attached photo.
@@ -78,6 +89,7 @@ mixin LogMealClaudeMixin<T extends StatefulWidget>
     );
     unawaited(_relaySub?.cancel());
     _pendingRid = request.requestId;
+    _warmed = false;
     setState(() => claudeState = ClaudeButtonState.sending);
     _relaySub = relay.send(request).listen((e) => unawaited(_onEvent(e)));
   }
@@ -85,6 +97,9 @@ mixin LogMealClaudeMixin<T extends StatefulWidget>
   Future<void> _onEvent(ClaudeRelayEvent event) async {
     if (!mounted) return;
     switch (event) {
+      case ClaudeRelaySent():
+        // Stored on the relay: the spinner stops, Claude runs on the PC.
+        setState(() => claudeState = ClaudeButtonState.working);
       case ClaudeRelayQueued():
         setState(() => claudeState = ClaudeButtonState.queued);
       case ClaudeRelayLocked():
@@ -123,6 +138,7 @@ mixin LogMealClaudeMixin<T extends StatefulWidget>
     final rid = _pendingRid;
     final waiting =
         claudeState == ClaudeButtonState.sending ||
+        claudeState == ClaudeButtonState.working ||
         claudeState == ClaudeButtonState.queued;
     if (rid == null || !waiting) return;
     if (await relay.cancel(rid)) {

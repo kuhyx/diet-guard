@@ -142,6 +142,51 @@ void main() {
     });
   });
 
+  testWidgets('typing warms the relay once, ahead of the tap', (tester) async {
+    pinLogMealClock(13);
+    await tester.runAsync(() async {
+      await open(tester);
+      expect(relay.warmUps, 0); // nothing to send yet
+      await tester.enterText(find.byType(TextField).at(0), 'k');
+      await settle(tester);
+      await tester.enterText(find.byType(TextField).at(0), 'kurczak');
+      await settle(tester);
+      expect(relay.warmUps, 1);
+    });
+  });
+
+  testWidgets('stored on the relay: the spinner stops, the form is free', (
+    tester,
+  ) async {
+    pinLogMealClock(13);
+    await tester.runAsync(() async {
+      await open(tester);
+      await tester.enterText(find.byType(TextField).at(0), 'kurczak');
+      await settle(tester);
+      await tester.tap(controlByLabel('Ask Claude'));
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+      relay.emit(const ClaudeRelaySent());
+      await settle(tester);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(byIconLabel('Claude is estimating'), findsOneWidget);
+      final button = tester.widget<FilledButton>(
+        find.ancestor(
+          of: byIconLabel('Claude is estimating'),
+          matching: find.byType(FilledButton),
+        ),
+      );
+      expect(button.onPressed, isNull); // no second send
+
+      final id = claudeEntryId(relay.sent.single.requestId);
+      relay.emit(ClaudeRelayLogged(_claudeEntry(id)));
+      await settle(tester);
+      expect(find.text('kurczak z ryzem'), findsOneWidget);
+      expect(find.byIcon(Icons.auto_awesome), findsWidgets);
+    });
+  });
+
   testWidgets('queued, then logged: the row shows and undo tombstones it', (
     tester,
   ) async {
@@ -152,6 +197,7 @@ void main() {
       await settle(tester);
       await tester.tap(controlByLabel('Ask Claude'));
       await tester.pump();
+      relay.emit(const ClaudeRelaySent());
       relay.emit(const ClaudeRelayQueued());
       await settle(tester);
       expect(byIconLabel('Waiting for the PC'), findsOneWidget);

@@ -74,6 +74,7 @@ void main() {
   });
 
   for (final (state, label) in [
+    (ClaudeButtonState.working, 'Claude is estimating'),
     (ClaudeButtonState.queued, 'Waiting for the PC'),
     (ClaudeButtonState.locked, 'Sync is locked'),
     (ClaudeButtonState.error, 'Claude failed'),
@@ -93,6 +94,16 @@ void main() {
     final send = tester.widget<FilledButton>(find.byType(FilledButton).at(1));
     expect(send.onPressed, isNull);
   });
+
+  testWidgets(
+    'working: no spinner (the PC is busy, not the phone), no resend',
+    (tester) async {
+      await tester.pumpWidget(_row(claude: ClaudeButtonState.working));
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      final send = tester.widget<FilledButton>(find.byType(FilledButton).at(1));
+      expect(send.onPressed, isNull);
+    },
+  );
 
   testWidgets('a locked or failed button can be tapped to retry', (
     tester,

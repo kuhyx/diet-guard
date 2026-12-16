@@ -72,22 +72,17 @@ void main() {
   test('one bad poll is tolerated, three in a row are not', () async {
     nodes.failReads = 1;
     tick = workerLogs;
-    expect(
-      (await relay.send(request).toList()).single,
-      isA<ClaudeRelayLogged>(),
-    );
+    expect((await relay.send(request).toList()).last, isA<ClaudeRelayLogged>());
 
     nodes.data.clear();
     nodes.failReads = 3;
-    expect(
-      (await relay.send(request).toList()).single,
-      isA<ClaudeRelayFailed>(),
-    );
+    expect((await relay.send(request).toList()).last, isA<ClaudeRelayFailed>());
   });
 
   test('no answer within the wait fails closed, after queued', () async {
     final events = await relay.send(request).toList();
-    expect(events.first, isA<ClaudeRelayQueued>());
+    expect(events.first, isA<ClaudeRelaySent>());
+    expect(events[1], isA<ClaudeRelayQueued>());
     expect((events.last as ClaudeRelayFailed).reason, 'no answer in time');
   });
 

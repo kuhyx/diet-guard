@@ -22,6 +22,9 @@ class FakeClaudeRelayClient implements ClaudeRelayClient {
   /// What [cancel] answers: true = withdrawn before any claim.
   bool cancelResult = true;
 
+  /// How many times [warmUp] ran.
+  int warmUps = 0;
+
   StreamController<ClaudeRelayEvent>? _open;
 
   @override
@@ -38,8 +41,12 @@ class FakeClaudeRelayClient implements ClaudeRelayClient {
     final controller = _open;
     if (controller == null || controller.isClosed) return;
     controller.add(event);
-    if (event is! ClaudeRelayQueued) unawaited(controller.close());
+    final terminal = event is! ClaudeRelayQueued && event is! ClaudeRelaySent;
+    if (terminal) unawaited(controller.close());
   }
+
+  @override
+  Future<void> warmUp() async => warmUps++;
 
   @override
   Future<bool> cancel(String requestId) async {
