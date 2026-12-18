@@ -13,3 +13,14 @@ exceptions:
       is re-released on 1.14.0. 2026-12-15.
     blocked_by: "sync_settings_ui (kuhyx/utils) pins material_ui 1.13.0"
     expires: "2027-03-15"
+  - ecosystem: pub
+    package: path_provider
+    pinned: "2.1.6"
+    latest_known: "2.1.7"
+    reason: >-
+      data_transfer_flutter-v0.2.4 (git pin in kuhyx/utils, the newest)
+      declares path_provider 2.1.6 exactly, so 2.1.7 cannot resolve in app/.
+      The fix is a new data_transfer_flutter release in kuhyx/utils that
+      accepts 2.1.7. 2026-12-18.
+    blocked_by: "data_transfer_flutter (kuhyx/utils) pins path_provider 2.1.6"
+    expires: "2027-02-01"
