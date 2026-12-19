@@ -13,7 +13,7 @@ dependencies = [
     "kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.3.6#subdirectory=kuhy_credit",
     "holds @ git+https://github.com/kuhyx/utils@holds-v0.1.0#subdirectory=holds",
     "sickdays @ git+https://github.com/kuhyx/utils@sickdays-v0.5.12#subdirectory=sickdays",
-    "claude-agent-sdk==0.2.199",
+    "claude-agent-sdk==0.2.200",
     "defusedxml==0.7.1",
     "httpx==0.29.0",
     "requests==2.34.2",
@@ -26,7 +26,7 @@ dependencies = [
 # so the systemd/CLI system-python path stays dependency-light and never has
 # to import the MCP SDK.
 [project.optional-dependencies]
-mcp = ["mcp==2.3.0"]
+mcp = ["mcp==2.4.0"]
 # Test-only: the property tests (test_claude_log.py) need it; same pin as
 # requirements.txt.
 # One requirement per line: the freshness gate locates a pin by the key that
