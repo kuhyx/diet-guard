@@ -31,6 +31,9 @@ Not in the table:
 - The evening chain (`gatelock.evening_chain`) runs its rungs one at a time,
   in the order book, tutor, LeetCode. Its book rung locks at 150, which ties
   the tutor. Ranks only order locks that are due at the same moment.
+- `tutor/gate.py --day` shows the `tutor` lock by day too.
+  It starts one minute before the `cs2` lock, so the `cs2` lock waits.
+  It has no end button. The day's `tutor` time clears it.
 - All of these lock with a global grab and VT switching disabled, so no
   higher rank is ever a weaker lock. `gatelock/scripts/verify_all_lockers.py`
   checks this order on a private X server.
