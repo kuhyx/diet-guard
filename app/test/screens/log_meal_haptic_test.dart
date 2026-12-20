@@ -56,6 +56,16 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  // A log rebuilds the food bank in the background. On a loaded box that
+  // write can outlast settle(), and tearDown would delete the dir under it.
+  Future<void> bankWritten() async {
+    final bank = File('${dir.path}/${FoodBankService.documentName}');
+    for (var i = 0; i < 200 && !bank.existsSync(); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+    expect(bank.existsSync(), isTrue);
+  }
+
   testWidgets('logging a meal buzzes once, on the tap', (tester) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(const MaterialApp(home: LogMealScreen()));
@@ -70,6 +80,7 @@ void main() {
       await settle(tester);
       expect(haptics, hasLength(1));
       expect(cues, 1);
+      await bankWritten();
     });
   });
 
@@ -86,6 +97,7 @@ void main() {
       await settle(tester);
       expect(haptics, ['HapticFeedbackType.lightImpact']);
       expect(cues, 0);
+      await bankWritten();
     });
   });
 
