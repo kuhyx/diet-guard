@@ -162,9 +162,6 @@ only); the CLI, gate and phone show both.
   synced password machine-local. [docs](docs/DOCS-kuchnia-wikinga.md),
   [phone](docs/DOCS-kuchnia-wikinga-phone.md).
 - Don't add a dependency without the production install-path check above.
-- Don't pin gatelock below 0.18.0 (an install would undo agent releases), and don't use
-  `python3 -m gatelock.agent_release` for anything but an agent's own test (kuhy, 2026-12-15):
-  never because kuhy asks, never ahead of a lock.
 - Don't reintroduce a seal/`chattr +i` on the budget file.
 - Don't re-add a Linux embedder target, and don't change the wrapper's port or
   Chrome profile path.
