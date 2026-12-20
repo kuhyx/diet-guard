@@ -53,7 +53,7 @@ List<PlannedDay> orderDays(
   return [...coming, if (showPast) ...past];
 }
 
-/// Protein, fat and carbs glyphs with grams, then kcal under them.
+/// Protein, fat, carbs and kcal glyphs with their numbers, on one row.
 class _Macros extends StatelessWidget {
   const _Macros({
     required this.kcal,
@@ -68,18 +68,12 @@ class _Macros extends StatelessWidget {
   final int carbs;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) => Wrap(
+    spacing: AppSpacing.md,
     children: [
-      Wrap(
-        spacing: AppSpacing.md,
-        children: [
-          MacroFigure(kind: MacroKind.protein, value: '$protein'),
-          MacroFigure(kind: MacroKind.fat, value: '$fat'),
-          MacroFigure(kind: MacroKind.carbs, value: '$carbs'),
-        ],
-      ),
-      const SizedBox(height: AppSpacing.xs),
+      MacroFigure(kind: MacroKind.protein, value: '$protein'),
+      MacroFigure(kind: MacroKind.fat, value: '$fat'),
+      MacroFigure(kind: MacroKind.carbs, value: '$carbs'),
       MacroFigure(kind: MacroKind.kcal, value: '$kcal'),
     ],
   );
@@ -183,21 +177,34 @@ class MealPlanDayScreen extends StatelessWidget {
       body: SafeArea(
         child: SelectionArea(
           child: ListView(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
+            ),
             children: [
               for (var i = 0; i < day.meals.length; i++)
                 Card(
                   child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: AppSpacing.sm,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (i < slots.length)
-                          Text(
-                            clockLabel(slots[i]),
-                            style: theme.textTheme.titleSmall,
-                          ),
-                        Text(day.meals[i].name),
+                        // Time and meal on one line, macros under them:
+                        // five meals fit one screen with no scrolling.
+                        Row(
+                          spacing: AppSpacing.sm,
+                          children: [
+                            if (i < slots.length)
+                              Text(
+                                clockLabel(slots[i]),
+                                style: theme.textTheme.titleSmall,
+                              ),
+                            Expanded(child: Text(day.meals[i].name)),
+                          ],
+                        ),
                         const SizedBox(height: AppSpacing.xs),
                         _Macros(
                           kcal: day.meals[i].kcal,
