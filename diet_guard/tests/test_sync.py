@@ -100,6 +100,7 @@ class TestRunSync:
             "wake-alarm-sync/devices-e2e/pc/alarm.json",
             "wake-alarm-sync/devices-e2e/phone/alarm.json",
             "diet-guard-sync/devices-e2e/phone/body.json",
+            "diet-guard-sync/devices-e2e/phone/meal_plans.json",
         ]
 
     def test_skips_a_device_with_no_pushed_file_yet(self) -> None:

@@ -15,6 +15,7 @@ import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/github_client_factory.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/sync_attempt.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
@@ -68,6 +69,9 @@ Future<bool> backgroundSyncPush({http.Client? httpClient}) async {
   // `syncBody` no-ops without it, and the background tick is when the
   // phone ingests the morning weigh-in.
   await BodyService.init();
+  // `syncMealPlans` no-ops without it: a plan written on the PC reaches
+  // the phone on its background tick too.
+  await MealPlanService.init();
   final SyncSettings settings;
   try {
     settings = await SyncSettings.load();

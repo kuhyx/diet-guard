@@ -76,6 +76,11 @@ def state_redirects(tmp_path: Path) -> list[_patch[object]]:
             tmp_path / "food_bank_manual.json",
         ),
         patch(
+            "diet_guard._meal_plans.MEAL_PLANS_FILE",
+            tmp_path / "meal_plans.json",
+        ),
+        patch("diet_guard._cli_meal_plans.publish_after_log", return_value=None),
+        patch(
             "diet_guard._gatelock_lockfile.GATE_LOCK_FILE",
             tmp_path / ".gate.lock",
         ),

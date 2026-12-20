@@ -17,10 +17,18 @@ import 'package:path/path.dart' as p;
 /// returns every [A-Za-z]{2,} match — i.e. all visible words the browser would
 /// paint for a top-level navigation.
 List<String> paintedWords(String html) {
-  var noTitle = html.replaceAll(RegExp(r'<title>.*?</title>', dotAll: true), '');
-  var noStyle = noTitle.replaceAll(RegExp(r'<style>.*?</style>', dotAll: true), '');
+  var noTitle = html.replaceAll(
+    RegExp(r'<title>.*?</title>', dotAll: true),
+    '',
+  );
+  var noStyle = noTitle.replaceAll(
+    RegExp(r'<style>.*?</style>', dotAll: true),
+    '',
+  );
   var noTags = noStyle.replaceAll(RegExp(r'<[^>]*>'), '');
-  return RegExp(r'[A-Za-z]{2,}').allMatches(noTags).map((m) => m.group(0)!).toList();
+  return RegExp(
+    r'[A-Za-z]{2,}',
+  ).allMatches(noTags).map((m) => m.group(0)!).toList();
 }
 
 void main() {
@@ -113,8 +121,9 @@ void main() {
         gitHubProxy: GitHubProxy(
           tokenPath: tokenPath,
           fallbackTokenPath: p.join(tempDir.path, 'fallback_token'),
-          httpClient: MockClient((_) async =>
-              http.Response('{"message": "Bad credentials"}', 401)),
+          httpClient: MockClient(
+            (_) async => http.Response('{"message": "Bad credentials"}', 401),
+          ),
         ),
       );
       await server.start(0);
@@ -128,8 +137,10 @@ void main() {
     Uri url(String path) => Uri.parse('http://localhost:${server.port}$path');
 
     test('a proxy error loaded as a page shows only an icon', () async {
-      final request = http.Request('GET', url('/github/api/repos/o/r/contents/x'))
-        ..headers['sec-fetch-mode'] = 'navigate';
+      final request = http.Request(
+        'GET',
+        url('/github/api/repos/o/r/contents/x'),
+      )..headers['sec-fetch-mode'] = 'navigate';
       final response = await http.Response.fromStream(
         await http.Client().send(request),
       );
@@ -141,10 +152,9 @@ void main() {
 
     test('the app fetch still gets the proxy error body', () async {
       final response = await http.Response.fromStream(
-        await http.Client().send(http.Request(
-          'GET',
-          url('/github/api/repos/o/r/contents/x'),
-        )),
+        await http.Client().send(
+          http.Request('GET', url('/github/api/repos/o/r/contents/x')),
+        ),
       );
       expect(response.statusCode, HttpStatus.unauthorized);
       expect(response.body, contains('Bad credentials'));

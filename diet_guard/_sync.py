@@ -49,6 +49,7 @@ from diet_guard._sync_client import _client_for_run
 from diet_guard._sync_e2e import read_sealed
 from diet_guard._sync_errors import SyncError
 from diet_guard._sync_kuchnia import _sync_kuchnia_credential
+from diet_guard._sync_meal_plans import sync_meal_plans
 from diet_guard._sync_paths import _DEVICES_DIR, _REVS_DIR, _device_log_path
 from diet_guard.sync_merge import (
     daylog_to_log,
@@ -185,6 +186,7 @@ def run_sync() -> DayLog:
     _sync_manual_bank(client, device_ids)
     _sync_kuchnia_credential(client, device_ids)
     sync_body(client, device_ids)
+    sync_meal_plans(client, device_ids)
 
     push_log = daylog_to_log(resigned)
     push_json = json.dumps(

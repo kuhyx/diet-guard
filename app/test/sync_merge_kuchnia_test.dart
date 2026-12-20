@@ -56,7 +56,8 @@ void main() {
     expect(
       file.existsSync(),
       isTrue,
-      reason: 'shared credential fixture missing at ${file.path}; regenerate '
+      reason:
+          'shared credential fixture missing at ${file.path}; regenerate '
           'with scripts/build_kuchnia_credential_fixture.py',
     );
     fixture = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
@@ -89,14 +90,19 @@ void main() {
       expect(
         record.fields[kuchniaPasswordField]!.$2.wallTimeMs,
         equals(testCase['expected_wall_time_ms']),
-        reason: '$name: the two languages disagree about this edit time, so a '
+        reason:
+            '$name: the two languages disagree about this edit time, so a '
             'credential would resolve differently per device',
       );
     }
   });
 
   test('round trips through the wire format', () {
-    final log = credentialToLog('me@example.com', 'hunter2', '2026-08-23T10:00:00Z');
+    final log = credentialToLog(
+      'me@example.com',
+      'hunter2',
+      '2026-08-23T10:00:00Z',
+    );
     final restored = parseRemoteCredential(encodeCredentialForPush(log));
     final credential = logToCredential(restored);
     expect(credential, isNotNull);
@@ -155,7 +161,8 @@ void main() {
     expect(
       fields.containsKey('future-field'),
       isTrue,
-      reason: 'a field from a newer release was dropped; this device would '
+      reason:
+          'a field from a newer release was dropped; this device would '
           'silently delete it from every peer on every tick',
     );
   });

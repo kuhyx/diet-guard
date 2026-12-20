@@ -46,9 +46,7 @@ void main() {
       expect(find.byIcon(Icons.fastfood), findsNothing);
     });
 
-    testWidgets('tapping a chip reports that slot, never null', (
-      tester,
-    ) async {
+    testWidgets('tapping a chip reports that slot, never null', (tester) async {
       final selected = <int?>[];
       await _pump(
         tester,
@@ -76,11 +74,7 @@ void main() {
 
     testWidgets('marks the selected slot', (tester) async {
       final slot = daySlots(kDefaultSchedule).first;
-      await _pump(
-        tester,
-        now: DateTime(2026, 8, 14, 13),
-        selectedSlot: slot,
-      );
+      await _pump(tester, now: DateTime(2026, 8, 14, 13), selectedSlot: slot);
 
       final chip = tester.widget<ChoiceChip>(
         find.ancestor(

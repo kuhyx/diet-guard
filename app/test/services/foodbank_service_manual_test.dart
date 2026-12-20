@@ -30,11 +30,9 @@ FoodEntry _entry({
 );
 
 void main() {
-
   // ---------------------------------------------------------------------------
   // Manual bank — addManualEntry / mergedEntries
   // ---------------------------------------------------------------------------
-
 
   // ---------------------------------------------------------------------------
   // IO error paths — FileSystemException and FormatException handlers
@@ -108,11 +106,7 @@ void main() {
       () async {
         final log = {
           '2026-06-22': [
-            _entry(
-              id: '1',
-              time: '2026-06-22T08:00:00+02:00',
-              desc: 'toast',
-            ),
+            _entry(id: '1', time: '2026-06-22T08:00:00+02:00', desc: 'toast'),
           ],
         };
         await FoodBankService.instance.rebuildAndPersist(log);

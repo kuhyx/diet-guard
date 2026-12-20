@@ -2,6 +2,7 @@ import 'package:diet_guard_app/screens/body_screen.dart';
 import 'package:diet_guard_app/screens/calendar_screen.dart';
 import 'package:diet_guard_app/screens/food_bank_screen.dart';
 import 'package:diet_guard_app/screens/history_screen.dart';
+import 'package:diet_guard_app/screens/meal_plans_screen.dart';
 import 'package:diet_guard_app/screens/settings_screen.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -43,6 +44,13 @@ mixin LogMealNavMixin<T extends StatefulWidget> on State<T> {
     Navigator.of(
       context,
     ).push<void>(MaterialPageRoute(builder: (_) => const BodyScreen()));
+  }
+
+  /// Pushes the Meal plans screen.
+  void onOpenMealPlans() {
+    Navigator.of(
+      context,
+    ).push<void>(MaterialPageRoute(builder: (_) => const MealPlansScreen()));
   }
 
   /// Pushes the food bank screen.

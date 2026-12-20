@@ -72,42 +72,36 @@ void main() {
       expect(result.grams, 150);
     });
 
-    test(
-      'treats typed macros as totals when per-grams is left blank '
-      '(back-compatible with the original single-grams-field behaviour)',
-      () {
-        final result = nutritionForPortion(
-          kcal: 250,
-          proteinG: 12,
-          carbsG: 30,
-          fatG: 8,
-          perGrams: 0,
-          ateGrams: 150,
-          source: 'manual',
-        );
-        expect(result.kcal, 250);
-        expect(result.proteinG, 12);
-        expect(result.grams, 150);
-      },
-    );
+    test('treats typed macros as totals when per-grams is left blank '
+        '(back-compatible with the original single-grams-field behaviour)', () {
+      final result = nutritionForPortion(
+        kcal: 250,
+        proteinG: 12,
+        carbsG: 30,
+        fatG: 8,
+        perGrams: 0,
+        ateGrams: 150,
+        source: 'manual',
+      );
+      expect(result.kcal, 250);
+      expect(result.proteinG, 12);
+      expect(result.grams, 150);
+    });
 
-    test(
-      'assumes the eaten amount equals per-grams when amount eaten is '
-      'left blank',
-      () {
-        final result = nutritionForPortion(
-          kcal: 200,
-          proteinG: 10,
-          carbsG: 20,
-          fatG: 5,
-          perGrams: 100,
-          ateGrams: 0,
-          source: 'manual',
-        );
-        expect(result.kcal, 200);
-        expect(result.grams, 100);
-      },
-    );
+    test('assumes the eaten amount equals per-grams when amount eaten is '
+        'left blank', () {
+      final result = nutritionForPortion(
+        kcal: 200,
+        proteinG: 10,
+        carbsG: 20,
+        fatG: 5,
+        perGrams: 100,
+        ateGrams: 0,
+        source: 'manual',
+      );
+      expect(result.kcal, 200);
+      expect(result.grams, 100);
+    });
 
     test('keeps macros as typed when both grams fields are blank', () {
       final result = nutritionForPortion(

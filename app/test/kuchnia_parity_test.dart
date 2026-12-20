@@ -65,7 +65,8 @@ void main() {
     expect(
       _fixtureFile.existsSync(),
       isTrue,
-      reason: 'shared parity fixture missing at ${_fixtureFile.path}. It is '
+      reason:
+          'shared parity fixture missing at ${_fixtureFile.path}. It is '
           'read by both flutter test and pytest; regenerate with '
           'scripts/build_kuchnia_fixture.py.',
     );
@@ -129,28 +130,25 @@ void main() {
         960,
         1200,
       ]);
-      expect(
-        [for (final item in ordered) item.dish.name],
-        equals(expected['slot_order']),
-      );
+      expect([
+        for (final item in ordered) item.dish.name,
+      ], equals(expected['slot_order']));
     }
   });
 
   test('bank keys match', () {
-    expect(
-      [for (final dish in dishes) dish.bankKey],
-      equals(expected['bank_keys']),
-    );
+    expect([
+      for (final dish in dishes) dish.bankKey,
+    ], equals(expected['bank_keys']));
   });
 
   test('bank records match by value', () {
     // Numeric comparison, not string: `270 == 270.0` must be true here exactly
     // as it is in Python's `_matches`, or every phone refresh rewrites the
     // whole curated bank.
-    expect(
-      [for (final dish in dishes) dish.toBankRecord()],
-      equals(expected['bank_records']),
-    );
+    expect([
+      for (final dish in dishes) dish.toBankRecord(),
+    ], equals(expected['bank_records']));
   });
 
   test('bank records encode byte-identically to the Python ones', () {
@@ -163,13 +161,13 @@ void main() {
       final actual = dishes[i].toBankRecord();
       final wanted = (expectedRecords[i] as Map).cast<String, dynamic>();
       final sortedKeys = actual.keys.toList()..sort();
-      String canonical(Map<String, dynamic> record) => jsonEncode({
-        for (final key in sortedKeys) key: record[key],
-      });
+      String canonical(Map<String, dynamic> record) =>
+          jsonEncode({for (final key in sortedKeys) key: record[key]});
       expect(
         canonical(actual),
         equals(canonical(wanted)),
-        reason: 'record ${i + 1} (${dishes[i].name}) encodes differently to '
+        reason:
+            'record ${i + 1} (${dishes[i].name}) encodes differently to '
             'the Python-banked record; check int vs double.',
       );
     }

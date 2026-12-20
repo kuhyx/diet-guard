@@ -7,7 +7,6 @@ import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-
   late Directory tempDir;
 
   setUp(() async {
@@ -33,17 +32,13 @@ void main() {
   group('resetForTesting', () {
     test('with testDir creates a working instance', () {
       AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
       expect(AppSettingsService.instance, isNotNull);
     });
 
     test('without testDir nulls the singleton', () {
       AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
       AppSettingsService.resetForTesting();
       BudgetHistoryService.resetForTesting();
       // instance getter throws when null — verify via dailyKcalGoal fallback.
@@ -53,9 +48,7 @@ void main() {
   group('init early-return', () {
     test('returns existing instance without re-initialising', () async {
       AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
       final first = AppSettingsService.instance;
       // init() sees _instance != null and returns early (no platform channel).
       final second = await AppSettingsService.init();
@@ -65,9 +58,7 @@ void main() {
   group('saveDailyKcalGoal', () {
     test('updates in-memory value and persists to file', () async {
       AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
       await AppSettingsService.instance.saveDailyKcalGoal(1800);
 
       expect(AppSettingsService.dailyKcalGoal, 1800);
@@ -146,9 +137,7 @@ void main() {
 
     test('stamps a fresh dailyKcalGoalUpdatedAt', () async {
       AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
       final before = DateTime.now();
       await AppSettingsService.instance.saveDailyKcalGoal(1800);
       final after = DateTime.now();

@@ -15,6 +15,7 @@ import 'package:diet_guard_app/services/due_slot_check.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/notification_backend_io.dart';
 import 'package:diet_guard_app/services/notification_service.dart';
@@ -54,6 +55,7 @@ void main() {
     BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
     MealScheduleService.resetForTesting(store: FileDocumentStore(tempDir));
     BodyService.resetForTesting(store: FileDocumentStore(tempDir));
+    MealPlanService.resetForTesting(store: FileDocumentStore(tempDir));
     KuchniaCredentialService.resetForTesting(store: FileDocumentStore(tempDir));
     SharedPreferences.setMockInitialValues({});
     installFakeSecureStorage();
@@ -71,6 +73,7 @@ void main() {
     KuchniaCredentialService.resetForTesting();
     MealScheduleService.resetForTesting();
     BodyService.resetForTesting();
+    MealPlanService.resetForTesting();
     NotificationService.resetForTesting();
     await tempDir.delete(recursive: true);
   });

@@ -17,17 +17,15 @@ FoodEntry buildEntry({required double kcal, bool deleted = false}) => FoodEntry(
   deleted: deleted,
 );
 
-BudgetSchedule flat(int budget) => BudgetSchedule(
-  [BudgetEntry(effectiveFrom: kEpochDay, kcal: budget, editedAt: '')],
-  fallback: budget,
-);
+BudgetSchedule flat(int budget) => BudgetSchedule([
+  BudgetEntry(effectiveFrom: kEpochDay, kcal: budget, editedAt: ''),
+], fallback: budget);
 
 DayLog logOf(Map<String, double> kcalByDay) => {
   for (final e in kcalByDay.entries) e.key: [buildEntry(kcal: e.value)],
 };
 
 void main() {
-
   // Every other fixture in this file sits in a DST-free span, so none of them
   // can see the bug these cover: stepping a local DateTime by
   // Duration(days: 1) moves 23 or 25 hours across a DST boundary and lands on

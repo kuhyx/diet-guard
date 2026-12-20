@@ -76,7 +76,12 @@ void main() {
     final outcome = await flow.tap();
 
     expect(outcome!.message, 'Logged 4 catering dishes.');
-    expect(await loggedToday(storage), ['D1@480', 'D2@720', 'D3@960', 'D4@1200']);
+    expect(await loggedToday(storage), [
+      'D1@480',
+      'D2@720',
+      'D3@960',
+      'D4@1200',
+    ]);
     expect(
       (await storage.todayEntries()).map((e) => e.source),
       everyElement(kuchniaSource),

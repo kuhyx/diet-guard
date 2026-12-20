@@ -48,6 +48,7 @@ _REDIRECTED_CONSTANTS = {
     "BUDGET_HISTORY_FILE": "_budget_history",
     "FOOD_BANK_FILE": "_foodbank",
     "MANUAL_BANK_FILE": "_foodbank_manual",
+    "MEAL_PLANS_FILE": "_meal_plans",
 }
 
 

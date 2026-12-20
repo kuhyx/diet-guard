@@ -164,17 +164,14 @@ void main() {
       },
     );
 
-    test(
-      'an entry with a time shorter than a date key buckets under the '
-      'raw time instead of crashing',
-      () {
-        final short = _entry(id: 'x', time: '2026');
-        final merged = _mergeDaylogs({
-          '2026-06-22': [short],
-        }, {});
-        expect(merged.keys, ['2026']);
-      },
-    );
+    test('an entry with a time shorter than a date key buckets under the '
+        'raw time instead of crashing', () {
+      final short = _entry(id: 'x', time: '2026');
+      final merged = _mergeDaylogs({
+        '2026-06-22': [short],
+      }, {});
+      expect(merged.keys, ['2026']);
+    });
 
     test("a day's entries are sorted oldest-first", () {
       final late = _entry(id: 'late', time: '2026-06-22T20:00:00');

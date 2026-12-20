@@ -185,6 +185,7 @@ class _LogMealScreenState extends State<LogMealScreen>
                 onCalendar: onOpenCalendar,
                 onSettings: onOpenSettings,
                 onBody: onOpenBody,
+                onMealPlans: onOpenMealPlans,
                 leading: buildDateActions(context),
               ),
             ),

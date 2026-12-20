@@ -44,10 +44,8 @@ const String _bankJson = '''
 Map<String, FoodBankRecord> _parseBank() {
   final raw = jsonDecode(_bankJson) as Map<String, dynamic>;
   return raw.map(
-    (key, value) => MapEntry(
-      key,
-      FoodBankRecord.fromJson(value as Map<String, dynamic>),
-    ),
+    (key, value) =>
+        MapEntry(key, FoodBankRecord.fromJson(value as Map<String, dynamic>)),
   );
 }
 

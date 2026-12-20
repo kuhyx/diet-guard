@@ -57,3 +57,8 @@ def _device_kuchnia_path(device_id: str) -> str:
 def _device_body_path(device_id: str) -> str:
     """Remote path of ``device_id``'s Body document (profile, weights, workouts)."""
     return f"{_DEVICES_DIR}/{device_id}/body.json"
+
+
+def _device_meal_plans_path(device_id: str) -> str:
+    """Remote path of ``device_id``'s meal plans (the app's Meal plans tab)."""
+    return f"{_DEVICES_DIR}/{device_id}/meal_plans.json"

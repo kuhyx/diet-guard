@@ -22,6 +22,7 @@ import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:diet_guard_app/services/kuchnia_queue.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/login_mirror_startup.dart';
+import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/notification_service.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
@@ -62,6 +63,7 @@ Future<void> main() async {
   await FoodBankService.init();
   await KuchniaCredentialService.init();
   await BodyService.init();
+  await MealPlanService.init();
   await KuchniaQueueService.init();
   // Offline first: the day's catering dishes survive a restart.
   KuchniaAutoLog.instance = KuchniaAutoLog(store: await openDocumentStore());

@@ -7,7 +7,6 @@ import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-
   late Directory tempDir;
 
   setUp(() async {
@@ -29,9 +28,7 @@ void main() {
       'persists the given value and updatedAt verbatim, not "now"',
       () async {
         AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-        BudgetHistoryService.resetForTesting(
-          store: FileDocumentStore(tempDir),
-        );
+        BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
         final winningEdit = DateTime.utc(2020);
 
         await AppSettingsService.instance.applySyncedBudget(
@@ -56,9 +53,7 @@ void main() {
 
     test('a null updatedAt is accepted and persisted as null', () async {
       AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
       await AppSettingsService.instance.applySyncedBudget(1700);
       expect(AppSettingsService.dailyKcalGoalUpdatedAt, isNull);
     });
@@ -70,18 +65,14 @@ void main() {
       ).writeAsString(jsonEncode({'daily_kcal_goal': 1600}));
 
       await AppSettingsService.initForTesting(FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
 
       expect(AppSettingsService.dailyKcalGoal, 1600);
     });
 
     test('keeps default 2200 when file does not exist', () async {
       await AppSettingsService.initForTesting(FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
 
       expect(AppSettingsService.dailyKcalGoal, 2200);
     });
@@ -92,9 +83,7 @@ void main() {
       ).writeAsString('not json at all');
 
       await AppSettingsService.initForTesting(FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
 
       expect(AppSettingsService.dailyKcalGoal, 2200);
     });
@@ -105,9 +94,7 @@ void main() {
       ).writeAsString(jsonEncode([1, 2, 3]));
 
       await AppSettingsService.initForTesting(FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
 
       expect(AppSettingsService.dailyKcalGoal, 2200);
     });
@@ -118,9 +105,7 @@ void main() {
       ).writeAsString(jsonEncode({'daily_kcal_goal': 'two thousand'}));
 
       await AppSettingsService.initForTesting(FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
 
       expect(AppSettingsService.dailyKcalGoal, 2200);
     });
@@ -134,9 +119,7 @@ void main() {
       );
 
       await AppSettingsService.initForTesting(FileDocumentStore(tempDir));
-      BudgetHistoryService.resetForTesting(
-        store: FileDocumentStore(tempDir),
-      );
+      BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
 
       expect(
         AppSettingsService.dailyKcalGoalUpdatedAt,
@@ -152,9 +135,7 @@ void main() {
         ).writeAsString(jsonEncode({'daily_kcal_goal': 1600}));
 
         await AppSettingsService.initForTesting(FileDocumentStore(tempDir));
-        BudgetHistoryService.resetForTesting(
-          store: FileDocumentStore(tempDir),
-        );
+        BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
 
         expect(AppSettingsService.dailyKcalGoalUpdatedAt, isNull);
       },
@@ -171,9 +152,7 @@ void main() {
         );
 
         await AppSettingsService.initForTesting(FileDocumentStore(tempDir));
-        BudgetHistoryService.resetForTesting(
-          store: FileDocumentStore(tempDir),
-        );
+        BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
 
         expect(AppSettingsService.dailyKcalGoalUpdatedAt, isNull);
       },

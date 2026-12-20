@@ -14,13 +14,21 @@ void main() {
               onCalendar: () {},
               onSettings: () {},
               onBody: () {},
+              onMealPlans: () {},
             ),
           ),
         ),
       ),
     );
 
-    for (final label in ['Body', 'Foods', 'History', 'Calendar', 'Sync']) {
+    for (final label in [
+      'Body',
+      'Plans',
+      'Foods',
+      'History',
+      'Calendar',
+      'Sync',
+    ]) {
       expect(find.byTooltip(label), findsOneWidget, reason: label);
     }
   });

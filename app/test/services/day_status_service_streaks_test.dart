@@ -78,10 +78,7 @@ void main() {
     });
 
     test('yesterday not logged breaks streak even if today is', () {
-      final sm = {
-        '2026-01-03': DayStatus.green,
-        '2026-01-05': DayStatus.green,
-      };
+      final sm = {'2026-01-03': DayStatus.green, '2026-01-05': DayStatus.green};
       expect(loggingStreak(sm, today: DateTime(2026, 1, 5)), 1);
     });
   });
@@ -96,10 +93,7 @@ void main() {
     });
 
     test('red today breaks the streak immediately', () {
-      final sm = {
-        '2026-01-04': DayStatus.green,
-        '2026-01-05': DayStatus.red,
-      };
+      final sm = {'2026-01-04': DayStatus.green, '2026-01-05': DayStatus.red};
       expect(adherenceStreak(sm, today: DateTime(2026, 1, 5)), 0);
     });
 
@@ -132,10 +126,7 @@ void main() {
     });
 
     test('future day in map is excluded', () {
-      final sm = {
-        '2026-01-01': DayStatus.green,
-        '2026-06-01': DayStatus.green,
-      };
+      final sm = {'2026-01-01': DayStatus.green, '2026-06-01': DayStatus.green};
       final tally = yearToDateTally(sm, today: DateTime(2026));
       expect(tally.loggedDays, 1);
       expect(tally.elapsedDays, 1);

@@ -43,6 +43,7 @@ List<Widget> logMealAppBarActions({
   required VoidCallback onCalendar,
   required VoidCallback onSettings,
   required VoidCallback onBody,
+  VoidCallback? onMealPlans,
   List<Widget> leading = const [],
 }) => [
   ...leading,
@@ -51,6 +52,12 @@ List<Widget> logMealAppBarActions({
     icon: const Icon(Icons.monitor_weight, semanticLabel: 'Body'),
     onPressed: onBody,
   ),
+  if (onMealPlans != null)
+    IconButton(
+      tooltip: 'Plans',
+      icon: const Icon(Icons.event_note, semanticLabel: 'Plans'),
+      onPressed: onMealPlans,
+    ),
   IconButton(
     tooltip: 'Foods',
     icon: const Icon(Icons.restaurant_menu, semanticLabel: 'Food bank'),

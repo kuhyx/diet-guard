@@ -14,7 +14,6 @@ import 'package:http/testing.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
-
   late Directory tempDir;
   late String webRoot;
   late String dataDir;

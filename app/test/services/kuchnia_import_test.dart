@@ -86,7 +86,9 @@ MockClient _panel({
   if (request.url.path.endsWith(_menuPath.split('/').last) ||
       request.url.path.contains('menus/delivery/DEL1')) {
     return http.Response(
-      jsonEncode({'deliveryMenuMeal': meals ?? [_meal('Kaszotto', 1)]}),
+      jsonEncode({
+        'deliveryMenuMeal': meals ?? [_meal('Kaszotto', 1)],
+      }),
       200,
     );
   }

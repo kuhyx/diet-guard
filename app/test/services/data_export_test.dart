@@ -11,6 +11,7 @@ import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:diet_guard_app/services/data_export.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -25,6 +26,7 @@ Future<MemoryDocStore> _bindFreshStore() async {
   await BudgetHistoryService.initForTesting(store);
   await MealScheduleService.initForTesting(store);
   await BodyService.initForTesting(store);
+  await MealPlanService.initForTesting(store);
   return store;
 }
 
@@ -75,6 +77,15 @@ Future<void> _seed({String suffix = ''}) async {
     const MealSchedule(firstMinute: 450, lastMinute: 1230, count: 5),
     when: DateTime(2026, 10, 3, 10),
   );
+  await MealPlanService.instance.applyMerged({
+    'plan$suffix': {
+      'title': 'Delio$suffix',
+      'from': '2026-10-05',
+      'to': '2026-10-06',
+      'text': '# Delio',
+      't': '2026-10-04T08:00:00.000Z',
+    },
+  });
   await BodyService.instance.setWeight(
     '2026-10-04',
     81.5,
@@ -99,6 +110,7 @@ void main() {
       }
       expect(docs['budget'], isNotEmpty);
       expect(docs['body'], isNotEmpty);
+      expect(docs['meal_plans'], isNotEmpty);
 
       await _bindFreshStore();
       await importAllData(original);

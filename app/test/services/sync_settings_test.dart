@@ -9,18 +9,15 @@ void main() {
   // the binding up first (widget tests get this for free via testWidgets).
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test(
-    'load returns the kuhyx/syncs defaults on a fresh install',
-    () async {
-      SharedPreferences.setMockInitialValues({});
-      installFakeSecureStorage();
-      final s = await SyncSettings.load();
-      expect(s.owner, 'kuhyx');
-      expect(s.repo, 'syncs');
-      expect(s.token, '');
-      expect(s.clientId, SyncSettings.defaultClientId);
-    },
-  );
+  test('load returns the kuhyx/syncs defaults on a fresh install', () async {
+    SharedPreferences.setMockInitialValues({});
+    installFakeSecureStorage();
+    final s = await SyncSettings.load();
+    expect(s.owner, 'kuhyx');
+    expect(s.repo, 'syncs');
+    expect(s.token, '');
+    expect(s.clientId, SyncSettings.defaultClientId);
+  });
 
   test(
     'load migrates a persisted old diet-guard-sync repo value to syncs',

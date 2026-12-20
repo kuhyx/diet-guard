@@ -25,6 +25,7 @@ import 'package:diet_guard_app/services/sync_body.dart';
 import 'package:diet_guard_app/services/sync_budget_local.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
 import 'package:diet_guard_app/services/sync_e2e.dart';
+import 'package:diet_guard_app/services/sync_meal_plans.dart';
 import 'package:diet_guard_app/services/sync_merge.dart';
 import 'package:diet_guard_app/services/sync_merge_kuchnia.dart';
 import 'package:diet_guard_app/services/sync_state_factory.dart';
@@ -77,6 +78,7 @@ Future<DayLog> runSync(
   await _syncKuchniaCredential(client);
   await _syncExportKeys(client);
   await syncBody(client, devicesDir: _devicesDir, wakeAlarm: wakeAlarm);
+  await syncMealPlans(client, devicesDir: _devicesDir);
   return merged;
 }
 

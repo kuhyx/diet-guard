@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 // anything (a bare MaterialApp's own default colors would be arbitrary).
 /// The real app theme the widget under test reads its colors from.
 final ThemeData appTheme = buildAppTheme();
+
 /// The app's status-color extension, for asserting per-day cell colors.
 final AppStatusColors statusColors = appTheme.extension<AppStatusColors>()!;
 

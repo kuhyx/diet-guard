@@ -29,11 +29,9 @@ FoodEntry _entry({
 );
 
 void main() {
-
   // ---------------------------------------------------------------------------
   // Manual bank — addManualEntry / mergedEntries
   // ---------------------------------------------------------------------------
-
 
   // ---------------------------------------------------------------------------
   // IO error paths — FileSystemException and FormatException handlers
@@ -54,11 +52,7 @@ void main() {
     test('increments count and keeps the latest macros on repeat', () {
       final log = {
         '2026-06-22': [
-          _entry(
-            id: '1',
-            time: '2026-06-22T08:00:00+02:00',
-            desc: 'toast',
-          ),
+          _entry(id: '1', time: '2026-06-22T08:00:00+02:00', desc: 'toast'),
           _entry(
             id: '2',
             time: '2026-06-22T12:00:00+02:00',

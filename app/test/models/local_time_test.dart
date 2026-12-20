@@ -4,9 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('isoLocalSeconds', () {
     test('includes a positive UTC offset with second precision', () {
-      final result = isoLocalSeconds(
-        DateTime(2026, 6, 22, 17, 41, 17),
-      );
+      final result = isoLocalSeconds(DateTime(2026, 6, 22, 17, 41, 17));
       expect(result, startsWith('2026-06-22T17:41:17'));
       expect(result, matches(RegExp(r'[+-]\d{2}:\d{2}$')));
     });

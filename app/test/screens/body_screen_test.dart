@@ -133,10 +133,7 @@ void main() {
       byIconLabel('Mean daily exercise, last 1 full days:'),
       findsOneWidget,
     );
-    expect(
-      byIconLabel('Running 10.0 km'),
-      findsOneWidget,
-    );
+    expect(byIconLabel('Running 10.0 km'), findsOneWidget);
     expect(
       byIconLabel('StrongLifts workout A (80 min, all succeeded)'),
       findsOneWidget,

@@ -38,17 +38,14 @@ from diet_guard._cli_gate import cmd_gate
 from diet_guard._cli_init import cmd_init
 from diet_guard._cli_kuchnia import cmd_kuchnia
 from diet_guard._cli_log import ManualMacroArgs, Portion, cmd_ate
+from diet_guard._cli_meal_plans import cmd_meal_plan
 from diet_guard._cli_prune import cmd_prune_peers
 from diet_guard._cli_sync import cmd_sync
 from diet_guard._gate import due_slots
 from diet_guard._meal_schedule_store import current_schedule
 from diet_guard._slots import day_slots, slot_label
-from diet_guard._state import (
-    entry_kcal,
-)
-from diet_guard._state_sync import (
-    undo_last_today,
-)
+from diet_guard._state import entry_kcal
+from diet_guard._state_sync import undo_last_today
 from diet_guard._state_today import (
     logged_slots_today,
     today_entries,
@@ -233,6 +230,7 @@ _COMMANDS: dict[str, Callable[[argparse.Namespace], int]] = {
     "bodyfat": lambda args: cmd_bodyfat(_emit, args),
     "profile": lambda args: cmd_profile(_emit, args),
     "plan-week": lambda args: cmd_plan_week(_emit, args),
+    "meal-plan": lambda args: cmd_meal_plan(_emit, args),
 }
 
 

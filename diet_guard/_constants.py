@@ -46,6 +46,10 @@ FOOD_BANK_FILE: Path = DATA_DIR / "food_bank.json"
 # sync in their own right.  Kept separate from FOOD_BANK_FILE because that
 # one is rewritten wholesale on every log write.
 MANUAL_BANK_FILE: Path = DATA_DIR / "food_bank_manual.json"
+# Meal plans (see _meal_plans.py): whole-day plans Claude writes for an order
+# (kuhy 2026-12-20, "store them somewhere"), shown in the app's Meal plans
+# tab. One record per plan id, synced in its own right.
+MEAL_PLANS_FILE: Path = DATA_DIR / "meal_plans.json"
 # Body profile (birth date, height, sex), the per-day weight log and the
 # PC-published workout sessions (see _body_store.py, docs/DOCS-body.md).
 # Synced as its own document; git-ignored, never committed.

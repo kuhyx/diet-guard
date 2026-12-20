@@ -14,9 +14,11 @@ import 'package:diet_guard_app/services/export_keyring.dart';
 import 'package:diet_guard_app/services/export_keyring_default.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/sync_budget_local.dart';
 import 'package:diet_guard_app/services/sync_merge.dart';
 import 'package:diet_guard_app/services/sync_merge_body.dart';
+import 'package:diet_guard_app/services/sync_merge_meal_plans.dart';
 
 /// The `format` marker an export carries.
 const exportFormat = 'diet_guard_export';
@@ -46,6 +48,15 @@ Future<void> _applyBody(Log merged) async {
   await BodyService.instance.applyMerged(logToBody(merged));
 }
 
+Future<Log> _readMealPlans() async => MealPlanService.isInitialized
+    ? mealPlansToLog(MealPlanService.instance.plans)
+    : {};
+
+Future<void> _applyMealPlans(Log merged) async {
+  if (merged.isEmpty || !MealPlanService.isInitialized) return;
+  await MealPlanService.instance.applyMerged(logToMealPlans(merged));
+}
+
 /// Food log first: applying it rebuilds the derived bank merged next.
 final List<_Document> _documents = [
   _Document(
@@ -67,6 +78,7 @@ final List<_Document> _documents = [
   ),
   _Document('budget', () async => localBudgetLog(), applyBudgetLog),
   const _Document('body', _readBody, _applyBody),
+  const _Document('meal_plans', _readMealPlans, _applyMealPlans),
 ];
 
 Map<String, Object?> _encodeLog(Log log) => {

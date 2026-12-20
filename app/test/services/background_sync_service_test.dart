@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/body_service.dart';
+import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:diet_guard_app/services/background_sync_service.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
@@ -38,6 +39,7 @@ void main() {
     BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
     MealScheduleService.resetForTesting(store: FileDocumentStore(tempDir));
     BodyService.resetForTesting(store: FileDocumentStore(tempDir));
+    MealPlanService.resetForTesting(store: FileDocumentStore(tempDir));
     KuchniaCredentialService.resetForTesting(store: FileDocumentStore(tempDir));
   });
 
@@ -48,6 +50,7 @@ void main() {
     BudgetHistoryService.resetForTesting();
     MealScheduleService.resetForTesting();
     BodyService.resetForTesting();
+    MealPlanService.resetForTesting();
     KuchniaCredentialService.resetForTesting();
     await tempDir.delete(recursive: true);
   });
@@ -91,9 +94,10 @@ void main() {
     expect(ok, isTrue);
     // syncLog always pushes, even an empty merged result: food_log.json,
     // budget.json, food_bank.json, food_bank_manual.json, kuchnia.json,
-    // export_keys.json, body.json. Seven data files plus this device's
-    // revision, which is what lets a later tick skip an unchanged peer.
-    expect(puts, 8);
+    // export_keys.json, body.json, meal_plans.json. Eight data files plus
+    // this device's revision, which is what lets a later tick skip an
+    // unchanged peer.
+    expect(puts, 9);
   });
 
   test('pushes under the persisted uuid, not the legacy role id', () async {

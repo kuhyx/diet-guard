@@ -17,7 +17,11 @@ void main() {
     test('round trips', () {
       const entry = ScheduleEntry(
         effectiveFrom: '2026-08-16',
-        schedule: MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 5),
+        schedule: MealSchedule(
+          firstMinute: 8 * 60,
+          lastMinute: 20 * 60,
+          count: 5,
+        ),
         editedAt: '2026-08-16T12:00:00.000',
       );
       expect(
@@ -32,7 +36,10 @@ void main() {
         'l': 20,
         'n': 99,
       });
-      expect(entry!.schedule, const MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 6));
+      expect(
+        entry!.schedule,
+        const MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 6),
+      );
     });
 
     test('falls back to the epoch when the stamp is missing', () {
@@ -86,7 +93,11 @@ void main() {
       final history = MealScheduleHistory(const [
         ScheduleEntry(
           effectiveFrom: '2026-08-16',
-          schedule: MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 5),
+          schedule: MealSchedule(
+            firstMinute: 8 * 60,
+            lastMinute: 20 * 60,
+            count: 5,
+          ),
           editedAt: 't',
         ),
       ]);
@@ -97,7 +108,11 @@ void main() {
       final history = MealScheduleHistory(const [
         ScheduleEntry(
           effectiveFrom: '2026-08-16',
-          schedule: MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 5),
+          schedule: MealSchedule(
+            firstMinute: 8 * 60,
+            lastMinute: 20 * 60,
+            count: 5,
+          ),
           editedAt: 't1',
         ),
         ScheduleEntry(

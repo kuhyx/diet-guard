@@ -18,7 +18,6 @@ const _manual = Nutrition(
 );
 
 void main() {
-
   late Directory tempDir;
 
   setUp(() async {

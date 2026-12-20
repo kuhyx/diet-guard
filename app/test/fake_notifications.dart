@@ -22,9 +22,7 @@ const reminderChannelId = 'diet_guard_due_slot';
 ///
 /// Returns the call log so a test can assert which slots were shown vs.
 /// cancelled.
-List<MethodCall> installFakeAndroidNotifications({
-  Map<int, String>? active,
-}) {
+List<MethodCall> installFakeAndroidNotifications({Map<int, String>? active}) {
   AndroidFlutterLocalNotificationsPlugin.registerWith();
   debugDefaultTargetPlatformOverride = TargetPlatform.android;
   const channel = MethodChannel('dexterous.com/flutter/local_notifications');

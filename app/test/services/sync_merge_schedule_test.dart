@@ -36,7 +36,11 @@ void main() {
       final fields = scheduleFields([
         _entry(
           '2026-08-16',
-          const MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 5),
+          const MealSchedule(
+            firstMinute: 8 * 60,
+            lastMinute: 20 * 60,
+            count: 5,
+          ),
           '2026-08-16T10:00:00+02:00',
         ),
       ]);
@@ -54,10 +58,7 @@ void main() {
         const MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 5),
         '2026-08-16T10:00:00+02:00',
       );
-      expect(
-        scheduleHlc(entry).wallTimeMs,
-        scheduleHlc(entry).wallTimeMs,
-      );
+      expect(scheduleHlc(entry).wallTimeMs, scheduleHlc(entry).wallTimeMs);
     });
 
     test('an unparsable timestamp falls back to the epoch', () {
@@ -80,7 +81,11 @@ void main() {
         budgetToLog(_record, const [], [
           _entry(
             '2026-08-16',
-            const MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 5),
+            const MealSchedule(
+              firstMinute: 8 * 60,
+              lastMinute: 20 * 60,
+              count: 5,
+            ),
             '2026-08-16T10:00:00+02:00',
           ),
         ]),
@@ -95,7 +100,11 @@ void main() {
 
     test('an off-the-hour schedule round trips through the wire', () {
       // Dropping fm/lm on either side would silently snap 07:15 to 07:00.
-      const offHour = MealSchedule(firstMinute: 435, lastMinute: 1140, count: 5);
+      const offHour = MealSchedule(
+        firstMinute: 435,
+        lastMinute: 1140,
+        count: 5,
+      );
       final entry = _entry('2026-08-16', offHour, '2026-08-16T10:00:00+02:00');
       expect(scheduleFields([entry]).values.single.$1, {
         'f': 7,
@@ -103,7 +112,9 @@ void main() {
         'n': 5,
         'fm': 435,
       });
-      final back = logToScheduleHistory(budgetToLog(_record, const [], [entry]));
+      final back = logToScheduleHistory(
+        budgetToLog(_record, const [], [entry]),
+      );
       expect(back.single.schedule, offHour);
     });
 
@@ -141,7 +152,11 @@ void main() {
         _entry('1970-01-01', kDefaultSchedule, '1970-01-01T00:00:00.000Z'),
         _entry(
           '2026-08-16',
-          const MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 5),
+          const MealSchedule(
+            firstMinute: 8 * 60,
+            lastMinute: 20 * 60,
+            count: 5,
+          ),
           '2026-08-16T10:00:00+02:00',
         ),
       ]);
@@ -163,14 +178,22 @@ void main() {
       final older = budgetToLog(_record, const [], [
         _entry(
           '2026-08-16',
-          const MealSchedule(firstMinute: 8 * 60, lastMinute: 20 * 60, count: 5),
+          const MealSchedule(
+            firstMinute: 8 * 60,
+            lastMinute: 20 * 60,
+            count: 5,
+          ),
           '2026-08-16T10:00:00+02:00',
         ),
       ]);
       final newer = budgetToLog(_record, const [], [
         _entry(
           '2026-08-16',
-          const MealSchedule(firstMinute: 7 * 60, lastMinute: 21 * 60, count: 3),
+          const MealSchedule(
+            firstMinute: 7 * 60,
+            lastMinute: 21 * 60,
+            count: 3,
+          ),
           '2026-08-16T18:00:00+02:00',
         ),
       ]);

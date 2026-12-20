@@ -97,7 +97,11 @@ void main() {
 
     test('skips a dish already logged in that slot', () async {
       final storage = freshStorage();
-      await storage.logMeal('  d1 ', dishNutrition(dish('D1', 1)), slotMinute: 480);
+      await storage.logMeal(
+        '  d1 ',
+        dishNutrition(dish('D1', 1)),
+        slotMinute: 480,
+      );
 
       final written = await logDishes([
         at(dish('D1', 1), 480),
@@ -124,7 +128,11 @@ void main() {
 
     test('the same dish in a different slot is not a duplicate', () async {
       final storage = freshStorage();
-      await storage.logMeal('D1', dishNutrition(dish('D1', 1)), slotMinute: 480);
+      await storage.logMeal(
+        'D1',
+        dishNutrition(dish('D1', 1)),
+        slotMinute: 480,
+      );
 
       final written = await logDishes([
         at(dish('D1', 1), 720),

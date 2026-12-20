@@ -6,6 +6,7 @@ import 'package:diet_guard_app/screens/calendar_screen.dart';
 import 'package:diet_guard_app/screens/food_bank_screen.dart';
 import 'package:diet_guard_app/screens/history_screen.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
+import 'package:diet_guard_app/screens/meal_plans_screen.dart';
 import 'package:diet_guard_app/screens/settings_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/body_service.dart';
@@ -114,6 +115,19 @@ void main() {
 
       expect(find.byType(BodyScreen), findsOneWidget);
       BodyService.resetForTesting();
+    });
+  });
+  testWidgets('the meal plans icon navigates to MealPlansScreen', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(const MaterialApp(home: LogMealScreen()));
+      await settle(tester);
+
+      await tester.tap(controlByLabel('Plans'));
+      await settle(tester);
+
+      expect(find.byType(MealPlansScreen), findsOneWidget);
     });
   });
   testWidgets('the settings icon navigates to SettingsScreen', (tester) async {

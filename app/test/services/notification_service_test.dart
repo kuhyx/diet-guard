@@ -44,7 +44,8 @@ void main() {
 
       final createCall = log.firstWhere(
         (c) => c.method == 'createNotificationChannel',
-        orElse: () => throw StateError('no createNotificationChannel call logged'),
+        orElse: () =>
+            throw StateError('no createNotificationChannel call logged'),
       );
       final args = createCall.arguments as Map;
       expect(args['id'], reminderChannelId);

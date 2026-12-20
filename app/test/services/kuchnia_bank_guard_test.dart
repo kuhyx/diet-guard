@@ -52,7 +52,8 @@ void main() {
       expect(
         await bankDishes([_dish]),
         0,
-        reason: 'an unchanged dish was re-banked, which restamps every record '
+        reason:
+            'an unchanged dish was re-banked, which restamps every record '
             'and republishes the whole curated bank',
       );
     });
