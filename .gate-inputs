@@ -1,0 +1,19 @@
+# Files each manual-stage hook reads (~/src/utils/scripts/gate_stamp_inputs.sh
+# "input-keyed skip"). A hook whose inputs already passed is not run again;
+# unlisted hooks (precommit, pytest: they read nearly every file) always run.
+# The flutter shards read app/ and the shared fixtures in tests/. app/pubspec.yaml
+# is dropped (!): bump-patch-version rewrites its version on every commit, so it
+# would never repeat; a dependency change still shows in app/pubspec.lock.
+ci-mirror-venv: requirements.txt pyproject.toml scripts/ci_mirror.sh
+ci-mirror-flutter-test-1: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-2: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-3: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-4: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-5: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-6: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-7: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-8: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-9: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-10: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-11: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
+ci-mirror-flutter-test-12: app !app/pubspec.yaml tests .fvmrc scripts/ci_mirror.sh
