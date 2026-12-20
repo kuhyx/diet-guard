@@ -24,6 +24,6 @@ pytest-sugar==1.1.1
 pytest-xdist==3.9.0
 pytest-xvfb==3.1.1
 requests==2.34.2
-rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.2.4#subdirectory=rtdb_relay
+rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.2.5#subdirectory=rtdb_relay
 ruff==0.17.8
 sickdays @ git+https://github.com/kuhyx/utils@sickdays-v0.5.12#subdirectory=sickdays
