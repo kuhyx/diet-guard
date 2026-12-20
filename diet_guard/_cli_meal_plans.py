@@ -8,6 +8,7 @@ phone sees the plan without waiting for the next meal.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import re
 from typing import TYPE_CHECKING
@@ -53,6 +54,22 @@ def _title_of(text: str, fallback: str) -> str:
     return fallback
 
 
+def _structured(text: str) -> dict[str, object]:
+    """Return a JSON plan's fields, or ``{}`` when it is not one.
+
+    A JSON plan is ``{"title", "from", "to", "days": [{"day": "YYYY-MM-DD",
+    "meals": [{"name", "kcal", "protein_g", "fat_g", "carbs_g"}]}]}``; meal
+    *i* is eaten at slot *i* of that day's meal schedule, which the app shows.
+    """
+    try:
+        raw = json.loads(text)
+    except json.JSONDecodeError:
+        return {}
+    if not isinstance(raw, dict) or not isinstance(raw.get("days"), list):
+        return {}
+    return raw
+
+
 def _add(emit: Callable[[str], None], args: argparse.Namespace) -> int:
     if not args.target:
         emit("add needs a Markdown file.")
@@ -64,13 +81,26 @@ def _add(emit: Callable[[str], None], args: argparse.Namespace) -> int:
         emit(f"cannot read {path}: {exc.strerror}")
         return 1
     plan_id = args.plan_id or path.stem
-    first = args.first_day or (plan_id[:10] if _DAY.match(plan_id[:10]) else "")
-    last = args.last_day or first
+    structured: dict[str, object] = {}
+    if path.suffix == ".json":
+        structured = _structured(text)
+        if not structured:
+            emit(f"{path} is not a plan: want {{title, from, to, days: [...]}}.")
+            return 1
+    first = args.first_day or str(
+        structured.get("from") or (plan_id[:10] if _DAY.match(plan_id[:10]) else "")
+    )
+    last = args.last_day or str(structured.get("to") or first)
     if not (_DAY.match(first) and _DAY.match(last)) or last < first:
         emit("give --from/--to as YYYY-MM-DD (or name the file after the first day).")
         return 1
-    title = args.title or _title_of(text, plan_id)
-    save_meal_plan(plan_id, title=title, first_day=first, last_day=last, text=text)
+    title = args.title or str(structured.get("title") or _title_of(text, plan_id))
+    plan: dict[str, object] = {"title": title, "from": first, "to": last}
+    if structured:
+        plan["days"] = structured["days"]
+    else:
+        plan["text"] = text
+    save_meal_plan(plan_id, plan)
     emit(f"saved meal plan {plan_id} ({first} .. {last}): {title}")
     failure = publish_after_log()
     if failure is not None:

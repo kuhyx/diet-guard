@@ -15,6 +15,82 @@ import 'package:diet_guard_app/services/document_store.dart';
 import 'package:diet_guard_app/services/document_store_factory.dart';
 import 'package:flutter/foundation.dart';
 
+/// One planned meal: what to eat and its exact macros.
+@immutable
+class PlannedMeal {
+  /// Creates a [PlannedMeal].
+  const PlannedMeal({
+    required this.name,
+    required this.kcal,
+    required this.proteinG,
+    required this.fatG,
+    required this.carbsG,
+  });
+
+  /// What to eat.
+  final String name;
+
+  /// Energy, kcal.
+  final int kcal;
+
+  /// Protein, grams.
+  final int proteinG;
+
+  /// Fat, grams.
+  final int fatG;
+
+  /// Carbohydrate, grams.
+  final int carbsG;
+}
+
+/// One planned day: [meals] in slot order (meal *i* at slot *i*).
+@immutable
+class PlannedDay {
+  /// Creates a [PlannedDay].
+  const PlannedDay({required this.day, required this.meals});
+
+  /// `YYYY-MM-DD`.
+  final String day;
+
+  /// The day's meals, in eating order.
+  final List<PlannedMeal> meals;
+
+  /// Sum of the meals' energy.
+  int get kcal => meals.fold(0, (sum, meal) => sum + meal.kcal);
+
+  /// Sum of the meals' protein.
+  int get proteinG => meals.fold(0, (sum, meal) => sum + meal.proteinG);
+
+  /// Sum of the meals' fat.
+  int get fatG => meals.fold(0, (sum, meal) => sum + meal.fatG);
+
+  /// Sum of the meals' carbohydrate.
+  int get carbsG => meals.fold(0, (sum, meal) => sum + meal.carbsG);
+}
+
+int _int(Object? value) => value is num ? value.round() : 0;
+
+List<PlannedDay> _days(Object? raw) => [
+  if (raw is List)
+    for (final day in raw)
+      if (day is Map && day['day'] is String)
+        PlannedDay(
+          day: day['day'] as String,
+          meals: [
+            if (day['meals'] is List)
+              for (final meal in day['meals'] as List)
+                if (meal is Map)
+                  PlannedMeal(
+                    name: meal['name'] is String ? meal['name'] as String : '',
+                    kcal: _int(meal['kcal']),
+                    proteinG: _int(meal['protein_g']),
+                    fatG: _int(meal['fat_g']),
+                    carbsG: _int(meal['carbs_g']),
+                  ),
+          ],
+        ),
+];
+
 /// One live plan, as the screen shows it.
 @immutable
 class MealPlan {
@@ -25,7 +101,11 @@ class MealPlan {
     required this.from,
     required this.to,
     required this.text,
+    this.days = const [],
   });
+
+  /// The structured days (plans written as JSON); empty for a text plan.
+  final List<PlannedDay> days;
 
   /// Plan id, `YYYY-MM-DD` of the day it was made (plus a suffix).
   final String id;
@@ -118,6 +198,7 @@ class MealPlanService {
             from: _str(entry.value['from']) ?? '',
             to: _str(entry.value['to']) ?? '',
             text: _str(entry.value['text']) ?? '',
+            days: _days(entry.value['days']),
           ),
     ];
     return live..sort((a, b) {
@@ -127,6 +208,18 @@ class MealPlanService {
   }
 
   static String? _str(Object? value) => value is String ? value : null;
+
+  /// Every planned day of every live plan; a day two plans share keeps the
+  /// newer plan's (the first in [visible]).
+  List<PlannedDay> plannedDays() {
+    final byDay = <String, PlannedDay>{};
+    for (final plan in visible()) {
+      for (final day in plan.days) {
+        byDay.putIfAbsent(day.day, () => day);
+      }
+    }
+    return byDay.values.toList();
+  }
 
   /// Stores the merged result of a sync tick, when it differs.
   Future<void> applyMerged(Map<String, Map<String, dynamic>> merged) async {

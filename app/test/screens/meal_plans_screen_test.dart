@@ -45,41 +45,91 @@ void main() {
     expect(find.byIcon(Icons.event_note), findsNWidgets(2));
   });
 
-  testWidgets('lists plans newest first and opens one', (tester) async {
+  test('orderDays puts today first, then coming days, past on request', () {
+    PlannedDay day(String d) => PlannedDay(day: d, meals: const []);
+    final days = [day('2026-12-18'), day('2026-12-23'), day('2026-12-20')];
+    String order({required bool past}) => orderDays(
+      days,
+      today: '2026-12-20',
+      showPast: past,
+    ).map((d) => d.day).join(',');
+    expect(order(past: false), '2026-12-20,2026-12-23');
+    expect(order(past: true), '2026-12-20,2026-12-23,2026-12-18');
+    expect(dayLabel('2026-12-20'), 'Sun 20.12');
+    expect(dayLabel('soon'), 'soon');
+    expect(clockLabel(645), '10:45');
+  });
+
+  testWidgets('lists days, hides past ones, opens a day at slot times', (
+    tester,
+  ) async {
     await MealPlanService.initForTesting(MemoryDocStore());
+    Map<String, Object> meal(String name, int kcal) => {
+      'name': name,
+      'kcal': kcal,
+      'protein_g': 10,
+      'fat_g': 2,
+      'carbs_g': 30.4,
+    };
     await MealPlanService.instance.applyMerged({
-      'old': {'title': 'Old', 'from': '2026-11-01', 'to': '2026-11-01'},
       'new': {
-        'title': 'Delio 20.12',
-        'from': '2026-12-20',
-        'to': '2026-12-28',
-        'text': _text,
+        'title': 'Delio',
+        'from': '2026-12-19',
+        'to': '2026-12-21',
+        'days': [
+          {
+            'day': '2026-12-19',
+            'meals': [meal('Old', 100)],
+          },
+          {
+            'day': '2026-12-21',
+            'meals': [meal('Skyr', 200), meal('Lasagne', 600), 'bad'],
+          },
+          {'day': '2026-12-20', 'meals': 'bad'},
+          {'no': 'day'},
+          'bad',
+        ],
       },
-      'undated': {'title': 'Undated', 'from': 'soon'},
+      'older': {
+        'title': 'Older',
+        'from': '2026-12-01',
+        'days': [
+          {
+            'day': '2026-12-21',
+            'meals': [meal('Shadowed', 1)],
+          },
+        ],
+      },
+      'text': {'title': 'Free text', 'from': '2026-11-01', 'text': _text},
     });
-    await tester.pumpWidget(const MaterialApp(home: MealPlansScreen()));
+    await tester.pumpWidget(
+      MaterialApp(home: MealPlansScreen(today: DateTime(2026, 12, 20))),
+    );
+    expect(find.text('Sun 20.12'), findsOneWidget);
+    expect(find.text('Mon 21.12'), findsOneWidget);
+    expect(find.text('Sat 19.12'), findsNothing);
+    expect(find.text('800'), findsOneWidget);
+    expect(find.text('Free text'), findsOneWidget);
 
-    final titles = tester
-        .widgetList<ListTile>(find.byType(ListTile))
-        .map((tile) => (tile.title! as Text).data)
-        .toList();
-    expect(titles, ['Undated', 'Delio 20.12', 'Old']);
-    expect(find.text('20.12.2026 – 28.12.2026'), findsOneWidget);
-    expect(find.text('01.11.2026'), findsOneWidget);
-    expect(find.text('soon'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.history));
+    await tester.pump();
+    expect(find.text('Sat 19.12'), findsOneWidget);
 
-    await tester.tap(find.text('Delio 20.12'));
+    await tester.tap(find.text('Mon 21.12'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MealPlanDayScreen), findsOneWidget);
+    expect(find.text('08:00'), findsOneWidget);
+    expect(find.text('12:00'), findsOneWidget);
+    expect(find.text('Lasagne'), findsOneWidget);
+    expect(find.text('Shadowed'), findsNothing);
+    expect(find.text('30'), findsNWidgets(2));
+    expect(find.text('60'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Free text'));
     await tester.pumpAndSettle();
     expect(find.byType(MealPlanDetailScreen), findsOneWidget);
     expect(find.text('Sun 20.12'), findsOneWidget);
-    expect(find.text('Meal plan, Delio'), findsOneWidget);
-  });
-
-  testWidgets('a plan without days shows an empty range', (tester) async {
-    const plan = MealPlan(id: 'x', title: 'x', from: '', to: '', text: '');
-    await tester.pumpWidget(
-      const MaterialApp(home: MealPlanDetailScreen(plan: plan)),
-    );
-    expect(find.byType(MealPlanText), findsOneWidget);
   });
 }

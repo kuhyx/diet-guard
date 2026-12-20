@@ -55,8 +55,9 @@ Chrome window answer errors with a status code and an empty body.
     `app/lib/widgets/body/weight_chart_projection.dart` paints the target `kg`.
 - Formula proper names painted outside the activity sheet: `app/lib/widgets/body/body_stats_cards.dart`, `goal_card.dart` (BMI Prime, Trefethen, ideal-weight and resting-burn formula names). The Tk gate dropped them.
 - Workout names (`session.label`, `session.kind`) are PC-published content.
-- The PC adds each meal plan with `meal-plan add`.
-  The plan tab shows that text: `app/lib/screens/meal_plans_screen.dart`, `app/lib/widgets/meal_plan_text.dart`.
+- The PC adds each meal plan with `meal-plan add FILE.json`.
+  The plan tab shows its meal names, one row per day: `app/lib/screens/meal_plans_screen.dart`.
+  A plain text plan shows its text: `app/lib/widgets/meal_plan_text.dart`.
   He wants the tab: see the 2026-12-20 ask.
 
 ## Framework pickers (replaced 2026-11-10)

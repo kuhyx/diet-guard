@@ -39,8 +39,8 @@ def _primary(store: DictStore) -> object:
 
 
 def _save(plan_id: str = "2026-12-20", **kw: str) -> None:
-    fields = {"title": "Delio", "first_day": "2026-12-20", "last_day": "2026-12-28"}
-    save_meal_plan(plan_id, **{**fields, **kw}, text=kw.get("text", "# Delio\n| a |"))
+    fields = {"title": "Delio", "from": "2026-12-20", "to": "2026-12-28"}
+    save_meal_plan(plan_id, {**fields, "text": "# Delio\n| a |", "junk": 1, **kw})
 
 
 def test_missing_corrupt_and_odd_files_read_empty() -> None:
@@ -55,9 +55,10 @@ def test_missing_corrupt_and_odd_files_read_empty() -> None:
 
 def test_save_list_delete() -> None:
     _save()
-    _save("2026-11-01", first_day="2026-11-01", last_day="2026-11-02")
+    _save("2026-11-01", **{"from": "2026-11-01", "to": "2026-11-02"})
     assert [pid for pid, _ in visible_plans()] == ["2026-12-20", "2026-11-01"]
     assert read_meal_plans()["2026-12-20"]["t"]
+    assert "junk" not in read_meal_plans()["2026-12-20"]
     assert delete_meal_plan("2026-12-20")
     assert not delete_meal_plan("2026-12-20")
     assert not delete_meal_plan("nope")
@@ -180,3 +181,31 @@ def test_cli_add_reports_an_unpublished_plan(
     with patch("diet_guard._cli_meal_plans.publish_after_log", return_value="offline"):
         assert main(["meal-plan", "add", str(plan)]) == 0
     assert "not yet published (offline)" in capsys.readouterr().out
+
+
+def test_cli_add_json_plan_keeps_days(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    days = [{"day": "2026-12-20", "meals": [{"name": "Skyr", "kcal": 96}]}]
+    plan = tmp_path / "2026-12-20.json"
+    plan.write_text(
+        json.dumps(
+            {"title": "Delio", "from": "2026-12-20", "to": "2026-12-30", "days": days}
+        )
+    )
+    assert main(["meal-plan", "add", str(plan)]) == 0
+    stored = read_meal_plans()["2026-12-20"]
+    assert (stored["title"], stored["to"], stored["days"]) == (
+        "Delio",
+        "2026-12-30",
+        days,
+    )
+    assert "text" not in stored
+    bare = tmp_path / "bare.json"
+    bare.write_text(json.dumps({"days": []}))
+    assert main(["meal-plan", "add", str(bare), "--from", "2026-12-01"]) == 0
+    assert read_meal_plans()["bare"]["title"] == "bare"
+    for bad in ("{not json", "[1]", '{"days": 1}'):
+        plan.write_text(bad)
+        assert main(["meal-plan", "add", str(plan)]) == 1
+    assert "is not a plan" in capsys.readouterr().out

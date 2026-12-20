@@ -73,18 +73,18 @@ def visible_plans() -> list[tuple[str, MealPlan]]:
     )
 
 
-def save_meal_plan(
-    plan_id: str, *, title: str, first_day: str, last_day: str, text: str
-) -> None:
-    """Add or replace the plan ``plan_id``, stamping the edit time."""
+def save_meal_plan(plan_id: str, plan: MealPlan) -> None:
+    """Add or replace the plan ``plan_id``, stamping the edit time.
+
+    ``plan`` holds ``title``, ``from``, ``to`` and either ``days`` (the
+    structured plan the app shows one row per day) or ``text`` (the older
+    free Markdown form); any other key is dropped.
+    """
     plans = read_meal_plans()
-    plans[plan_id] = {
-        "title": title,
-        "from": first_day,
-        "to": last_day,
-        "text": text,
-        "t": _now_iso(),
+    kept = {
+        key: plan[key] for key in ("title", "from", "to", "text", "days") if key in plan
     }
+    plans[plan_id] = kept | {"t": _now_iso()}
     write_meal_plans(plans)
 
 
