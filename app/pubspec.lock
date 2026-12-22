@@ -574,10 +574,10 @@ packages:
     dependency: "direct main"
     description:
       name: idb_shim
-      sha256: "8dc5d730e6130dbb345e63c4f69031052e2ab5a071be107daacc87a04da75a84"
+      sha256: "335febce53f319854b7810284a88c269cc5aa53d0049614bf23eb1dd8b935c51"
       url: "https://pub.dev"
     source: hosted
-    version: "2.11.5"
+    version: "2.11.6"
   image:
     dependency: transitive
     description:

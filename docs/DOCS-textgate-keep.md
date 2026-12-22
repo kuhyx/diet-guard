@@ -18,6 +18,8 @@ and `test_gate_no_words_static.py` (Tk gate), `app/test/no_words_*_test.dart`
 | Where | Text | Why |
 |---|---|---|
 | `app/lib/main.dart` | `Diet Guard` | `MaterialApp.title`: task switcher and tab name |
+| `app/web/index.html` | `Diet Guard` | `<title>` and iOS web-app title: tab name |
+| `app/web/manifest.json` | `Diet Guard` | `name`, `short_name`: installed web-app name |
 | `diet_guard/_gatelock.py` | `Diet Gate` | window title, an identifier under override-redirect |
 | `app/android/app/src/main/AndroidManifest.xml` | `DietGuard` | `android:label`: launcher name |
 | `app/desktop/install_desktop_entry.sh` | `DietGuard`, `Diet logging and budget companion` | `.desktop` Name and Comment: app-menu entry |
