@@ -24,6 +24,7 @@ import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_feedback.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_photo_source.dart';
+import 'package:diet_guard_app/site/lock_demo_button.dart';
 import 'package:diet_guard_app/site/today_card.dart';
 import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/cues.dart';
@@ -34,7 +35,8 @@ import 'package:diet_guard_app/widgets/meal_action_row.dart';
 import 'package:diet_guard_app/widgets/meal_entry_fields.dart';
 import 'package:diet_guard_app/widgets/slot_selector_row.dart';
 import 'package:diet_guard_app/widgets/sync_health_banner.dart';
-import 'package:diet_guard_app/widgets/today_progress_card.dart' show TodayProgress;
+import 'package:diet_guard_app/widgets/today_progress_card.dart'
+    show TodayProgress;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
@@ -91,7 +93,6 @@ class _LogMealScreenState extends State<LogMealScreen>
     _descController.addListener(_onDescChanged);
     _macros.addListenerToAll(_onMacroEdited);
     unawaited(_onDescChanged());
-    // Health first, so a device that stalled earlier says so before a tick.
     unawaited(refreshSyncHealth());
     startOpenChain();
   }
@@ -180,7 +181,6 @@ class _LogMealScreenState extends State<LogMealScreen>
         claudeState == ClaudeButtonState.working ||
         claudeState == ClaudeButtonState.queued;
     return Scaffold(
-      // The public build keeps the bar: a visitor must reach the rest.
       appBar: due && !siteApp
           ? null
           : AppBar(
@@ -194,6 +194,7 @@ class _LogMealScreenState extends State<LogMealScreen>
                 leading: buildDateActions(context),
               ),
             ),
+      floatingActionButton: siteApp && !typing ? const LockDemoButton() : null,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.md),
@@ -201,7 +202,6 @@ class _LogMealScreenState extends State<LogMealScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (!due) SyncHealthBanner(status: syncHealth),
-              // The public build also shows today's slots, pickable.
               if (siteApp && futureDate == null)
                 SlotSelectorRow(
                   now: screenNow,
