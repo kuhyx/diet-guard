@@ -6,21 +6,19 @@ library;
 import 'dart:async';
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:crdt_sync_flutter/crdt_sync_flutter.dart'
-    show E2ePassphraseButton;
 import 'package:diet_guard_app/models/meal_schedule.dart';
 import 'package:diet_guard_app/screens/github_mirror_screen.dart';
-import 'package:diet_guard_app/screens/settings_kuchnia.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/due_slot_check.dart';
 import 'package:diet_guard_app/services/firebase_backend.dart';
 import 'package:diet_guard_app/services/firebase_client.dart';
 import 'package:diet_guard_app/services/google_sign_in_backend.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
-import 'package:diet_guard_app/services/sync_e2e.dart';
+import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
 import 'package:diet_guard_app/ui/theme.dart';
+import 'package:diet_guard_app/widgets/backend_settings_section.dart';
 import 'package:diet_guard_app/widgets/data_backup_row.dart';
 import 'package:diet_guard_app/widgets/log_sound_tile.dart';
 import 'package:diet_guard_app/widgets/meal_schedule_editor.dart';
@@ -178,38 +176,12 @@ class _SettingsScreenState extends State<SettingsScreen>
               const Divider(),
               const SizedBox(height: 8),
               ..._mealScheduleSection(context),
-              const KuchniaSettingsSection(),
-              const SizedBox(height: 24),
-              const Divider(),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(
-                  Icons.cloud_sync_outlined,
-                  semanticLabel: 'Sync settings',
+              // Catering and sync need a server the public build lacks.
+              if (!siteApp)
+                BackendSettingsSection(
+                  onSync: () => unawaited(_openSyncSettings()),
+                  onGitHub: () => unawaited(_openGitHubMirror()),
                 ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => unawaited(_openSyncSettings()),
-              ),
-              // End-to-end encryption passphrase: closed lock while the last
-              // sync found no usable key, so nothing syncs until it is set.
-              ValueListenableBuilder<bool>(
-                valueListenable: syncLocked,
-                builder: (_, locked, _) => ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: E2ePassphraseButton(locked: locked),
-                ),
-              ),
-              // Legacy mirror: muted tint marks it as the secondary path.
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(
-                  Icons.code,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  semanticLabel: 'Advanced sync (GitHub)',
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => unawaited(_openGitHubMirror()),
-              ),
               DataBackupRow(
                 onImported: () => _kcalGoalController.text = AppSettingsService
                     .dailyKcalGoal

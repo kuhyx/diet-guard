@@ -12,6 +12,7 @@ import 'package:diet_guard_app/services/sync_attempt.dart';
 import 'package:diet_guard_app/services/sync_health.dart';
 import 'package:diet_guard_app/services/sync_service.dart';
 import 'package:diet_guard_app/services/sync_settings.dart';
+import 'package:diet_guard_app/site_app.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
@@ -67,7 +68,7 @@ mixin LogMealSyncMixin<T extends StatefulWidget> on State<T>
   /// that, since widget disposal between tests isn't synchronized with a
   /// still-pending Future from an earlier one.
   Future<void> autoSync() async {
-    if (autoSyncing) return;
+    if (siteApp || autoSyncing) return;
     autoSyncing = true;
     bool? landed; // null until the sync itself ran
     try {
@@ -126,6 +127,7 @@ mixin LogMealSyncMixin<T extends StatefulWidget> on State<T>
 
   /// Re-reads sync health so the banner reflects the tick that just ran.
   Future<void> refreshSyncHealth() async {
+    if (siteApp) return;
     final status = await SyncHealth.read();
     if (!mounted) return;
     setState(() => syncHealth = status);
@@ -157,7 +159,7 @@ mixin LogMealSyncMixin<T extends StatefulWidget> on State<T>
     unawaited(autoSync());
     // Offline backstop: if the push above fails (no connectivity), a
     // connectivity-gated WorkManager task uploads the meal on reconnect.
-    unawaited(enqueueSyncBackstopTask());
+    if (!siteApp) unawaited(enqueueSyncBackstopTask());
     // Clears a reminder the meal just logged has now satisfied; without it a
     // notification already on screen survives up to 15 min and reads as a
     // false alarm. `pullWhenDue: false` because `autoSync` above already owns

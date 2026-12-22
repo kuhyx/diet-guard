@@ -60,9 +60,14 @@ mixin LogMealDueMixin<T extends StatefulWidget> on LogMealSyncMixin<T> {
 
   /// The slot a log or a send lands in: the oldest due slot, else the slot
   /// nearest [screenNow] (`slotForLog`).
-  int get targetSlot => dueSlots.isNotEmpty
-      ? dueSlots.first
-      : slotForLog(screenNow, MealScheduleService.current);
+  int get targetSlot =>
+      pickedSlot ??
+      (dueSlots.isNotEmpty
+          ? dueSlots.first
+          : slotForLog(screenNow, MealScheduleService.current));
+
+  /// A slot tapped in today's row, which only the public build shows.
+  int? pickedSlot;
 
   @override
   Future<void> refreshSlots() async {

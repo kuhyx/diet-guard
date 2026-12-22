@@ -1,6 +1,6 @@
 {
-    "name": "diet_guard_app",
-    "short_name": "diet_guard_app",
+    "name": "Diet Guard",
+    "short_name": "Diet Guard",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

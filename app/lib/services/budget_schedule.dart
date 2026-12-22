@@ -9,10 +9,11 @@
 /// the year-to-date tally for days that were adherent at the time.
 library;
 
+import 'package:diet_guard_app/site_app.dart';
 import 'package:flutter/foundation.dart';
 
 /// The budget assumed when nothing has ever been set on this device.
-const int kDefaultDailyKcalGoal = 2200;
+const int kDefaultDailyKcalGoal = siteApp ? 2000 : 2200;
 
 /// The effective-from date the migration seeds, so the pre-history budget
 /// covers every day that was ever logged.

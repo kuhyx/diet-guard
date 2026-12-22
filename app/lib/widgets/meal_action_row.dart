@@ -9,6 +9,7 @@
 library;
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
+import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -94,16 +95,19 @@ class MealActionRow extends StatelessWidget {
         claude != ClaudeButtonState.queued;
     return Row(
       children: [
-        Expanded(child: _photo(status.success)),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: _solid(
-            color: gold,
-            onPressed: sendable ? onSend : null,
-            child: _claudeFace(),
+        // The public build has no Claude to send a photo or a text to.
+        if (!siteApp) ...[
+          Expanded(child: _photo(status.success)),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: _solid(
+              color: gold,
+              onPressed: sendable ? onSend : null,
+              child: _claudeFace(),
+            ),
           ),
-        ),
-        const SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: AppSpacing.sm),
+        ],
         Expanded(
           child: _solid(
             color: status.success,

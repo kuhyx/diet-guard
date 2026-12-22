@@ -26,11 +26,14 @@ import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/notification_service.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
+import 'package:diet_guard_app/site/sample_data.dart';
+import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (siteApp) return await _runSiteApp();
   // A reinstall comes back signed in: restore the login (Firebase session and
   // E2E passphrase) from the shared kuhy-sync mirror before the first sync or
   // screen, asking for all-files access once if the file cannot be reached.
@@ -56,17 +59,7 @@ Future<void> main() async {
     sink: () async => (await openFirebase())?.patchValues,
     deviceId: () async => deviceId,
   );
-  await LogStorageService.init();
-  await AppSettingsService.init();
-  await BudgetHistoryService.init();
-  await MealScheduleService.init();
-  await FoodBankService.init();
-  await KuchniaCredentialService.init();
-  await BodyService.init();
-  await MealPlanService.init();
-  await KuchniaQueueService.init();
-  // Offline first: the day's catering dishes survive a restart.
-  KuchniaAutoLog.instance = KuchniaAutoLog(store: await openDocumentStore());
+  await _initStores();
   // The sparkle button's transport; until this line it fails closed.
   claudeRelay = RtdbClaudeRelay.firebase();
   final notifications = await NotificationService.init();
@@ -89,6 +82,31 @@ Future<void> main() async {
   if (frameStatsEnabled) startFrameStats();
   // coverage:ignore-end
   runApp(DietGuardApp(errors: errors));
+}
+
+/// The public browser build: the local stores and nothing that talks to a
+/// backend or asks the visitor for a permission.
+// coverage:ignore-start
+Future<void> _runSiteApp() async {
+  await initSyncDeviceId();
+  await _initStores();
+  await seedSampleData();
+  runApp(const DietGuardApp());
+}
+// coverage:ignore-end
+
+Future<void> _initStores() async {
+  await LogStorageService.init();
+  await AppSettingsService.init();
+  await BudgetHistoryService.init();
+  await MealScheduleService.init();
+  await FoodBankService.init();
+  await KuchniaCredentialService.init();
+  await BodyService.init();
+  await MealPlanService.init();
+  await KuchniaQueueService.init();
+  // Offline first: the day's catering dishes survive a restart.
+  KuchniaAutoLog.instance = KuchniaAutoLog(store: await openDocumentStore());
 }
 
 /// Root widget for the Diet Guard companion app.

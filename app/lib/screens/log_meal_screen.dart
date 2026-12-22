@@ -24,14 +24,17 @@ import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_feedback.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_photo_source.dart';
+import 'package:diet_guard_app/site/today_card.dart';
+import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/theme.dart';
-import 'package:diet_guard_app/widgets/autocomplete_suggestion_list.dart';
 import 'package:diet_guard_app/widgets/logged_meal_row.dart';
 import 'package:diet_guard_app/widgets/macro_input_row.dart';
 import 'package:diet_guard_app/widgets/meal_action_row.dart';
+import 'package:diet_guard_app/widgets/meal_entry_fields.dart';
+import 'package:diet_guard_app/widgets/slot_selector_row.dart';
 import 'package:diet_guard_app/widgets/sync_health_banner.dart';
-import 'package:diet_guard_app/widgets/today_progress_card.dart';
+import 'package:diet_guard_app/widgets/today_progress_card.dart' show TodayProgress;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
@@ -144,6 +147,7 @@ class _LogMealScreenState extends State<LogMealScreen>
       slotMinute: target.slot,
       when: target.when,
     );
+    pickedSlot = null;
     resetFutureLog();
     final log = await publishAfterLog();
     if (!mounted) return;
@@ -176,7 +180,8 @@ class _LogMealScreenState extends State<LogMealScreen>
         claudeState == ClaudeButtonState.working ||
         claudeState == ClaudeButtonState.queued;
     return Scaffold(
-      appBar: due
+      // The public build keeps the bar: a visitor must reach the rest.
+      appBar: due && !siteApp
           ? null
           : AppBar(
               actions: logMealAppBarActions(
@@ -196,32 +201,25 @@ class _LogMealScreenState extends State<LogMealScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (!due) SyncHealthBanner(status: syncHealth),
-              buildSlotRow(),
-              Opacity(
-                opacity: dim ? 0.5 : 1,
-                child: IgnorePointer(
-                  ignoring: busy,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      IconField(
-                        controller: _descController,
-                        icon: Icons.fastfood,
-                        semanticLabel: 'What did you eat?',
-                        onChanged: (_) => setState(() {}),
-                      ),
-                      AutocompleteSuggestionList(
-                        suggestions: _suggestions,
-                        onSelected: _onSuggestionSelected,
-                        compact: true,
-                        compactLimit: due ? 2 : 3,
-                        reserveHeight: due,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      MacroInputRow(controllers: _macros, compact: true),
-                    ],
-                  ),
-                ),
+              // The public build also shows today's slots, pickable.
+              if (siteApp && futureDate == null)
+                SlotSelectorRow(
+                  now: screenNow,
+                  loggedSlots: loggedSlots,
+                  selectedSlot: targetSlot,
+                  onSlotSelected: (slot) => setState(() => pickedSlot = slot),
+                )
+              else
+                buildSlotRow(),
+              MealEntryFields(
+                busy: busy,
+                dim: dim,
+                due: due,
+                desc: _descController,
+                macros: _macros,
+                suggestions: _suggestions,
+                onSelected: _onSuggestionSelected,
+                onDescEdited: () => setState(() {}),
               ),
               const SizedBox(height: AppSpacing.sm),
               MealActionRow(
@@ -242,10 +240,7 @@ class _LogMealScreenState extends State<LogMealScreen>
                 const SizedBox(height: AppSpacing.sm),
                 _cue!.widget,
               ],
-              if (_progress != null && !due && !typing) ...[
-                const SizedBox(height: AppSpacing.sm),
-                TodayProgressCard(progress: _progress!),
-              ],
+              ...todayFooter(_progress, due: due, typing: typing),
             ],
           ),
         ),

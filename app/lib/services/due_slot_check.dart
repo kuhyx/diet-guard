@@ -14,6 +14,7 @@ import 'package:diet_guard_app/services/background_sync_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/notification_service.dart';
+import 'package:diet_guard_app/site_app.dart';
 import 'package:http/http.dart' as http;
 
 /// Reads the local log, computes today's due-but-unlogged slots as of
@@ -48,6 +49,7 @@ Future<void> checkAndNotify({
   http.Client? httpClient,
   bool pullWhenDue = true,
 }) async {
+  if (siteApp) return;
   await LogStorageService.init();
   final at = now ?? DateTime.now();
   if (pullWhenDue) {

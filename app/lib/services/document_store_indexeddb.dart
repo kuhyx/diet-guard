@@ -9,6 +9,7 @@ library;
 
 import 'package:diet_guard_app/services/desktop_wrapper.dart';
 import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard_app/site_app.dart';
 import 'package:http/http.dart' as http;
 import 'package:idb_shim/idb_shim.dart';
 
@@ -65,6 +66,7 @@ class IndexedDbDocumentStore implements DocumentStore {
   }
 
   Future<String?> _readMirror(String name) async {
+    if (siteApp) return null;
     try {
       final response = await _client.get(_uriFor(name));
       if (response.statusCode != 200 || response.body.isEmpty) return null;
@@ -75,6 +77,7 @@ class IndexedDbDocumentStore implements DocumentStore {
   }
 
   Future<void> _writeMirror(String name, String contents) async {
+    if (siteApp) return;
     try {
       await _client.post(_uriFor(name), body: contents);
     } on Exception {
