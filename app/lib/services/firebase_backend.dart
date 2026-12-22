@@ -16,6 +16,7 @@ import 'dart:developer';
 import 'package:crdt_sync/crdt_sync.dart';
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart'
     show keystoreCredentialStore, mirrorLoginEntry, syncLoginMirror;
+import 'package:diet_guard_app/site_app.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// The shared `kuhy-syncs` project.
@@ -23,10 +24,13 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// `databaseUrl` is the **regional** host. The plain `*.firebaseio.com` form
 /// answers 404 with a `correctUrl` body rather than an obvious error, which
 /// reads like an auth failure and wastes a debugging session.
+///
+/// Empty in the public browser build, which has no backend ([siteApp]).
 const kProject = FirebaseProject(
-  apiKey: 'AIzaSyCF_sA3xCMehAYXK8eND-rAygb9NXXW_8E',
-  databaseUrl:
-      'https://kuhy-syncs-default-rtdb.europe-west1.firebasedatabase.app',
+  apiKey: siteApp ? '' : 'AIzaSyCF_sA3xCMehAYXK8eND-rAygb9NXXW_8E',
+  databaseUrl: siteApp
+      ? ''
+      : 'https://kuhy-syncs-default-rtdb.europe-west1.firebasedatabase.app',
 );
 
 /// Same options the GitHub token uses: off Android's deprecated

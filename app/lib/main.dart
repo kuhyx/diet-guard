@@ -87,8 +87,8 @@ Future<void> main() async {
 /// The public browser build: the local stores and nothing that talks to a
 /// backend or asks the visitor for a permission.
 // coverage:ignore-start
+// No device id: nothing syncs here, and Hlc stamps fall back to the role one.
 Future<void> _runSiteApp() async {
-  await initSyncDeviceId();
   await _initStores();
   await seedSampleData();
   runApp(const DietGuardApp());
