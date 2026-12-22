@@ -1,6 +1,7 @@
 import 'package:diet_guard_app/models/food_suggestion.dart';
 import 'package:diet_guard_app/models/nutrition.dart';
 import 'package:diet_guard_app/screens/log_meal_progress.dart';
+import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/widgets/macro_input_row.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -74,8 +75,11 @@ List<Widget> logMealAppBarActions({
     onPressed: onCalendar,
   ),
   IconButton(
-    tooltip: 'Sync',
-    icon: const Icon(Icons.settings, semanticLabel: 'Sync settings'),
+    tooltip: siteApp ? 'Settings' : 'Sync',
+    icon: const Icon(
+      Icons.settings,
+      semanticLabel: siteApp ? 'Settings' : 'Sync settings',
+    ),
     onPressed: onSettings,
   ),
 ];
