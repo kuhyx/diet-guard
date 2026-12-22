@@ -42,7 +42,8 @@ const List<List<_Meal>> _menu = [
 const int sampleDays = 10;
 
 /// Fills an empty log with [sampleDays] past days, plus a meal for each slot
-/// of today that has already elapsed at [now]. A log that holds anything, even
+/// of today that has already elapsed at [now] (all but the last one in the
+/// evening). A log that holds anything, even
 /// only undone entries, is left alone.
 Future<void> seedSampleData({DateTime? now}) async {
   if ((await LogStorageService.instance.readLog()).isNotEmpty) return;
@@ -52,8 +53,14 @@ Future<void> seedSampleData({DateTime? now}) async {
   final log = <String, List<FoodEntry>>{};
   for (var back = sampleDays; back >= 0; back--) {
     final day = DateTime(at.year, at.month, at.day - back);
-    final daySlotsDone = back == 0 ? elapsedSlots(at, schedule) : slots;
-    for (final slot in daySlotsDone) {
+    // After the eating window the last slot stays open for the visitor.
+    final evening = minuteOfDay(at) >= schedule.enforcementEndMinute;
+    final done = back > 0
+        ? slots
+        : evening
+        ? slots.sublist(0, slots.length - 1)
+        : elapsedSlots(at, schedule);
+    for (final slot in done) {
       final index = slots.indexOf(slot);
       final options = _menu[index % _menu.length];
       final (desc, grams, kcal, protein, carbs, fat) =

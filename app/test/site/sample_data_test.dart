@@ -35,6 +35,14 @@ void main() {
     expect(today.length, inExclusiveRange(0, full.length));
   });
 
+  test('an evening visit still finds meals eaten today', () async {
+    final night = DateTime(2030, 3, 15, 23, 30);
+    await seedSampleData(now: night);
+    final log = await LogStorageService.instance.readLog();
+    final full = log[localDateKey(DateTime(2030, 3, 14))]!;
+    expect(log[localDateKey(night)], hasLength(full.length - 1));
+  });
+
   test('leaves a log that holds anything alone', () async {
     await LogStorageService.instance.logMeal(
       'Toast',
