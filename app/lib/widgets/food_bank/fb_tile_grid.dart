@@ -11,8 +11,9 @@ import 'package:material_ui/material_ui.dart';
 /// Tiles per row.
 const int fbGridColumns = 3;
 
-/// Fixed tile height (dp); the page's row count is derived from it.
-const double fbTileHeight = 76;
+/// Fixed tile height (dp), for two lines of name over the figures; the page's
+/// row count is derived from it.
+const double fbTileHeight = 88;
 
 /// Bottom strip kept clear for the page dots and the floating add button.
 const double fbBottomReserve = 72;

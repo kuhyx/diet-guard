@@ -1,5 +1,7 @@
 import 'package:diet_guard_app/models/food_bank_record.dart';
+import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/food_bank/fb_tile_grid.dart';
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -29,6 +31,40 @@ Future<void> _pump(
 );
 
 void main() {
+  testWidgets('a phone shows both lines of a long name whole', (tester) async {
+    tester.view
+      ..physicalSize = const Size(412, 780)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const name = 'Vegetable stir fry with tofu';
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(),
+        home: Scaffold(
+          body: FbTileGrid(
+            records: [
+              FoodBankRecord(
+                desc: name,
+                kcal: 480,
+                proteinG: 1,
+                carbsG: 2,
+                fatG: 3,
+                grams: 100,
+                count: 4,
+              ),
+            ],
+            onOpen: (_) {},
+          ),
+        ),
+      ),
+    );
+    final text = tester.renderObject<RenderParagraph>(find.text(name));
+    expect(
+      text.size.height,
+      greaterThanOrEqualTo(text.getMinIntrinsicHeight(text.size.width)),
+    );
+  });
+
   test('rows never drop below one, even in a tiny box', () {
     expect(fbRowsFor(10), 1);
     expect(fbRowsFor(600), greaterThan(3));
