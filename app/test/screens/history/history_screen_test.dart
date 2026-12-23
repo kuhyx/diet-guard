@@ -127,6 +127,7 @@ void main() {
       expect(find.text('new dinner'), findsOneWidget);
       expect(find.text('old breakfast'), findsOneWidget);
       expect(find.text('undone lunch'), findsNothing);
+      expect(find.text('2026-06-22 20:00'), findsOneWidget);
 
       final tiles = tester.widgetList<ListTile>(find.byType(ListTile)).toList();
       expect((tiles[0].title! as Text).data, 'new dinner');

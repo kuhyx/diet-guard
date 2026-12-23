@@ -150,6 +150,12 @@ class EntryTile extends StatelessWidget {
   /// Called when the tile is tapped to open the edit screen.
   final Future<void> Function()? onEdit;
 
+  /// `2026-12-23 08:05`; a time that is not ISO shows as it is.
+  String get _shownTime =>
+      DateTime.tryParse(entry.time) == null || entry.time.length < 16
+      ? entry.time
+      : entry.time.substring(0, 16).replaceFirst('T', ' ');
+
   @override
   Widget build(BuildContext context) {
     final canDelete = entry.id != null;
@@ -158,7 +164,7 @@ class EntryTile extends StatelessWidget {
       title: Text(entry.desc),
       subtitle: Row(
         children: [
-          Flexible(child: Text(entry.time, overflow: TextOverflow.ellipsis)),
+          Flexible(child: Text(_shownTime, overflow: TextOverflow.ellipsis)),
           const SizedBox(width: 8),
           SourceMark(entry.source),
         ],
