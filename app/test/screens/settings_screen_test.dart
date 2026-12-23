@@ -51,6 +51,18 @@ void main() {
   // pumpAndSettle spins forever. Also grows the test viewport: the
   // Notifications section pushes earlier fields/buttons below the default
   // 800x600 fold, making them unreachable to tester.tap otherwise.
+  /// Waits until the settings file holds [goal]: the screen saves unawaited,
+  /// and tearDown must not delete the directory under that write.
+  Future<void> untilSaved(int goal) async {
+    final file = File('${tempDir.path}/${AppSettingsService.documentName}');
+    final deadline = DateTime.now().add(const Duration(seconds: 5));
+    while (!(file.existsSync() &&
+        file.readAsStringSync().contains('"daily_kcal_goal":$goal,'))) {
+      if (DateTime.now().isAfter(deadline)) fail('goal $goal was not saved');
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+  }
+
   Future<void> settle(WidgetTester tester) async {
     tester.view.physicalSize = const Size(800, 1400);
     tester.view.devicePixelRatio = 1.0;
@@ -128,6 +140,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 700));
       await tester.pump();
       expect(AppSettingsService.dailyKcalGoal, 2100);
+      await untilSaved(2100);
     });
   });
   testWidgets('an invalid kcal goal is not saved', (tester) async {
@@ -154,13 +167,13 @@ void main() {
       // Leave before the 600ms debounce fires. dispose()'s flush fires the
       // persist unawaited (the framework cannot await dispose()), so the
       // in-memory value updates synchronously but the disk write is still a
-      // real pending Future -- give it a moment to finish before tearDown
-      // deletes the temp dir out from under it.
+      // real pending Future -- wait for it before tearDown deletes the temp
+      // dir out from under it.
       await tester.pumpWidget(const MaterialApp(home: SizedBox()));
       await tester.pump();
-      await Future<void>.delayed(const Duration(milliseconds: 50));
 
       expect(AppSettingsService.dailyKcalGoal, 1950);
+      await untilSaved(1950);
     });
   });
   testWidgets('tapping Sync settings opens the shared SyncSettingsScreen', (

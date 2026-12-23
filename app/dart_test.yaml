@@ -1,0 +1,4 @@
+# buildlock: one-compile
+# kuhy's build wrapper (todoImplementer, DOCS-turns-builds.md) reads the line above: a plain `flutter test`
+# compiles all test files once, not one after another. All files then share one process, so a test must leave
+# no global state behind.

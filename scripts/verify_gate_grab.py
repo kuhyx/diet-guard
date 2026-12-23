@@ -19,6 +19,13 @@ close that restores VT switching.
     xvfb-run -a -s "-screen 0 1600x1200x24" python scripts/verify_gate_grab.py
     xvfb-run -a -s "-screen 0 1600x1200x24" python scripts/verify_gate_grab.py --no-xlib
 
+    xvfb-run -a -s "-screen 0 1600x1200x24" python scripts/verify_gate_grab.py --vt-switch
+
+``--vt-switch`` is the third cause (2026-12-23, 32.7 s): the night lockdown moved
+the PC to tty1 and X stood still until the graphics driver had switched. It
+stops the private X server for 3 s twice. With a terminal switch the freeze is
+only logged (gatelock 0.18.2); without one it is still reported.
+
 ``--no-xlib`` hides python-xlib and ``--no-vt-guard`` skips the worker: each
 reproduces its stall. Exit 0 only when the longest gap is under 1 s (the flags
 are expected to fail). Refuses ":0".
@@ -29,10 +36,16 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from diet_guard._gatelock import MealGate
 
 # Test this checkout, not a diet_guard installed elsewhere on the path.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -40,6 +53,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 LIMIT_S = 1.0
 RUN_S = 34
 TICK_MS = 100
+FREEZE_S = 3
 
 _HOLDER = """
 import sys, tkinter as tk
@@ -47,6 +61,72 @@ r = tk.Tk(); r.geometry("200x100+0+0"); r.update(); r.grab_set_global()
 print("held", flush=True)
 r.after(int(sys.argv[1]) * 1000, r.destroy); r.mainloop()
 """
+
+
+def _sandbox_gate() -> None:
+    """Cut the gate off: no network, no real log, no credit self-close."""
+    import diet_guard._gatelock as gatelock
+
+    gatelock._pending_slots = lambda *, demo_mode: [480]
+    gatelock.arm_credit_watch = lambda *_a, **_k: None
+    gatelock.arm_peer_pull = lambda *_a, **_k: None
+    gatelock.MealGate._autoload_delivery = lambda _self: None
+
+
+def _vt_switch(tmp: Path) -> bool:
+    """Freeze X with and without a terminal switch; only the second is reported."""
+    os.environ["XDG_STATE_HOME"] = str(tmp)
+    from gatelock import error_report
+
+    from diet_guard import _errors
+    from diet_guard._gatelock import MealGate
+
+    _sandbox_gate()
+    active = tmp / "active"
+    active.write_text("tty7\n", encoding="ascii")
+    error_report.ACTIVE_VT = active
+    spool = tmp / "app-errors-spool" / f"{_errors.APP}.jsonl"
+    display = os.environ["DISPLAY"].partition(":")[2].partition(".")[0]
+    server = int(Path(f"/tmp/.X{display}-lock").read_text(encoding="ascii"))
+    _errors.install()
+    gate = MealGate(demo_mode=False)
+    reports: list[int] = []
+
+    def freeze(terminal: str) -> None:
+        os.kill(server, signal.SIGSTOP)
+        try:
+            time.sleep(FREEZE_S)
+            active.write_text(f"{terminal}\n", encoding="ascii")
+        finally:
+            os.kill(server, signal.SIGCONT)
+        time.sleep(2)
+        lines = spool.read_text(encoding="utf-8") if spool.exists() else ""
+        reports.append(lines.count('"operation": "tk.mainloop"'))
+
+    def both() -> None:
+        time.sleep(2)
+        freeze("tty1")
+        freeze("tty1")
+
+    worker = threading.Thread(target=both)
+    gate.root.after(0, worker.start)
+    gate.root.after(500, lambda: _close_after(gate, worker))
+    gate.run()
+    switched, plain = reports
+    ok = (switched, plain) == (0, 1)
+    sys.stdout.write(
+        f"freeze_s={FREEZE_S} reports_after_vt_switch={switched} "
+        f"reports_after_plain_freeze={plain} ok={ok}\n"
+    )
+    return ok
+
+
+def _close_after(gate: MealGate, worker: threading.Thread) -> None:
+    """Close the gate once the worker is done (polled on the Tk thread)."""
+    if worker.is_alive():
+        gate.root.after(500, lambda: _close_after(gate, worker))
+    else:
+        gate.close()
 
 
 def _measure(*, no_xlib: bool, no_vt_guard: bool) -> float:
@@ -57,11 +137,7 @@ def _measure(*, no_xlib: bool, no_vt_guard: bool) -> float:
 
     if no_vt_guard:
         gatelock._vt_guard.install = lambda: None
-    # Sandbox: no network, no real log, no credit self-close.
-    gatelock._pending_slots = lambda *, demo_mode: [480]
-    gatelock.arm_credit_watch = lambda *_a, **_k: None
-    gatelock.arm_peer_pull = lambda *_a, **_k: None
-    gatelock.MealGate._autoload_delivery = lambda _self: None
+    _sandbox_gate()
 
     holder = subprocess.Popen(
         [sys.executable, "-c", _HOLDER, str(RUN_S + 8)],
@@ -103,6 +179,9 @@ def main() -> int:
     parser.add_argument(
         "--no-vt-guard", action="store_true", help="reproduce setxkbmap stall"
     )
+    parser.add_argument(
+        "--vt-switch", action="store_true", help="freeze X, as a terminal switch does"
+    )
     args = parser.parse_args()
     if os.environ.get("DISPLAY", ":0") == ":0":
         sys.stderr.write("refusing to run on DISPLAY :0; use xvfb-run\n")
@@ -114,6 +193,8 @@ def main() -> int:
     (fake / "setxkbmap").write_text("#!/bin/sh\nsleep 1.5\n", encoding="utf-8")
     (fake / "setxkbmap").chmod(0o755)
     os.environ["PATH"] = f"{fake}{os.pathsep}{os.environ['PATH']}"
+    if args.vt_switch:
+        return 0 if _vt_switch(tmp) else 1
     worst = _measure(no_xlib=args.no_xlib, no_vt_guard=args.no_vt_guard)
     ok = worst < LIMIT_S
     sys.stdout.write(

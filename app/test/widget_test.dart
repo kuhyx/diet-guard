@@ -8,6 +8,7 @@ import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'label_finders.dart';
+import 'screens/log_meal_test_support.dart' show settleOpen;
 
 void main() {
   late Directory tempDir;
@@ -31,7 +32,7 @@ void main() {
     // alone never lets that resolve (see log_meal_screen_test.dart).
     await tester.runAsync(() async {
       await tester.pumpWidget(const DietGuardApp());
-      await tester.pumpAndSettle();
+      await settleOpen(tester);
     });
 
     expect(find.byType(LogMealScreen), findsOneWidget);
