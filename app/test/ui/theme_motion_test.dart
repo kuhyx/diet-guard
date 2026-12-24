@@ -1,4 +1,5 @@
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
+import 'package:diet_guard_app/ui/layout.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -26,7 +27,7 @@ void main() {
         data: MediaQueryData(disableAnimations: reduced),
         child: Builder(
           builder: (context) {
-            out = AppDuration.resolve(context, AppDuration.slow);
+            out = motion(context, AppDuration.slow);
             return const SizedBox();
           },
         ),
@@ -35,13 +36,13 @@ void main() {
     return out;
   }
 
-  testWidgets('resolve collapses to zero under disableAnimations', (
+  testWidgets('motion collapses to zero under disableAnimations', (
     tester,
   ) async {
     expect(await resolved(tester, reduced: true), Duration.zero);
   });
 
-  testWidgets('resolve returns the token otherwise', (tester) async {
+  testWidgets('motion returns the token otherwise', (tester) async {
     expect(await resolved(tester, reduced: false), AppDuration.slow);
   });
 }

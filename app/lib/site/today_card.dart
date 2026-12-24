@@ -6,10 +6,10 @@ library;
 
 import 'dart:async';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/screens/log_meal_progress.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/site_app.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/today_progress_card.dart';
 import 'package:material_ui/material_ui.dart';
 

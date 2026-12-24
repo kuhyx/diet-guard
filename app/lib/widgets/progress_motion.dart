@@ -1,7 +1,8 @@
 /// Motion for the post-log progress card: an entrance and a count-up.
 library;
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
+import 'package:diet_guard_app/ui/layout.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Fades [child] in and slides it up by [AppSpacing.md] when first built.
@@ -18,7 +19,7 @@ class ProgressEntrance extends StatelessWidget {
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
     tween: Tween<double>(begin: 0, end: 1),
-    duration: AppDuration.resolve(context, AppDuration.base),
+    duration: motion(context, AppDuration.base),
     curve: AppCurve.decelerate,
     child: child,
     builder: (context, t, child) => Opacity(
@@ -57,9 +58,7 @@ class CountUp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
     tween: Tween<double>(begin: from, end: to),
-    duration: from == to
-        ? Duration.zero
-        : AppDuration.resolve(context, AppDuration.slow),
+    duration: from == to ? Duration.zero : motion(context, AppDuration.slow),
     curve: AppCurve.standard,
     builder: (context, value, _) => builder(context, value),
   );

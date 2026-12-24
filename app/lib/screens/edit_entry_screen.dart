@@ -168,7 +168,7 @@ class _EditEntryScreenState extends State<EditEntryScreen> {
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
+              child: FilledButton(
                 onPressed: _onSave,
                 child: const Icon(Icons.check, semanticLabel: 'Save'),
               ),

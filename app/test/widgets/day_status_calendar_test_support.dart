@@ -4,7 +4,7 @@
 // Public because the names now cross a file boundary -- a leading underscore
 // is library-private in Dart.
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 // same theme the app actually ships is what makes these assertions mean
 // anything (a bare MaterialApp's own default colors would be arbitrary).
 /// The real app theme the widget under test reads its colors from.
-final ThemeData appTheme = buildAppTheme();
+final ThemeData appTheme = buildDarkTheme();
 
 /// The app's status-color extension, for asserting per-day cell colors.
 final AppStatusColors statusColors = appTheme.extension<AppStatusColors>()!;

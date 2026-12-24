@@ -9,8 +9,8 @@
 library;
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/site_app.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the sparkle button shows.
@@ -34,9 +34,6 @@ enum ClaudeButtonState {
   /// The last send failed (error glyph); a tap retries.
   error,
 }
-
-/// The photo button's blue, the same hue as the fat figure.
-const photoButtonColor = Color(0xFF6C9BD1);
 
 /// Photo, Claude and log buttons side by side.
 class MealActionRow extends StatelessWidget {
@@ -81,13 +78,9 @@ class MealActionRow extends StatelessWidget {
   /// The check button.
   final VoidCallback onLog;
 
-  static const double _height = 56;
-
   @override
   Widget build(BuildContext context) {
-    final status =
-        Theme.of(context).extension<AppStatusColors>() ?? AppStatusColors.dark;
-    final gold = Theme.of(context).colorScheme.primary;
+    final status = context.statusColors;
     final sendable =
         canSend &&
         claude != ClaudeButtonState.sending &&
@@ -100,8 +93,7 @@ class MealActionRow extends StatelessWidget {
           Expanded(child: _photo(status.success)),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: _solid(
-              color: gold,
+            child: OutlinedButton(
               onPressed: sendable ? onSend : null,
               child: _claudeFace(),
             ),
@@ -109,8 +101,8 @@ class MealActionRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
         ],
         Expanded(
-          child: _solid(
-            color: status.success,
+          child: FilledButton(
+            style: AppButton.filled(AppButtonTone.success),
             onPressed: canLog ? onLog : null,
             child: const Icon(Icons.check_circle, semanticLabel: 'Log meal'),
           ),
@@ -119,30 +111,13 @@ class MealActionRow extends StatelessWidget {
     );
   }
 
-  Widget _solid({
-    required Color color,
-    required VoidCallback? onPressed,
-    required Widget child,
-    VoidCallback? onLongPress,
-    Color? foreground,
-  }) => FilledButton(
-    onPressed: onPressed,
-    onLongPress: onLongPress,
-    style: FilledButton.styleFrom(
-      backgroundColor: color,
-      foregroundColor: foreground ?? const Color(0xFF211D1B),
-      minimumSize: const Size.fromHeight(_height),
-    ),
-    child: child,
-  );
-
   Widget _claudeFace() => switch (claude) {
     ClaudeButtonState.sending => const WaitWatch(
       operation: 'claude.estimate',
       child: SizedBox(
         width: 24,
         height: 24,
-        child: CircularProgressIndicator(strokeWidth: 3),
+        child: CircularProgressIndicator(),
       ),
     ),
     ClaudeButtonState.working => const Icon(
@@ -168,66 +143,37 @@ class MealActionRow extends StatelessWidget {
   };
 
   Widget _photo(Color success) {
-    final button = _solid(
-      color: photoAttached
-          ? photoButtonColor.withValues(alpha: 0.25)
-          : photoButtonColor,
-      foreground: photoAttached ? photoButtonColor : null,
-      onPressed: onPhoto,
-      onLongPress: onGallery,
-      child: const Icon(Icons.add_a_photo, semanticLabel: 'Photo'),
+    final button = SizedBox(
+      width: double.infinity,
+      child: OutlinedButton(
+        onPressed: onPhoto,
+        onLongPress: onGallery,
+        child: const Icon(Icons.add_a_photo, semanticLabel: 'Photo'),
+      ),
     );
     if (!photoAttached) return button;
     return Stack(
-      clipBehavior: Clip.none,
+      alignment: Alignment.center,
       children: [
         button,
         Positioned(
-          top: -6,
-          left: -6,
-          child: _badge(Icons.check, success, null, 'Photo attached'),
+          left: AppSpacing.sm,
+          child: Icon(
+            Icons.check_circle,
+            size: 18,
+            color: success,
+            semanticLabel: 'Photo attached',
+          ),
         ),
         Positioned(
-          top: -6,
-          right: -6,
-          child: _badge(
-            Icons.close,
-            photoButtonColor,
-            onRemovePhoto,
-            'Remove photo',
+          right: 0,
+          child: IconButton(
+            tooltip: 'Remove',
+            onPressed: onRemovePhoto,
+            icon: const Icon(Icons.close, semanticLabel: 'Remove photo'),
           ),
         ),
       ],
     );
   }
-
-  /// A 24 dp badge inside a 32 dp hit area, so the remove target is usable.
-  Widget _badge(
-    IconData icon,
-    Color color,
-    VoidCallback? onTap,
-    String label,
-  ) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onTap: onTap,
-    child: SizedBox(
-      width: 32,
-      height: 32,
-      child: Center(
-        child: DecoratedBox(
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          child: SizedBox(
-            width: 22,
-            height: 22,
-            child: Icon(
-              icon,
-              size: 16,
-              color: const Color(0xFF211D1B),
-              semanticLabel: label,
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }

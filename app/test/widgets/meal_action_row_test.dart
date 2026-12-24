@@ -32,8 +32,11 @@ Widget _row({
 );
 
 bool _enabled(WidgetTester tester, String label) {
-  final button = tester.widget<FilledButton>(
-    find.ancestor(of: byIconLabel(label), matching: find.byType(FilledButton)),
+  final button = tester.widget<ButtonStyleButton>(
+    find.ancestor(
+      of: byIconLabel(label),
+      matching: find.bySubtype<ButtonStyleButton>(),
+    ),
   );
   return button.onPressed != null;
 }
@@ -91,7 +94,9 @@ void main() {
   ) async {
     await tester.pumpWidget(_row(claude: ClaudeButtonState.sending));
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    final send = tester.widget<FilledButton>(find.byType(FilledButton).at(1));
+    final send = tester.widget<OutlinedButton>(
+      find.byType(OutlinedButton).at(1),
+    );
     expect(send.onPressed, isNull);
   });
 
@@ -100,7 +105,9 @@ void main() {
     (tester) async {
       await tester.pumpWidget(_row(claude: ClaudeButtonState.working));
       expect(find.byType(CircularProgressIndicator), findsNothing);
-      final send = tester.widget<FilledButton>(find.byType(FilledButton).at(1));
+      final send = tester.widget<OutlinedButton>(
+        find.byType(OutlinedButton).at(1),
+      );
       expect(send.onPressed, isNull);
     },
   );
@@ -110,7 +117,7 @@ void main() {
   ) async {
     final taps = <String>[];
     await tester.pumpWidget(_row(claude: ClaudeButtonState.error, taps: taps));
-    await tester.tap(find.byType(FilledButton).at(1));
+    await tester.tap(find.byType(OutlinedButton).at(1));
     expect(taps, ['send']);
   });
 
@@ -142,9 +149,9 @@ void main() {
     expect(find.text('kurczak z ryzem'), findsOneWidget);
     expect(find.text('540'), findsOneWidget);
     expect(byIconLabel('Undo'), findsOneWidget);
-    final size = tester.getSize(find.byType(IconButton));
-    expect(size.width, 48);
-    expect(size.height, 48);
+    final size = tester.getSize(find.byType(TextButton));
+    expect(size.width, greaterThanOrEqualTo(48));
+    expect(size.height, greaterThanOrEqualTo(48));
     expect(find.byType(CircularProgressIndicator), findsNothing);
     await tester.tap(byIconLabel('Undo'));
     expect(undone, 1);

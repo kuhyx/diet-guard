@@ -13,7 +13,7 @@ import 'dart:ui' as ui;
 import 'package:diet_guard_app/screens/body_screen.dart';
 import 'package:diet_guard_app/services/body_prefs.dart';
 import 'package:diet_guard_app/services/body_service.dart';
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/widgets/body/weight_chart_projection.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
@@ -64,7 +64,7 @@ Future<void> _pump(WidgetTester tester) async {
   await tester.pumpWidget(
     RepaintBoundary(
       key: _root,
-      child: MaterialApp(theme: buildAppTheme(), home: const BodyScreen()),
+      child: MaterialApp(theme: buildDarkTheme(), home: const BodyScreen()),
     ),
   );
   await tester.pumpAndSettle();

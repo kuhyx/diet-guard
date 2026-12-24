@@ -145,7 +145,6 @@ class _MealLockDemoState extends State<MealLockDemo> {
           MacroInputRow(controllers: _macros, compact: true),
           FilledButton(
             onPressed: _log,
-            style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
             child: const Icon(Icons.check, semanticLabel: 'Log meal'),
           ),
           if (_rejected)

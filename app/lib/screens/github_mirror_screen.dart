@@ -15,7 +15,7 @@ import 'package:diet_guard_app/services/sync_health.dart';
 import 'package:diet_guard_app/services/sync_service.dart';
 import 'package:diet_guard_app/services/sync_settings.dart';
 import 'package:diet_guard_app/ui/cues.dart';
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:diet_guard_app/ui/layout.dart';
 import 'package:github_device_auth/github_device_auth.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -117,9 +117,9 @@ class _GitHubMirrorScreenState extends State<GitHubMirrorScreen>
             children: [
               Align(
                 alignment: Alignment.centerLeft,
-                child: IconButton.filled(
+                child: OutlinedButton(
                   onPressed: _connectGitHub,
-                  icon: const Icon(
+                  child: const Icon(
                     Icons.login,
                     semanticLabel: 'Connect GitHub',
                   ),
@@ -154,23 +154,22 @@ class _GitHubMirrorScreenState extends State<GitHubMirrorScreen>
               Wrap(
                 spacing: 8,
                 children: [
-                  IconButton.filled(
+                  FilledButton(
                     onPressed: _busy ? null : _save,
-                    icon: const Icon(Icons.check, semanticLabel: 'Save'),
+                    child: const Icon(Icons.check, semanticLabel: 'Save'),
                   ),
                   // Tests the GitHub connection only (a canAccessRepo call);
                   // it says nothing about Firebase.
-                  IconButton.outlined(
+                  OutlinedButton(
                     onPressed: _busy ? null : _testConnection,
-                    tooltip: 'Test',
-                    icon: const Icon(
+                    child: const Icon(
                       Icons.network_check,
                       semanticLabel: 'Test GitHub connection',
                     ),
                   ),
-                  IconButton.filled(
+                  OutlinedButton(
                     onPressed: _busy ? null : _syncNow,
-                    icon: const Icon(Icons.sync, semanticLabel: 'Sync now'),
+                    child: const Icon(Icons.sync, semanticLabel: 'Sync now'),
                   ),
                 ],
               ),

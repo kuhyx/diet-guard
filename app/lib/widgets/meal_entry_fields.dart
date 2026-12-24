@@ -1,9 +1,9 @@
 /// The log screen's food field, suggestions and macro fields.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_suggestion.dart';
 import 'package:diet_guard_app/ui/icon_field.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/autocomplete_suggestion_list.dart';
 import 'package:diet_guard_app/widgets/macro_input_row.dart';
 import 'package:material_ui/material_ui.dart';

@@ -10,6 +10,7 @@ library;
 
 import 'dart:async';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_suggestion.dart';
 import 'package:diet_guard_app/screens/log_meal_actions.dart';
 import 'package:diet_guard_app/screens/log_meal_claude_mixin.dart';
@@ -28,7 +29,6 @@ import 'package:diet_guard_app/site/lock_demo_button.dart';
 import 'package:diet_guard_app/site/today_card.dart';
 import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/cues.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/logged_meal_row.dart';
 import 'package:diet_guard_app/widgets/macro_input_row.dart';
 import 'package:diet_guard_app/widgets/meal_action_row.dart';

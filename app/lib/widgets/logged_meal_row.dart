@@ -2,9 +2,9 @@
 /// and a plain round undo.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How the entry got logged; picks the leading glyph.
@@ -53,10 +53,7 @@ class LoggedMealRow extends StatelessWidget {
         Icons.restaurant,
         theme.colorScheme.onSurfaceVariant,
       ),
-      LoggedOrigin.local => (
-        Icons.check_circle,
-        (theme.extension<AppStatusColors>() ?? AppStatusColors.dark).success,
-      ),
+      LoggedOrigin.local => (Icons.check_circle, context.statusColors.success),
     };
     String n(double v) => v.round().toString();
     return Padding(
@@ -89,10 +86,9 @@ class LoggedMealRow extends StatelessWidget {
               ],
             ),
           ),
-          IconButton.filledTonal(
-            constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+          TextButton(
             onPressed: onUndo,
-            icon: const Icon(Icons.undo, semanticLabel: 'Undo'),
+            child: const Icon(Icons.undo, semanticLabel: 'Undo'),
           ),
         ],
       ),

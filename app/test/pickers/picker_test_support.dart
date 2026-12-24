@@ -58,8 +58,11 @@ NumeralCell cell(WidgetTester tester, Object key) => tester.widget<NumeralCell>(
 );
 
 /// The check button, enabled or not.
-IconButton confirmButton(WidgetTester tester) => tester.widget<IconButton>(
-  find.ancestor(of: byIconLabel('Confirm'), matching: find.byType(IconButton)),
+FilledButton confirmButton(WidgetTester tester) => tester.widget<FilledButton>(
+  find.ancestor(
+    of: byIconLabel('Confirm'),
+    matching: find.byType(FilledButton),
+  ),
 );
 
 /// Scrolls the open time dialog's wheels to [hour] and [minute] (a disabled

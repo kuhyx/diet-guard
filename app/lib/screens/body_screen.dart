@@ -10,6 +10,7 @@ library;
 
 import 'dart:async';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/screens/body_screen_data.dart';
 import 'package:diet_guard_app/screens/body_screen_tiles.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
@@ -17,8 +18,8 @@ import 'package:diet_guard_app/services/body_calc.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/health_steps.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/ui/layout.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/activity_card.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:diet_guard_app/widgets/body/body_stats_cards.dart';

@@ -102,6 +102,7 @@ class _KgDialogState extends State<KgDialog> {
             ),
             const Text(' kg'),
             IconButton(
+              tooltip: 'Reset',
               onPressed: _controller.clear,
               icon: const Icon(
                 Icons.backspace,
@@ -119,13 +120,13 @@ class _KgDialogState extends State<KgDialog> {
       ],
     ),
     actions: [
-      IconButton(
+      TextButton(
         onPressed: () => Navigator.of(context).pop(),
-        icon: const Icon(Icons.close, semanticLabel: 'Cancel'),
+        child: const Icon(Icons.close, semanticLabel: 'Cancel'),
       ),
-      IconButton.filled(
+      FilledButton(
         onPressed: _submit,
-        icon: const Icon(Icons.check, semanticLabel: 'OK'),
+        child: const Icon(Icons.check, semanticLabel: 'OK'),
       ),
     ],
   );

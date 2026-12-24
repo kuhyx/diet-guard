@@ -5,7 +5,7 @@
 /// test measures the painted digits against the width the field really has.
 library;
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/widgets/macro_input_row.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,7 +39,7 @@ Future<MacroControllers> _pump(WidgetTester tester, double width) async {
   }
   await tester.pumpWidget(
     MaterialApp(
-      theme: buildAppTheme(),
+      theme: buildDarkTheme(),
       home: Scaffold(
         body: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),

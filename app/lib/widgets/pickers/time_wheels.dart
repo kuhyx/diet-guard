@@ -1,7 +1,7 @@
 /// The time picker's two looping wheels: hour 00-23 and minute 00-59, 24 h.
 library;
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/widgets/pickers/numeral_wheel.dart';
 import 'package:material_ui/material_ui.dart';
 

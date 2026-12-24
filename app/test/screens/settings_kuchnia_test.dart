@@ -56,7 +56,7 @@ Finder _fetchButton() => find.ancestor(
         w is CircularProgressIndicator ||
         (w is Icon && w.semanticLabel == _fetchLabel),
   ),
-  matching: find.byType(IconButton),
+  matching: find.byType(OutlinedButton),
 );
 
 void main() {
@@ -71,12 +71,12 @@ void main() {
 
   testWidgets('the fetch button works only where it can', (tester) async {
     await tester.pumpWidget(_host(canFetch: true));
-    expect(tester.widget<IconButton>(_fetchButton()).onPressed, isNotNull);
+    expect(tester.widget<OutlinedButton>(_fetchButton()).onPressed, isNotNull);
 
     await tester.pumpWidget(_host(canFetch: false));
     await tester.pumpAndSettle();
     expect(
-      tester.widget<IconButton>(_fetchButton()).onPressed,
+      tester.widget<OutlinedButton>(_fetchButton()).onPressed,
       isNull,
       reason:
           'a browser user sees the button greyed out instead of vanishing; '
@@ -146,7 +146,7 @@ void main() {
     await tester.tap(controlByLabel(_fetchLabel));
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    expect(tester.widget<IconButton>(_fetchButton()).onPressed, isNull);
+    expect(tester.widget<OutlinedButton>(_fetchButton()).onPressed, isNull);
 
     gate.complete(const FetchOutcome(CueKind.ok, 'done'));
     await tester.pumpAndSettle();

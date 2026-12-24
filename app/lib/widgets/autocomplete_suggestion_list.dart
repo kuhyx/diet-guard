@@ -97,25 +97,12 @@ class AutocompleteSuggestionList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final suggestion in shown)
-          InkWell(
+          ListTile(
             onTap: () => onSelected(suggestion),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                children: [
-                  Flexible(
-                    child: Text(
-                      suggestion.name,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  MacroFigure(
-                    kind: MacroKind.kcal,
-                    value: suggestion.nutrition.kcal.toStringAsFixed(0),
-                  ),
-                ],
-              ),
+            title: Text(suggestion.name, overflow: TextOverflow.ellipsis),
+            trailing: MacroFigure(
+              kind: MacroKind.kcal,
+              value: suggestion.nutrition.kcal.toStringAsFixed(0),
             ),
           ),
         if (remaining > 0)

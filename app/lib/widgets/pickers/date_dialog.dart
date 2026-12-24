@@ -2,7 +2,7 @@
 /// year wheel beside it, check and close icons below.
 library;
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/widgets/pickers/date_grid.dart';
 import 'package:diet_guard_app/widgets/pickers/date_selection.dart';
 import 'package:diet_guard_app/widgets/pickers/month_chips.dart';

@@ -39,16 +39,16 @@ class _ClientIdSetupDialogState extends State<_ClientIdSetupDialog> {
         autofocus: true,
       ),
       actions: [
-        IconButton(
+        TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.close, semanticLabel: 'Cancel'),
+          child: const Icon(Icons.close, semanticLabel: 'Cancel'),
         ),
-        IconButton.filled(
+        FilledButton(
           onPressed: () {
             final id = _controller.text.trim();
             if (id.isNotEmpty) Navigator.of(context).pop(id);
           },
-          icon: const Icon(Icons.arrow_forward, semanticLabel: 'Continue'),
+          child: const Icon(Icons.arrow_forward, semanticLabel: 'Continue'),
         ),
       ],
     );

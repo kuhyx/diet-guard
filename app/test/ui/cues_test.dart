@@ -2,7 +2,7 @@
 library;
 
 import 'package:diet_guard_app/ui/cues.dart';
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,7 +24,7 @@ void main() {
   });
 
   Widget host(Widget child, {bool reduceMotion = false}) => MaterialApp(
-    theme: buildAppTheme(),
+    theme: buildDarkTheme(),
     home: MediaQuery(
       data: MediaQueryData(disableAnimations: reduceMotion),
       child: Scaffold(body: child),
@@ -36,7 +36,7 @@ void main() {
       host(const StatusCue(kind: CueKind.error, semanticLabel: 'bad input')),
     );
     final icon = t.widget<Icon>(find.byIcon(Icons.error));
-    expect(icon.color, buildAppTheme().colorScheme.error);
+    expect(icon.color, buildDarkTheme().colorScheme.error);
     expect(haptics, ['HapticFeedbackType.heavyImpact']);
     await t.pump(const Duration(milliseconds: 100));
     final shifted = t.getTopLeft(find.byIcon(Icons.error)).dx;

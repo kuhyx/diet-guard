@@ -156,30 +156,17 @@ class _FoodBankScreenState extends State<FoodBankScreen> {
       appBar: AppBar(
         actions: [
           if (all != null)
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                IconButton(
-                  icon: const Icon(
-                    Icons.filter_list,
-                    semanticLabel: 'Filter & sort',
-                  ),
-                  onPressed: _openFilterSheet,
+            IconButton(
+              tooltip: 'Filter',
+              icon: Badge(
+                isLabelVisible: _filter.isActive,
+                smallSize: 8,
+                child: const Icon(
+                  Icons.filter_list,
+                  semanticLabel: 'Filter & sort',
                 ),
-                if (_filter.isActive)
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.error,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-              ],
+              ),
+              onPressed: _openFilterSheet,
             ),
         ],
       ),

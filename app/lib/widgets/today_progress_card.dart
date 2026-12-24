@@ -2,9 +2,9 @@
 /// today's standing against the daily budget.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/slot.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/progress_motion.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -97,7 +97,7 @@ class TodayProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final status = theme.extension<AppStatusColors>() ?? AppStatusColors.dark;
+    final status = context.statusColors;
     final slot = progress.loggedSlotMinute;
     final logged = progress.loggedKcal;
     final from = progress.previousKcal ?? progress.consumedKcal;
@@ -105,70 +105,71 @@ class TodayProgressCard extends StatelessWidget {
         progress.previousAdherenceStreak ?? progress.adherenceStreak;
     return ProgressEntrance(
       key: ObjectKey(progress),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(AppSpacing.md),
-        decoration: BoxDecoration(
-          // Fill-only elevation: the shared design system forbids shadows in
-          // dark UI, and mixing a border with a fill on the same surface.
-          color: theme.colorScheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(AppRadius.md),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (slot != null && logged != null) ...[
+      child: AppCard(
+        child: SizedBox(
+          width: double.infinity,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (slot != null && logged != null) ...[
+                Row(
+                  children: [
+                    Icon(
+                      Icons.check_circle,
+                      size: 16,
+                      color: status.success,
+                      semanticLabel: 'logged',
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Text(slotLabel(slot), style: theme.textTheme.labelMedium),
+                    const SizedBox(width: AppSpacing.sm),
+                    MacroFigure(kind: MacroKind.kcal, value: _kcal(logged)),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xs),
+              ],
+              CountUp(from: from, to: progress.consumedKcal, builder: _kcalRow),
+              const SizedBox(height: AppSpacing.xs),
               Row(
                 children: [
-                  Icon(
-                    Icons.check_circle,
-                    size: 16,
-                    color: status.success,
-                    semanticLabel: 'logged',
+                  MacroFigure(
+                    kind: MacroKind.protein,
+                    value: _grams(progress.proteinG),
                   ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Text(slotLabel(slot), style: theme.textTheme.labelMedium),
-                  const SizedBox(width: AppSpacing.sm),
-                  MacroFigure(kind: MacroKind.kcal, value: _kcal(logged)),
+                  const SizedBox(width: AppSpacing.md),
+                  MacroFigure(
+                    kind: MacroKind.carbs,
+                    value: _grams(progress.carbsG),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  MacroFigure(
+                    kind: MacroKind.fat,
+                    value: _grams(progress.fatG),
+                  ),
                 ],
               ),
               const SizedBox(height: AppSpacing.xs),
-            ],
-            CountUp(from: from, to: progress.consumedKcal, builder: _kcalRow),
-            const SizedBox(height: AppSpacing.xs),
-            Row(
-              children: [
-                MacroFigure(
-                  kind: MacroKind.protein,
-                  value: _grams(progress.proteinG),
+              CountUp(
+                from: streakFrom.toDouble(),
+                to: progress.adherenceStreak.toDouble(),
+                builder: (context, value) => Row(
+                  children: [
+                    Icon(
+                      Icons.local_fire_department,
+                      size: 16,
+                      color: status.warning,
+                      semanticLabel: 'adherence streak',
+                    ),
+                    const SizedBox(width: 3),
+                    Text(
+                      '${value.round()}',
+                      style: theme.textTheme.labelMedium,
+                    ),
+                  ],
                 ),
-                const SizedBox(width: AppSpacing.md),
-                MacroFigure(
-                  kind: MacroKind.carbs,
-                  value: _grams(progress.carbsG),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                MacroFigure(kind: MacroKind.fat, value: _grams(progress.fatG)),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            CountUp(
-              from: streakFrom.toDouble(),
-              to: progress.adherenceStreak.toDouble(),
-              builder: (context, value) => Row(
-                children: [
-                  Icon(
-                    Icons.local_fire_department,
-                    size: 16,
-                    color: status.warning,
-                    semanticLabel: 'adherence streak',
-                  ),
-                  const SizedBox(width: 3),
-                  Text('${value.round()}', style: theme.textTheme.labelMedium),
-                ],
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -219,10 +220,7 @@ class TodayProgressCard extends StatelessWidget {
         const SizedBox(height: AppSpacing.xs),
         LinearProgressIndicator(
           value: used,
-          minHeight: 6,
-          borderRadius: BorderRadius.circular(3),
           color: over ? colors.error : colors.primary,
-          backgroundColor: colors.surfaceContainerHighest,
         ),
       ],
     );

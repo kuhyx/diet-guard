@@ -3,9 +3,9 @@
 /// swipe away. Tapping a tile opens the full macro line in a sheet.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_bank_record.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Tiles per row.
@@ -39,47 +39,41 @@ class FbTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      margin: EdgeInsets.zero,
-      child: InkWell(
-        onTap: onTap,
-        onLongPress: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return AppCard(
+      onTap: onTap,
+      onLongPress: onTap,
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Text(
+              record.desc,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium,
+            ),
+          ),
+          Row(
             children: [
               Expanded(
-                child: Text(
-                  record.desc,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: MacroFigure(
+                    kind: MacroKind.kcal,
+                    value: record.kcal.toStringAsFixed(0),
+                    size: 14,
+                  ),
                 ),
               ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: MacroFigure(
-                        kind: MacroKind.kcal,
-                        value: record.kcal.toStringAsFixed(0),
-                        size: 14,
-                      ),
-                    ),
-                  ),
-                  if (record.count > 0)
-                    Text(
-                      '×${record.count.toStringAsFixed(0)}',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                ],
-              ),
+              if (record.count > 0)
+                Text(
+                  '×${record.count.toStringAsFixed(0)}',
+                  style: theme.textTheme.bodySmall,
+                ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }

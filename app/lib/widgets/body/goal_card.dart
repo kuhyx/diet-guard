@@ -9,6 +9,7 @@ library;
 
 import 'dart:async';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_accuracy.dart';
 import 'package:diet_guard_app/services/body_calc.dart';
 import 'package:diet_guard_app/services/body_energy.dart';
@@ -16,7 +17,6 @@ import 'package:diet_guard_app/services/body_prefs.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:diet_guard_app/widgets/body/goal_icons.dart';
 import 'package:diet_guard_app/widgets/body/goal_mark.dart';

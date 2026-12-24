@@ -2,7 +2,8 @@
 /// with a close icon (cancel) and a check icon (confirm), no words.
 library;
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
+import 'package:diet_guard_app/ui/layout.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -57,13 +58,13 @@ class PickerFrame extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               spacing: AppSpacing.sm,
               children: [
-                IconButton(
+                TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close, semanticLabel: 'Cancel'),
+                  child: const Icon(Icons.close, semanticLabel: 'Cancel'),
                 ),
-                IconButton.filled(
+                FilledButton(
                   onPressed: canConfirm ? onConfirm : null,
-                  icon: const Icon(Icons.check, semanticLabel: 'Confirm'),
+                  child: const Icon(Icons.check, semanticLabel: 'Confirm'),
                 ),
               ],
             ),

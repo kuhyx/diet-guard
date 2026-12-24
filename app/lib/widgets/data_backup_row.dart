@@ -90,6 +90,7 @@ class _DataBackupRowState extends State<DataBackupRow> {
       _Outcome.failed => (Icons.error, scheme.error, '$label: failed'),
     };
     return IconButton(
+      tooltip: semantic.split(' ').first,
       onPressed: onPressed,
       icon: Icon(icon, color: color, semanticLabel: semantic),
     );

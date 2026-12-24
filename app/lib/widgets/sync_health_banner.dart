@@ -1,8 +1,8 @@
 /// The "not syncing" banner for the log screen.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/sync_health.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Warns, in place, that meals logged here are not reaching other devices.
@@ -27,22 +27,14 @@ class SyncHealthBanner extends StatelessWidget {
     // Null-safe lookup, matching slot_selector_row/day_status_calendar: a
     // widget test that pumps a bare MaterialApp has no theme extension, and
     // `!` there is a crash rather than a missing colour.
-    final warning =
-        (theme.extension<AppStatusColors>() ?? AppStatusColors.dark).warning;
-    return Container(
+    final warning = context.statusColors.warning;
+    return MaterialBanner(
       margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        // A tinted fill plus a border, no shadow: the unified design system
-        // allows only one depth technique per surface, and shadows are out
-        // entirely in dark UI.
-        color: warning.withValues(alpha: 0.12),
-        border: Border.all(color: warning.withValues(alpha: 0.5)),
-        borderRadius: BorderRadius.circular(8),
-      ),
+      // MaterialBanner refuses an empty list; there is nothing to press.
+      actions: const [SizedBox.shrink()],
       // A glyph and, once an hour or more has passed, the elapsed time as a
       // numeral (`2d`). The sentence survives only as the spoken label.
-      child: Row(
+      content: Row(
         children: [
           Icon(
             Icons.cloud_off,
@@ -52,10 +44,7 @@ class SyncHealthBanner extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           if (status?.agoShort case final ago?)
-            Text(
-              ago,
-              style: theme.textTheme.bodySmall?.copyWith(color: warning),
-            ),
+            Text(ago, style: theme.textTheme.bodySmall),
         ],
       ),
     );

@@ -3,8 +3,8 @@
 /// that opened the sheet already says what it is.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A card with [children] stacked in it; [semanticLabel] names it for screen
@@ -32,18 +32,12 @@ class BodySection extends StatelessWidget {
     return Semantics(
       container: true,
       label: semanticLabel,
-      child: Card(
+      child: AppCard(
         margin: const EdgeInsets.only(bottom: AppSpacing.md),
-        clipBehavior: onTap == null ? Clip.none : Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: children,
-            ),
-          ),
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: children,
         ),
       ),
     );

@@ -63,7 +63,7 @@ void main() {
 
   bool sparkleEnabled(WidgetTester tester) =>
       tester
-          .widget<FilledButton>(
+          .widget<OutlinedButton>(
             find.ancestor(
               of: find.byWidgetPredicate(
                 (w) =>
@@ -73,7 +73,7 @@ void main() {
                         w.icon == Icons.lock ||
                         w.icon == Icons.error_outline),
               ),
-              matching: find.byType(FilledButton),
+              matching: find.byType(OutlinedButton),
             ),
           )
           .onPressed !=
@@ -171,10 +171,10 @@ void main() {
       await settle(tester);
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(byIconLabel('Claude is estimating'), findsOneWidget);
-      final button = tester.widget<FilledButton>(
+      final button = tester.widget<OutlinedButton>(
         find.ancestor(
           of: byIconLabel('Claude is estimating'),
-          matching: find.byType(FilledButton),
+          matching: find.byType(OutlinedButton),
         ),
       );
       expect(button.onPressed, isNull); // no second send

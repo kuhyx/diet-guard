@@ -1,10 +1,10 @@
 /// BMI, ideal-weight and BMR cards -- read-only views of `body_calc.dart`.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_calc.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:material_ui/material_ui.dart';
 

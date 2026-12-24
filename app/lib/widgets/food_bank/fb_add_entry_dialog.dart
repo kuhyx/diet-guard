@@ -92,11 +92,11 @@ class AddEntryDialogState extends State<AddEntryDialog> {
         ),
       ),
       actions: [
-        IconButton(
+        TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.close, semanticLabel: 'Cancel'),
+          child: const Icon(Icons.close, semanticLabel: 'Cancel'),
         ),
-        ElevatedButton(
+        FilledButton(
           onPressed: _save,
           child: const Icon(Icons.check, semanticLabel: 'Save to bank'),
         ),

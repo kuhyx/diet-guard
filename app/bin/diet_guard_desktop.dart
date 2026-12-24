@@ -9,7 +9,7 @@ import 'package:diet_guard_app/desktop/wrapper_server.dart';
 import 'package:diet_guard_app/services/desktop_wrapper.dart';
 import 'package:path/path.dart' as p;
 
-/// How long a headless `--serve` run lasts unless `--serve-seconds` says otherwise.
+/// How long a headless `--serve` run lasts without `--serve-seconds`.
 const _defaultServeSeconds = 30;
 
 Future<void> main(List<String> args) async {

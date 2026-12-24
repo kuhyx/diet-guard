@@ -184,6 +184,7 @@ class EntryTile extends StatelessWidget {
           ),
           if (canDelete)
             IconButton(
+              tooltip: 'Delete',
               icon: const Icon(
                 Icons.delete_outline,
                 semanticLabel: 'Delete entry',

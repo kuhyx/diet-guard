@@ -1,10 +1,10 @@
 /// Recent workouts the PC published, with exercise kcal per formula.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/activity_kcal.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:diet_guard_app/widgets/body/formula_figure.dart';
 import 'package:diet_guard_app/widgets/body/workout_kind_icon.dart';

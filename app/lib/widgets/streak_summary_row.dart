@@ -1,8 +1,8 @@
 /// Streak and year-to-date tally summary row for the History screen.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/day_status.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Displays the logging streak, adherence streak, and year-to-date tally.
@@ -32,7 +32,7 @@ class StreakSummaryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final status = theme.extension<AppStatusColors>() ?? AppStatusColors.dark;
+    final status = context.statusColors;
     return Column(
       children: [
         Wrap(

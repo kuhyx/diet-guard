@@ -3,10 +3,10 @@
 /// used to be three separate stacked elements.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/meal_schedule.dart';
 import 'package:diet_guard_app/models/slot.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One row of [ChoiceChip]s, one per today's slot (labelled `HH:MM`). Each
@@ -51,12 +51,9 @@ class SlotSelectorRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    // A `!` here would crash in any context that doesn't build its theme
-    // from buildAppTheme() -- most widget tests just wrap in a bare
-    // MaterialApp(home: ...). Falling back to the app's own dark instance
-    // matches production exactly when the extension is genuinely absent.
-    final statusColors =
-        Theme.of(context).extension<AppStatusColors>() ?? AppStatusColors.dark;
+    // Falls back to the library's own colours under a theme without the
+    // extension, as most widget tests' bare MaterialApp is.
+    final statusColors = context.statusColors;
     final schedule = this.schedule ?? MealScheduleService.current;
     final elapsed = elapsedSlots(now, schedule).toSet();
     // One row, always. A Wrap dropped the later pills onto a second line as
@@ -88,26 +85,18 @@ class SlotSelectorRow extends StatelessWidget {
             return ChoiceChip(
               label: Text(slotLabel(slot)),
               selected: isSelected,
-              // Icon reads lighter than the label text (rule 28): reduced
-              // opacity instead of the label's full-strength color.
+              // Logged or overdue is told by the glyph; the chip's own look
+              // says only which one is picked.
               avatar: isLogged
+                  ? Icon(Icons.check, color: isSelected ? null : color)
+                  : isDue
                   ? Icon(
-                      Icons.check,
-                      size: 14,
-                      color: color.withValues(alpha: 0.72),
+                      Icons.priority_high,
+                      color: isSelected ? null : color,
+                      semanticLabel: 'overdue',
                     )
                   : null,
-              backgroundColor: color.withValues(alpha: 0.15),
-              selectedColor: color.withValues(alpha: 0.35),
-              labelStyle: TextStyle(color: color),
-              side: BorderSide(
-                width: isSelected ? 2 : 1,
-                color: isSelected ? color : color.withValues(alpha: 0.4),
-              ),
-              // Trim the Material defaults so the row needs less scaling down:
-              // every pixel saved here is legibility kept at six meals.
-              visualDensity: VisualDensity.compact,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              showCheckmark: false,
               onSelected: (_) => onSlotSelected(slot),
             );
           }),

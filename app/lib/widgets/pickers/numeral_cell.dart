@@ -88,6 +88,7 @@ class NumeralCell extends StatelessWidget {
           padding: const EdgeInsets.all(2),
           child: Material(
             type: MaterialType.transparency,
+            // one-look: a day or number cell of a picker grid, not a button.
             child: InkWell(
               customBorder: shape,
               canRequestFocus: false,

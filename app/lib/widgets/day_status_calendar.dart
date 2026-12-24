@@ -1,8 +1,8 @@
 /// Monthly calendar colored by daily budget-adherence status.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/day_status.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Monthly calendar widget that colors each day by its [DayStatus].
@@ -86,12 +86,9 @@ class DayStatusCalendar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    // A `!` here would crash in any context that doesn't build its theme
-    // from buildAppTheme() -- most widget tests just wrap in a bare
-    // MaterialApp(home: ...). Falling back to the app's own dark instance
-    // matches production exactly when the extension is genuinely absent.
-    final statusColors =
-        Theme.of(context).extension<AppStatusColors>() ?? AppStatusColors.dark;
+    // Falls back to the library's own colours under a theme without the
+    // extension, as most widget tests' bare MaterialApp is.
+    final statusColors = context.statusColors;
     final year = month.year;
     final m = month.month;
     final daysInMonth = DateTime(year, m + 1, 0).day;
@@ -100,25 +97,19 @@ class DayStatusCalendar extends StatelessWidget {
     final totalCells = firstWeekday + daysInMonth;
     final rows = (totalCells / 7).ceil();
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-      ),
+    return AppCard(
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(
+                tooltip: 'Previous',
                 icon: Icon(
                   Icons.chevron_left,
                   color: scheme.onSurfaceVariant,
                   semanticLabel: 'Previous month',
                 ),
-                visualDensity: VisualDensity.compact,
-                padding: EdgeInsets.zero,
                 onPressed: onPrevMonth,
               ),
               // Numeric month/year: a month name would be written chrome.
@@ -131,13 +122,12 @@ class DayStatusCalendar extends StatelessWidget {
                 ),
               ),
               IconButton(
+                tooltip: 'Next',
                 icon: Icon(
                   Icons.chevron_right,
                   color: scheme.onSurfaceVariant,
                   semanticLabel: 'Next month',
                 ),
-                visualDensity: VisualDensity.compact,
-                padding: EdgeInsets.zero,
                 onPressed: onNextMonth,
               ),
             ],
@@ -202,6 +192,7 @@ class DayStatusCalendar extends StatelessWidget {
                   ),
                 );
                 if (onDaySelected == null) return cellWidget;
+                // one-look: a day in the calendar grid, its colour is the data.
                 // InkWell, not a bare GestureDetector: tapping a day navigates
                 // to the date-filtered history, and a GestureDetector is not
                 // focusable, so that navigation had no keyboard route at all
@@ -212,6 +203,7 @@ class DayStatusCalendar extends StatelessWidget {
                 return Semantics(
                   button: true,
                   label: semanticLabel,
+                  // one-look: see above.
                   child: InkWell(
                     onTap: () => onDaySelected!(date),
                     customBorder: const CircleBorder(),

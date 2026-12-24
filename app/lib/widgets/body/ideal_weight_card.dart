@@ -6,11 +6,11 @@ library;
 
 import 'dart:async';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_calc.dart';
 import 'package:diet_guard_app/services/body_energy.dart' show formatG;
 import 'package:diet_guard_app/services/body_prefs.dart';
 import 'package:diet_guard_app/services/body_service.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:diet_guard_app/widgets/body/kg_dialog.dart';
 import 'package:material_ui/material_ui.dart';

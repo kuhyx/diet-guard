@@ -8,10 +8,10 @@
 /// (no structured days) still lists as one row and opens its text.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/meal_plan_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -114,6 +114,7 @@ class _MealPlansScreenState extends State<MealPlansScreen> {
         title: const Icon(Icons.event_note, semanticLabel: 'Plans'),
         actions: [
           IconButton(
+            tooltip: 'Past',
             isSelected: _showPast,
             icon: const Icon(Icons.history, semanticLabel: 'Past days'),
             onPressed: () => setState(() => _showPast = !_showPast),

@@ -2,7 +2,7 @@
 /// screen. Tapping a tile opens the section's full card in a bottom sheet.
 library;
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One tile: a big [icon] (spoken as [semanticLabel]), an optional headline
@@ -90,57 +90,51 @@ class _Tile extends StatelessWidget {
     final theme = Theme.of(context);
     final value = spec.value;
     final valueIcon = spec.valueIcon;
-    return Card(
-      margin: EdgeInsets.zero,
-      child: Semantics(
-        button: true,
-        label: spec.semanticLabel,
-        child: InkWell(
-          onTap: () => _open(context),
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.sm),
-            child: Row(
-              children: [
-                ExcludeSemantics(
-                  child: Icon(
-                    spec.icon,
-                    size: 36,
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                // The whole space beside the glyph goes to the value; it
-                // scales down instead of ellipsizing ("70.0 kg" must show).
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (valueIcon != null)
-                            Icon(
-                              valueIcon,
-                              size: 18,
-                              color: theme.colorScheme.primary,
-                            ),
-                          if (value != null)
-                            Text(
-                              value,
-                              maxLines: 1,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                color: theme.colorScheme.primary,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+    return Semantics(
+      button: true,
+      label: spec.semanticLabel,
+      child: AppCard(
+        onTap: () => _open(context),
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: Row(
+          children: [
+            ExcludeSemantics(
+              child: Icon(
+                spec.icon,
+                size: 36,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
-          ),
+            // The whole space beside the glyph goes to the value; it
+            // scales down instead of ellipsizing ("70.0 kg" must show).
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (valueIcon != null)
+                        Icon(
+                          valueIcon,
+                          size: 18,
+                          color: theme.colorScheme.primary,
+                        ),
+                      if (value != null)
+                        Text(
+                          value,
+                          maxLines: 1,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: theme.colorScheme.primary,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

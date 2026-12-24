@@ -2,7 +2,7 @@
 /// `goal_card.dart` for the 250-line cap).
 library;
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A bordered mark spoken as [spoken]; [child] is its look.
@@ -43,35 +43,13 @@ class GoalMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Semantics(
       button: true,
       label: spoken,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.xs,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-            border: Border.all(color: scheme.outline),
-          ),
-          child: ExcludeSemantics(
-            child: DefaultTextStyle.merge(
-              style: TextStyle(
-                color: scheme.primary,
-                fontWeight: FontWeight.w600,
-              ),
-              child: IconTheme.merge(
-                data: IconThemeData(color: scheme.primary),
-                child: child,
-              ),
-            ),
-          ),
-        ),
+      child: OutlinedButton(
+        style: AppButton.small,
+        onPressed: onTap,
+        child: ExcludeSemantics(child: child),
       ),
     );
   }

@@ -2,9 +2,9 @@
 /// the history. Shared by weight and body fat (see `weight_card.dart`).
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/local_time.dart';
 import 'package:diet_guard_app/ui/cues.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:diet_guard_app/widgets/body/weight_chart.dart';
 import 'package:diet_guard_app/widgets/pickers/pickers.dart';
@@ -209,21 +209,22 @@ class _DatedValueCardState extends State<DatedValueCard> {
           children: [
             if (_status != null) _status! else const SizedBox.shrink(),
             if (undo != null)
-              IconButton(
+              TextButton(
                 onPressed: _restore,
-                icon: const Icon(Icons.undo, semanticLabel: 'Undo'),
+                child: const Icon(Icons.undo, semanticLabel: 'Undo'),
               ),
             const Spacer(),
             IconButton(
+              tooltip: 'Delete',
               icon: const Icon(
                 Icons.delete_outline,
                 semanticLabel: 'Delete this day',
               ),
               onPressed: _delete,
             ),
-            IconButton.filled(
+            FilledButton(
               onPressed: _save,
-              icon: const Icon(Icons.check, semanticLabel: 'Save'),
+              child: const Icon(Icons.check, semanticLabel: 'Save'),
             ),
           ],
         ),

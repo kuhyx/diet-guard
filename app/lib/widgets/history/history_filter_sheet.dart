@@ -126,6 +126,7 @@ class FilterSheet extends StatelessWidget {
                   ),
                   if (filter.dateRange != null)
                     IconButton(
+                      tooltip: 'Clear',
                       onPressed: () {
                         filter.dateRange = null;
                         onFilterChanged(filter);

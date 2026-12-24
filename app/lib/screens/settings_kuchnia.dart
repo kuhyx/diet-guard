@@ -16,11 +16,12 @@
 library;
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/kuchnia_client.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';
 import 'package:diet_guard_app/ui/cues.dart';
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:diet_guard_app/ui/layout.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a delivery fetch reports: a cue [kind], a spoken [label] (never
@@ -167,6 +168,7 @@ class _KuchniaSettingsSectionState extends State<KuchniaSettingsSection> {
             autocorrect: false,
             onSubmitted: (_) => _save(),
             suffix: IconButton(
+              tooltip: _obscured ? 'Show' : 'Hide',
               icon: Icon(
                 _obscured ? Icons.visibility : Icons.visibility_off,
                 semanticLabel: _obscured ? 'Show password' : 'Hide password',
@@ -180,20 +182,20 @@ class _KuchniaSettingsSectionState extends State<KuchniaSettingsSection> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            IconButton.filled(
+            FilledButton(
               onPressed: _save,
-              icon: const Icon(Icons.check, semanticLabel: 'Save login'),
+              child: const Icon(Icons.check, semanticLabel: 'Save login'),
             ),
             // Browser builds show the button greyed out: the panel blocks
             // browser requests, and the disabled state is the cue.
-            IconButton.outlined(
+            OutlinedButton(
               onPressed: canFetch && !_busy ? _fetch : null,
-              icon: _busy
+              child: _busy
                   ? const WaitWatch(
                       operation: 'kuchnia.sync',
                       child: SizedBox.square(
                         dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                        child: CircularProgressIndicator(),
                       ),
                     )
                   : const Icon(

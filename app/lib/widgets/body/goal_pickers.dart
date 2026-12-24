@@ -5,8 +5,8 @@
 /// option is its semantic label.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_energy.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart' show whole;
 import 'package:diet_guard_app/widgets/body/goal_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,26 +70,19 @@ class _OptionButton extends StatelessWidget {
     final tint = why != null
         ? scheme.outline
         : selected
-        ? scheme.primary
+        ? scheme.onPrimary
         : scheme.onSurfaceVariant;
     return Semantics(
       button: true,
       enabled: why == null,
       selected: selected,
       label: why == null ? option.spoken : '${option.spoken}: $why',
-      child: InkWell(
-        onTap: why == null ? onTap : null,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        child: Container(
-          width: 72,
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            border: Border.all(
-              color: selected ? scheme.primary : scheme.outline,
-            ),
-            color: selected ? scheme.primary.withValues(alpha: 0.16) : null,
-          ),
+      child: ChoiceChip(
+        selected: selected,
+        showCheckmark: false,
+        onSelected: why == null ? (_) => onTap() : null,
+        label: SizedBox(
+          width: 56,
           child: ExcludeSemantics(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -102,10 +95,8 @@ class _OptionButton extends StatelessWidget {
                     option.caption!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: tint),
                   ),
-                if (selected)
-                  Icon(Icons.check, size: 14, color: scheme.primary),
+                if (selected) Icon(Icons.check, size: 14, color: tint),
               ],
             ),
           ),

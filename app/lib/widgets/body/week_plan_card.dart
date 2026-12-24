@@ -4,11 +4,11 @@
 /// day overrides it (a planned feast on Saturday too).
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_energy.dart';
 import 'package:diet_guard_app/services/week_plan.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';

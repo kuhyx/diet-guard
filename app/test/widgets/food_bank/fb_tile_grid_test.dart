@@ -1,5 +1,5 @@
 import 'package:diet_guard_app/models/food_bank_record.dart';
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/widgets/food_bank/fb_tile_grid.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,7 +39,7 @@ void main() {
     const name = 'Vegetable stir fry with tofu';
     await tester.pumpWidget(
       MaterialApp(
-        theme: buildAppTheme(),
+        theme: buildDarkTheme(),
         home: Scaffold(
           body: FbTileGrid(
             records: [

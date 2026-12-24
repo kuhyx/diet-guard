@@ -7,9 +7,9 @@
 /// fitted on the selected range only.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_trend.dart';
 import 'package:diet_guard_app/ui/cues.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/weight_chart_projection.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';

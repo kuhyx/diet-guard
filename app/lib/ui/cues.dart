@@ -7,7 +7,7 @@ library;
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,11 +32,18 @@ enum CueKind {
   /// Default glyph for this kind.
   final IconData icon;
 
+  /// The shared pill's tone for this kind.
+  AppPillTone get tone => switch (this) {
+    CueKind.ok => AppPillTone.success,
+    CueKind.info => AppPillTone.neutral,
+    CueKind.warn => AppPillTone.warning,
+    CueKind.error => AppPillTone.danger,
+  };
+
   /// Tint for this kind from the active theme.
   Color tint(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final status =
-        Theme.of(context).extension<AppStatusColors>() ?? AppStatusColors.dark;
+    final status = context.statusColors;
     return switch (this) {
       CueKind.ok => status.success,
       CueKind.info => scheme.onSurfaceVariant,
@@ -112,7 +119,6 @@ class _StatusCueState extends State<StatusCue>
 
   @override
   Widget build(BuildContext context) {
-    final tint = widget.kind.tint(context);
     return Semantics(
       liveRegion: true,
       label: widget.semanticLabel,
@@ -123,20 +129,10 @@ class _StatusCueState extends State<StatusCue>
             offset: Offset(math.sin(_shake.value * 6 * math.pi) * 8, 0),
             child: child,
           ),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: tint.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              border: Border.all(color: tint),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.sm),
-              child: _GlyphCount(
-                widget.icon ?? widget.kind.icon,
-                tint,
-                widget.count,
-              ),
-            ),
+          child: AppPill(
+            widget.count == null ? '' : '${widget.count}',
+            icon: widget.icon ?? widget.kind.icon,
+            tone: widget.kind.tone,
           ),
         ),
       ),
@@ -156,21 +152,32 @@ void showCueSnack(
   VoidCallback? onUndo,
 }) {
   final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
-  final tint = kind.tint(context);
+  // The snack bar's surface is the inverse of the page's, where the kind's own
+  // tint is unreadable: draw as the shared set's `showMark` does.
+  final error = kind == CueKind.error;
+  final status = context.statusColors;
+  final foreground = error
+      ? status.onStatus
+      : Theme.of(context).colorScheme.onInverseSurface;
   messenger.showSnackBar(
     SnackBar(
+      backgroundColor: error ? status.danger : null,
       content: Semantics(
         liveRegion: true,
         label: semanticLabel,
         child: Row(
           children: [
             ExcludeSemantics(
-              child: _GlyphCount(icon ?? kind.icon, tint, count),
+              child: _GlyphCount(icon ?? kind.icon, foreground, count),
             ),
             const Spacer(),
             if (onUndo != null)
-              IconButton(
-                icon: const Icon(Icons.undo, semanticLabel: 'Undo'),
+              TextButton(
+                child: Icon(
+                  Icons.undo,
+                  color: foreground,
+                  semanticLabel: 'Undo',
+                ),
                 onPressed: () {
                   messenger.hideCurrentSnackBar();
                   onUndo();

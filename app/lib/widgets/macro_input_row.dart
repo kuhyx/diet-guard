@@ -3,11 +3,11 @@
 /// directly and scaled to the amount actually eaten.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/nutrition.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/icon_field.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Text controllers for one macro-entry row, owned by the calling screen so

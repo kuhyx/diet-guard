@@ -2,7 +2,8 @@
 /// is recognised by its glyph instead of a "P"/"C"/"F"/"kcal" word.
 ///
 /// Protein is a green circle, carbs an amber triangle, fat a blue square;
-/// colour never carries the meaning alone (shape does too).
+/// colour never carries the meaning alone (shape does too). The four tints are
+/// mid tones: each keeps 3:1 against both the light and the dark surfaces.
 library;
 
 import 'package:material_ui/material_ui.dart';
@@ -10,30 +11,31 @@ import 'package:material_ui/material_ui.dart';
 /// One nutrition field and its non-text identity.
 enum MacroKind {
   /// Reference weight the typed macros are stated for.
-  perGrams(Icons.scale, Color(0xFFAAA09A), 'per (g)', 'per'),
+  perGrams(Icons.scale, null, 'per (g)', 'per'),
 
   /// Energy.
-  kcal(Icons.bolt, Color(0xFFE08A3C), 'kcal', 'kcal'),
+  kcal(Icons.bolt, Color(0xFFBF7532), 'kcal', 'kcal'),
 
   /// Protein.
-  protein(Icons.circle, Color(0xFF8A9A3C), 'protein g', 'P'),
+  protein(Icons.circle, Color(0xFF808F37), 'protein g', 'P'),
 
   /// Carbohydrate.
-  carbs(Icons.change_history, Color(0xFFE0A63C), 'carbs g', 'C'),
+  carbs(Icons.change_history, Color(0xFFAD7F2C), 'carbs g', 'C'),
 
   /// Fat.
-  fat(Icons.square, Color(0xFF6C9BD1), 'fat g', 'F'),
+  fat(Icons.square, Color(0xFF608ABB), 'fat g', 'F'),
 
   /// Portion weight actually eaten.
-  eaten(Icons.rice_bowl, Color(0xFFAAA09A), 'eaten (g)', 'eaten');
+  eaten(Icons.rice_bowl, null, 'eaten (g)', 'eaten');
 
   const MacroKind(this.icon, this.color, this._long, this._short);
 
   /// Painted glyph.
   final IconData icon;
 
-  /// Glyph tint.
-  final Color color;
+  /// Glyph tint; null (the two weights, which are not nutrients) follows the
+  /// theme's icon colour, so it reads in light and dark.
+  final Color? color;
 
   final String _long;
   final String _short;

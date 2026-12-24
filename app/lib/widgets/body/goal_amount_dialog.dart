@@ -3,9 +3,9 @@
 /// itself, and any typed amount. Returns the edited [Goal].
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_energy.dart';
 import 'package:diet_guard_app/ui/cues.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -143,13 +143,13 @@ class _AmountDialogState extends State<AmountDialog> {
         ],
       ),
       actions: [
-        IconButton(
+        TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.close, semanticLabel: 'Cancel'),
+          child: const Icon(Icons.close, semanticLabel: 'Cancel'),
         ),
-        IconButton.filled(
+        FilledButton(
           onPressed: _submit,
-          icon: const Icon(Icons.check, semanticLabel: 'OK'),
+          child: const Icon(Icons.check, semanticLabel: 'OK'),
         ),
       ],
     );

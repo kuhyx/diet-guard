@@ -16,8 +16,8 @@ import 'package:diet_guard_app/services/google_sign_in_backend.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/cues.dart';
+import 'package:diet_guard_app/ui/layout.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/backend_settings_section.dart';
 import 'package:diet_guard_app/widgets/data_backup_row.dart';
 import 'package:diet_guard_app/widgets/log_sound_tile.dart';
@@ -196,9 +196,9 @@ class _SettingsScreenState extends State<SettingsScreen>
                 const SizedBox(height: 8),
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: IconButton.outlined(
+                  child: OutlinedButton(
                     onPressed: _requestBatteryExemption,
-                    icon: const Icon(
+                    child: const Icon(
                       Icons.battery_alert,
                       semanticLabel: 'Disable battery optimization',
                     ),

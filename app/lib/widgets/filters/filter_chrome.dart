@@ -19,6 +19,7 @@ class FilterSheetHeader extends StatelessWidget {
     child: Align(
       alignment: Alignment.centerRight,
       child: IconButton(
+        tooltip: 'Clear',
         icon: const Icon(Icons.filter_list_off, semanticLabel: 'Clear all'),
         onPressed: onClear,
       ),
@@ -39,7 +40,7 @@ class FilterApplyBar extends StatelessWidget {
     padding: const EdgeInsets.all(16),
     child: SizedBox(
       width: double.infinity,
-      child: ElevatedButton(
+      child: FilledButton(
         onPressed: onApply,
         child: const Icon(Icons.check, semanticLabel: 'Apply'),
       ),
@@ -102,7 +103,7 @@ class SortChoiceRow<T> extends StatelessWidget {
                   label: Icon(
                     o.icon,
                     size: 18,
-                    color: o.color,
+                    color: selected == o.value ? null : o.color,
                     semanticLabel: o.semanticLabel,
                   ),
                   selected: selected == o.value,
@@ -112,6 +113,7 @@ class SortChoiceRow<T> extends StatelessWidget {
           ),
         ),
         IconButton(
+          tooltip: ascending ? 'Ascending' : 'Descending',
           icon: Icon(
             ascending ? Icons.arrow_upward : Icons.arrow_downward,
             semanticLabel: ascending ? 'Ascending' : 'Descending',

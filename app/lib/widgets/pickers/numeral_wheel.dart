@@ -1,7 +1,7 @@
 /// A controlled numeral wheel: the year wheel and both time wheels.
 library;
 
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/widgets/pickers/loop_wheel_delegate.dart';
 import 'package:diet_guard_app/widgets/pickers/numeral_cell.dart';
 import 'package:flutter/gestures.dart';
@@ -155,6 +155,7 @@ class _NumeralWheelState extends State<NumeralWheel> {
     final ok = _ok(value);
     final scheme = Theme.of(context).colorScheme;
     final centred = index == _centred;
+    // one-look: a tap on a wheel's number scrolls the wheel to it.
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: ok ? () => _goTo(index) : null,

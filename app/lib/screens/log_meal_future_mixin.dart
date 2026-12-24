@@ -89,6 +89,7 @@ mixin LogMealFutureMixin<T extends StatefulWidget> on State<T> {
     final gold = Theme.of(context).colorScheme.primary;
     return [
       IconButton(
+        tooltip: date == null ? 'Schedule' : 'Reschedule',
         // Not Icons.calendar_month: the bar's own "Calendar" nav button uses
         // that, and two on screen make `find.byIcon` ambiguous.
         icon: Stack(
@@ -119,6 +120,7 @@ mixin LogMealFutureMixin<T extends StatefulWidget> on State<T> {
       ),
       if (date != null)
         IconButton(
+          tooltip: 'Today',
           icon: const Icon(Icons.close, semanticLabel: 'Back to today'),
           onPressed: resetFutureLog,
         ),

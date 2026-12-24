@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart'
     show AppErrors, AppErrorsConfig, AppErrorsRouteObserver, installAppErrors;
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/background_tasks.dart';
@@ -28,7 +29,6 @@ import 'package:diet_guard_app/services/notification_service.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
 import 'package:diet_guard_app/site/sample_data.dart';
 import 'package:diet_guard_app/site_app.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
@@ -121,7 +121,8 @@ class DietGuardApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Diet Guard',
-      theme: buildAppTheme(),
+      theme: buildLightTheme(),
+      darkTheme: buildDarkTheme(),
       navigatorObservers: [
         if (errors case final errors?) AppErrorsRouteObserver(errors),
       ],

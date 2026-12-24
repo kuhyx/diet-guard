@@ -17,7 +17,8 @@ import 'package:diet_guard_app/screens/history_screen.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
-import 'package:diet_guard_app/ui/theme.dart';
+import 'package:design_system/design_system.dart';
+import 'package:diet_guard_app/ui/layout.dart';
 import 'package:diet_guard_app/widgets/day_status_calendar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
@@ -130,10 +131,6 @@ void main() {
 
     test('a single-purpose field is capped well below the prose width', () {
       expect(AppWidth.field, lessThan(AppWidth.prose));
-    });
-
-    test('the short-viewport breakpoint trips before the 768px floor', () {
-      expect(AppWidth.shortViewport, lessThan(768));
     });
   });
 

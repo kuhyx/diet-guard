@@ -1,10 +1,10 @@
 /// Birth date, height and sex -- the synced profile the formulas need.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/local_time.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/ui/cues.dart';
-import 'package:diet_guard_app/ui/theme.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:diet_guard_app/widgets/pickers/pickers.dart';
 import 'package:flutter/services.dart';
@@ -143,9 +143,9 @@ class _ProfileCardState extends State<ProfileCard> {
         Row(
           children: [
             if (status != null) Expanded(child: status) else const Spacer(),
-            IconButton.filled(
+            FilledButton(
               onPressed: _save,
-              icon: const Icon(Icons.check, semanticLabel: 'Save profile'),
+              child: const Icon(Icons.check, semanticLabel: 'Save profile'),
             ),
           ],
         ),
