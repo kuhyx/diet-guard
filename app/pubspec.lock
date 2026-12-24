@@ -525,7 +525,7 @@ packages:
     description:
       path: fuzzy_search
       ref: "fuzzy_search-v0.1.0"
-      resolved-ref: "5ec5c47b6330b6725b0fdb2ad05bfb7a49d6aaec"
+      resolved-ref: "203562f9c9dcb4cd95a28d2647ab1b79d714b4e5"
       url: "https://github.com/kuhyx/utils"
     source: git
     version: "0.1.0"
