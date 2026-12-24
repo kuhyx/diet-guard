@@ -1,19 +1,17 @@
 #!/bin/bash
 # ============================================================================
-# ci_mirror.sh — run the exact CI gates locally before a push can leave.
+# ci_mirror.sh — the full gates, run before a push.
 #
 # Why: the installed pre-commit hook only checks *staged* files, and the local
-# dev environment already has every dependency installed. CI does neither — it
-# runs `pre-commit run --all-files` and installs a fresh environment from
-# requirements.txt. That gap is why green-locally repos went red in CI
-# (missing runtime deps, --all-files lint debt, order-dependent test flakes).
+# dev environment already has every dependency installed. A full run uses
+# `pre-commit run --all-files` and a fresh environment from requirements.txt,
+# which catches missing runtime deps, lint debt and order-dependent flakes.
 #
-# This script reproduces both CI workflows on the developer machine:
-#   1. a venv built ONLY from requirements.txt (mirrors the Tests workflow's
-#      `pip install -r requirements.txt`), rebuilt only when requirements.txt
+# The stages:
+#   1. a venv built ONLY from requirements.txt, rebuilt only when requirements.txt
 #      changes (hash-gated so day-to-day pushes stay fast);
-#   2. `pre-commit run --all-files` (mirrors the pre-commit workflow);
-#   3. `python -m pytest` inside that clean venv (mirrors Tests);
+#   2. `pre-commit run --all-files`;
+#   3. `python -m pytest` inside that clean venv;
 #   4. `flutter analyze` + `flutter test` for the companion app in app/.
 #
 # The app is gated here rather than only by pre-commit because pre-commit has
@@ -21,7 +19,7 @@
 # anything automatic, and a red app/ could be pushed with a green gate.
 #
 # Runs on demand (`scripts/check_gate_stamp.sh full`, pre-commit's manual
-# stage) and in CI. It left the pre-push path on 2026-09-20: 10+ minutes
+# stage); scripts/nightly.sh uses its stages too. It left the pre-push path on 2026-09-20: 10+ minutes
 # per push under the resource cap, for work finish_auto.sh had just done.
 # ============================================================================
 
@@ -44,7 +42,7 @@ log() { printf 'ci-mirror: %s\n' "$1" >&2; }
 
 fail() {
     log "FAILED — $1"
-    log "CI would be red. Fix the above before pushing."
+    log "Fix the above before pushing."
     exit 1
 }
 
@@ -68,7 +66,7 @@ ensure_venv() {
         return
     fi
 
-    log "requirements.txt changed — rebuilding clean venv (mirrors CI install)"
+    log "requirements.txt changed — rebuilding clean venv"
     rm -rf "$VENV_DIR"
     python3 -m venv "$VENV_DIR"
     "$VENV_DIR/bin/python" -m pip install --quiet --upgrade pip \
@@ -80,17 +78,17 @@ ensure_venv() {
 }
 
 run_precommit_all_files() {
-    log "pre-commit run --all-files (mirrors the pre-commit workflow)"
+    log "pre-commit run --all-files"
     pre-commit run --all-files || fail "pre-commit --all-files"
 }
 
 run_pytest_clean_venv() {
-    log "pytest in the clean venv (mirrors the Tests workflow)"
+    log "pytest in the clean venv"
     # Under xvfb-run, exactly as python-tests.yml does. The gate's real-Tk
     # tests walk a focus ring via tk_focusNext, which consults mapped-ness
     # and real focus: on a developer's live display the window never takes
     # focus and the ring collapses to one widget, so TestRealFocusRing fails
-    # here while passing in CI. Mirroring the workflow's display is the whole
+    # here. Mirroring the workflow's display is the whole
     # point of this script -- without it the mirror reports red on a green
     # tree, which is worse than not mirroring at all.
     if ! command -v xvfb-run >/dev/null 2>&1; then
@@ -181,7 +179,7 @@ run_flutter_test_shard() {
     ((status == 0)) || fail "flutter test shard $index/$total"
 }
 
-# No phase argument (or pytest options) runs everything, exactly as CI does.
+# No phase argument (or pytest options) runs everything, as the nightly run does.
 main() {
     require_file
     case "${1:-all}" in

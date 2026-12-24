@@ -23,6 +23,7 @@ show adherence, streaks, a YTD tally and weekly/monthly averages, all derived fr
 - claude send check: `bash scripts/verify_claude_send.sh` (~4 s; live RTDB, times the "Ask Claude" spinner from tap to request stored, must be under 1 s; `perf.slow claude.estimate`)
 - build-time: `flutter build apk --release --target-platform android-x64` ~29 s warm Gradle cache, ~46 s with a cold `.dart_tool` (was 34/~50 s); the Gradle cache itself being cold costs 80-190 s on a loaded box and only a warm `~/.gradle/caches` fixes that. `android/build.gradle.kts` disables every `lintVital*` task (23 uncacheable analyses per release build). `~/.gradle/gradle.properties` (daemon=false, -Xmx5120m) outranks the project's `android/gradle.properties`, so jvmargs there are inert.
 - test: `python -m pytest -n auto -p no:sugar -q` (python, 100% branch bar from pyproject) then `cd app && flutter test --reporter=compact` (161 files, 50 s: `app/dart_test.yaml` asks the build shim for one compile, which then runs 4 parts side by side; without it 87 s and 4x the CPU. A test must await the writes its screen starts. Shards in ci_mirror.sh keep 2 for the 2 GiB cap)
+- nightly: `scripts/nightly.sh`
 - test-changed: `scripts/test_changed.sh` (maps py and app/ dart changes to their tests, no coverage)
 - lint: n/a: dropped (kuhy, 2026-11-27)
 - coverage: n/a: dropped (kuhy, 2026-11-27)
@@ -96,7 +97,7 @@ install -e`, so the clone must persist for `git pull` to reach the running servi
 `app/` builds for **Android** and **web** only. There is no `app/linux/` — Flutter's GTK embedder
 manages ~20fps at 3840x2160 where the same Dart in Chrome sustains ~144fps
 (`~/src/todo/docs/DOCS-desktop-performance-findings.md`). The desktop app is the web build served by
-`bin/diet_guard_desktop.dart` in a Chrome `--app` window. `--no-browser` binds, fetches `/` and exits in ~1 s (a timed or CI check); add `--serve` to keep serving headlessly for 30 s (`--serve-seconds N`, `0` = until killed; an endless serve held a build slot past 60 s).
+`bin/diet_guard_desktop.dart` in a Chrome `--app` window. `--no-browser` binds, fetches `/` and exits in ~1 s (a timed check); add `--serve` to keep serving headlessly for 30 s (`--serve-seconds N`, `0` = until killed; an endless serve held a build slot past 60 s).
 
 Enforced by `app/test/repo_invariants_test.dart`: no `app/linux/`, `dart:io` only in `*_io.dart`
 seams and `lib/desktop/`, port 8732 and the `diet-guard-desktop` Chrome profile pinned (IndexedDB is
@@ -166,7 +167,7 @@ only); the CLI, gate and phone show both.
 - Don't re-add a Linux embedder target, and don't change the wrapper's port or
   Chrome profile path.
 - Don't exceed **250 lines** in any file. Enforced by the `file-length`
-  pre-commit hook and `.github/workflows/file-length.yml`; the cap and its
+  pre-commit hook; the cap and its
   exemptions live in `~/src/utils/file_length/config.py`.
 
 ## Flutter/Dart AI rules
