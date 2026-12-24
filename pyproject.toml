@@ -34,7 +34,7 @@ mcp = ["mcp==2.4.1"]
 # apply_dep_pins.py (the no-limit runner's bump) could not rewrite it -- the
 # bump commit then failed its own hook and every other bump was dropped.
 dev = [
-    "hypothesis==6.177.4",
+    "hypothesis==6.178.0",
 ]
 
 # Without this, setuptools' flat-layout auto-discovery treats the Flutter
