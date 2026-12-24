@@ -23,8 +23,10 @@ close that restores VT switching.
 
 ``--vt-switch`` is the third cause (2026-12-23, 32.7 s): the night lockdown moved
 the PC to tty1 and X stood still until the graphics driver had switched. It
-stops the private X server for 3 s twice. With a terminal switch the freeze is
-only logged (gatelock 0.18.2); without one it is still reported.
+stops the private X server for 3 s three times. With a terminal switch the freeze
+is only logged (gatelock 0.18.2); without one it is reported, with the call the
+Tk thread stood in; when the PC itself stood still that long (a made-up pressure
+file), it is a ``pc.overload`` and not the gate's (gatelock 0.18.3).
 
 ``--no-xlib`` hides python-xlib and ``--no-vt-guard`` skips the worker: each
 reproduces its stall. Exit 0 only when the longest gap is under 1 s (the flags
@@ -34,6 +36,7 @@ are expected to fail). Refuses ":0".
 from __future__ import annotations
 
 import argparse
+import json
 import os
 from pathlib import Path
 import signal
@@ -74,7 +77,7 @@ def _sandbox_gate() -> None:
 
 
 def _vt_switch(tmp: Path) -> bool:
-    """Freeze X with and without a terminal switch; only the second is reported."""
+    """Freeze X three times: a terminal switch, the gate's own stall, the PC's."""
     os.environ["XDG_STATE_HOME"] = str(tmp)
     from gatelock import error_report
 
@@ -85,39 +88,57 @@ def _vt_switch(tmp: Path) -> bool:
     active = tmp / "active"
     active.write_text("tty7\n", encoding="ascii")
     error_report.ACTIVE_VT = active
+    group = tmp / "group"
+    group.mkdir()
+
+    def pressure(seconds: float) -> None:
+        for name in ("cpu", "memory", "io"):
+            total = round(seconds * 1e6) if name == "memory" else 0
+            (group / f"{name}.pressure").write_text(
+                f"full avg10=0 avg60=0 avg300=0 total={total}\n", encoding="ascii"
+            )
+
+    pressure(0)
+    error_report._groups = lambda: [group]
     spool = tmp / "app-errors-spool" / f"{_errors.APP}.jsonl"
     display = os.environ["DISPLAY"].partition(":")[2].partition(".")[0]
     server = int(Path(f"/tmp/.X{display}-lock").read_text(encoding="ascii"))
     _errors.install()
     gate = MealGate(demo_mode=False)
-    reports: list[int] = []
+    reports: list[list[dict[str, object]]] = []
 
-    def freeze(terminal: str) -> None:
+    def freeze(terminal: str, stalled: float = 0) -> None:
         os.kill(server, signal.SIGSTOP)
         try:
             time.sleep(FREEZE_S)
             active.write_text(f"{terminal}\n", encoding="ascii")
+            pressure(stalled)
         finally:
             os.kill(server, signal.SIGCONT)
         time.sleep(2)
         lines = spool.read_text(encoding="utf-8") if spool.exists() else ""
-        reports.append(lines.count('"operation": "tk.mainloop"'))
+        reports.append([json.loads(line) for line in lines.splitlines()])
 
-    def both() -> None:
+    def all_three() -> None:
         time.sleep(2)
         freeze("tty1")
         freeze("tty1")
+        freeze("tty1", stalled=FREEZE_S)
 
-    worker = threading.Thread(target=both)
+    worker = threading.Thread(target=all_three)
     gate.root.after(0, worker.start)
     gate.root.after(500, lambda: _close_after(gate, worker))
     gate.run()
-    switched, plain = reports
-    ok = (switched, plain) == (0, 1)
+    kinds = [[report["kind"] for report in seen] for seen in reports]
+    ok = kinds == [[], ["perf.slow"], ["perf.slow", "pc.overload"]]
+    stack = reports[1][0].get("stack") if reports[1] else None
     sys.stdout.write(
-        f"freeze_s={FREEZE_S} reports_after_vt_switch={switched} "
-        f"reports_after_plain_freeze={plain} ok={ok}\n"
+        f"freeze_s={FREEZE_S} reports after a VT switch, a freeze, the PC's freeze:"
+        f" {kinds} ok={ok}\nthe freeze stood at {stack}\n"
     )
+    if len(reports[2]) > 1:
+        sys.stdout.write(f"the PC's: {reports[2][1]['error']}\n")
+    ok = ok and bool(stack)
     return ok
 
 
@@ -188,6 +209,8 @@ def main() -> int:
         return 2
     tmp = Path(tempfile.mkdtemp(prefix="diet-guard-grab-"))
     os.environ["HOME"] = str(tmp)
+    # Its own claims: with the PC's, it waits behind a real lock that is open.
+    os.environ["GATELOCK_RUNTIME_DIR"] = str(tmp / "gatelock")
     fake = tmp / "bin"
     fake.mkdir()
     (fake / "setxkbmap").write_text("#!/bin/sh\nsleep 1.5\n", encoding="utf-8")
