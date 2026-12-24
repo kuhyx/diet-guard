@@ -28,6 +28,7 @@ class GoalMark extends StatelessWidget {
     key: key,
     child: Row(
       mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.sm,
       children: [Icon(icon), if (caption != null) Text(caption)],
     ),
   );

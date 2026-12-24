@@ -141,6 +141,7 @@ class _GoalCardState extends State<GoalCard> {
                 (c, g) => pickAmount(c, g, tdee: tdee),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
+                  spacing: AppSpacing.sm,
                   children: [
                     if (_goal.auto) const Icon(Icons.auto_mode, size: 18),
                     Text(amount),
