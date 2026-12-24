@@ -67,18 +67,22 @@ def _display_name(record: BankRecord, key: str) -> str:
 def search_foods(
     query: str,
     limit: int = DEFAULT_SUGGESTIONS,
+    *,
+    closest: bool = True,
 ) -> list[tuple[str, Nutrition]]:
     """Return banked foods matching ``query``, best match first.
 
     An empty query returns the most-logged foods (the expandable full list).
     A non-empty query keeps substring and close-typo matches, ranked by match
-    quality then by use count.  Searches curated entries (added by hand on
+    quality then by use count.  With no match, the closest food stays, so that no
+    search is ever empty.  Searches curated entries (added by hand on
     either device, see :mod:`diet_guard._foodbank_manual`) as well as logged
     ones; a logged record wins on a name collision.
 
     Args:
         query: Free-text the user has typed so far.
         limit: Maximum number of suggestions to return.
+        closest: Whether to keep the closest food when none matches.
 
     Returns:
         ``(display_name, Nutrition)`` pairs, ranked, at most ``limit`` long.
@@ -91,15 +95,16 @@ def search_foods(
     scored: list[tuple[float, float, str, Nutrition]] = []
     for key, record in bank.items():
         score = match_score(normalized, key)
-        if score < _FUZZY_THRESHOLD:
-            continue
         count = as_float(record.get("count"))
         scored.append(
             (score, count, _display_name(record, key), _record_to_nutrition(record)),
         )
     # Sort by score then frequency, both descending.
     scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
-    return [(name, nutrition) for _, _, name, nutrition in scored[:limit]]
+    matches = [hit for hit in scored if hit[0] >= _FUZZY_THRESHOLD]
+    if not matches and closest:
+        matches = scored[:1]
+    return [(name, nutrition) for _, _, name, nutrition in matches[:limit]]
 
 
 def _ranked_all(

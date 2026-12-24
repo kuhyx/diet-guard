@@ -134,6 +134,18 @@ class TestSuggestFoods:
         assert names[0] == "apple pie"
         assert "apple" in names
 
+    def test_no_match_offers_the_closest(self) -> None:
+        """No search is ever empty: a banked food, or a staple with an empty bank."""
+        assert len(suggest_foods("xqzw")) == 1
+        remember_food("bigos", Nutrition(300, 3, 50, 12, 120, "manual"))
+        assert [name for name, _ in suggest_foods("xqzw")] == ["bigos"]
+
+    def test_a_matching_staple_beats_the_closest_banked_food(self) -> None:
+        """An unrelated banked food never goes before a staple that matches."""
+        remember_food("bigos", Nutrition(300, 3, 50, 12, 120, "manual"))
+        assert "bigos" not in [name for name, _ in suggest_foods("bananna")]
+        assert suggest_foods("bananna")[0][0] == "banana"
+
     def test_staple_not_duplicated(self) -> None:
         """A staple already banked under the same name is not duplicated."""
         remember_food("apple", Nutrition(95, 0, 25, 0, 182, "manual"))

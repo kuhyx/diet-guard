@@ -77,7 +77,7 @@ class _MealLockDemoState extends State<MealLockDemo> {
       setState(() => _suggestions = const []);
       return;
     }
-    final banked = await FoodBankService.instance.search(query);
+    final banked = await FoodBankService.instance.search(query, closest: false);
     if (!mounted || query != _desc.text) return;
     final names = {for (final s in banked) s.name.toLowerCase()};
     setState(

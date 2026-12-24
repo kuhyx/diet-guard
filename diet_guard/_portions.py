@@ -145,6 +145,8 @@ def staple_nutrition(description: str) -> Nutrition | None:
 def suggest_staples(
     query: str,
     limit: int = 6,
+    *,
+    closest: bool = False,
 ) -> list[tuple[str, Nutrition]]:
     """Return staples whose name matches ``query``, best match first.
 
@@ -155,6 +157,7 @@ def suggest_staples(
     Args:
         query: Free-text the user has typed so far.
         limit: Maximum number of suggestions to return.
+        closest: Whether to keep the closest staple when none matches.
 
     Returns:
         ``(name, per-100 g Nutrition)`` pairs, ranked, at most ``limit`` long.
@@ -162,10 +165,11 @@ def suggest_staples(
     key = query.strip().casefold()
     if not key:
         return []
-    scored: list[tuple[float, Staple]] = []
-    for staple in _STAPLES:
-        score = match_score(key, staple.name)
-        if score >= _MATCH_THRESHOLD:
-            scored.append((score, staple))
+    scored = [(match_score(key, staple.name), staple) for staple in _STAPLES]
     scored.sort(key=lambda item: item[0], reverse=True)
-    return [(staple.name, _staple_to_nutrition(staple)) for _, staple in scored[:limit]]
+    matches = [hit for hit in scored if hit[0] >= _MATCH_THRESHOLD]
+    if not matches and closest:
+        matches = scored[:1]
+    return [
+        (staple.name, _staple_to_nutrition(staple)) for _, staple in matches[:limit]
+    ]

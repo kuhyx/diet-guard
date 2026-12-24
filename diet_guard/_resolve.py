@@ -139,7 +139,8 @@ def suggest_foods(
     The user's own logged foods rank first (they are the most likely repeats);
     built-in staples fill any remaining slots so common whole foods surface even
     before they have ever been logged.  A staple already covered by a banked
-    name is not duplicated.
+    name is not duplicated.  With no match at all, the closest banked food (or
+    staple) is offered: no search is ever empty.
 
     Args:
         query: Free-text the user has typed so far.
@@ -148,9 +149,13 @@ def suggest_foods(
     Returns:
         ``(display_name, Nutrition)`` pairs, ranked, at most ``limit`` long.
     """
-    results = list(search_foods(query, limit))
+    results = list(search_foods(query, limit, closest=False))
     seen = {name.casefold() for name, _ in results}
     for name, nutrition in suggest_staples(query, limit):
         if name.casefold() not in seen:
             results.append((name, nutrition))
-    return results[:limit]
+    return (
+        results[:limit]
+        or search_foods(query, limit)
+        or suggest_staples(query, limit, closest=True)
+    )

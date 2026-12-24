@@ -520,6 +520,15 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  fuzzy_search:
+    dependency: "direct main"
+    description:
+      path: fuzzy_search
+      ref: "fuzzy_search-v0.1.0"
+      resolved-ref: "5ec5c47b6330b6725b0fdb2ad05bfb7a49d6aaec"
+      url: "https://github.com/kuhyx/utils"
+    source: git
+    version: "0.1.0"
   github_device_auth:
     dependency: "direct main"
     description:

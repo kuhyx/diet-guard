@@ -103,10 +103,12 @@ class TestSearch:
         names = [name for name, _ in search_foods("chiken")]
         assert "chicken" in names
 
-    def test_below_threshold_filtered(self) -> None:
-        """A wildly different query returns nothing."""
+    def test_no_match_gives_the_closest(self) -> None:
+        """A wildly different query still gives one food, unless told not to."""
         remember_food("chicken", _NUT)
-        assert search_foods("xylophone") == []
+        remember_food("xylitol gum", _NUT)
+        assert [name for name, _ in search_foods("xylophone")] == ["xylitol gum"]
+        assert search_foods("xylophone", closest=False) == []
 
     def test_display_name_falls_back_to_key(self) -> None:
         """A record with no usable desc displays under its key."""

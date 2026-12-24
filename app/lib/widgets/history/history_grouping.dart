@@ -7,6 +7,7 @@ library;
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/services/day_status_service.dart';
 import 'package:diet_guard_app/widgets/history/history_filter.dart';
+import 'package:fuzzy_search/fuzzy_search.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One row in the flattened history list: either a [DayHeader] or an
@@ -68,10 +69,6 @@ List<FoodEntry> applyHistoryFilter(
 }) {
   var result = [...entries];
 
-  if (filter.nameQuery.isNotEmpty) {
-    final q = filter.nameQuery.toLowerCase();
-    result = result.where((e) => e.desc.toLowerCase().contains(q)).toList();
-  }
   if (filter.dateRange != null) {
     final start = filter.dateRange!.start;
     final end = filter.dateRange!.end.add(const Duration(days: 1));
@@ -107,6 +104,8 @@ List<FoodEntry> applyHistoryFilter(
   if (filter.source != null) {
     result = result.where((e) => e.source == filter.source).toList();
   }
+  // Last, so that a name never empties the list: the closest one stays.
+  result = fuzzyFilter(filter.nameQuery, result, (e) => [e.desc]);
 
   result.sort((a, b) {
     int cmp;

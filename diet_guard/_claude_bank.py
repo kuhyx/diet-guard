@@ -43,7 +43,7 @@ def bank_rows(text: str | None) -> list[str]:
     queries += [part for part in _PARTS.split(text or "") if part.strip()]
     rows: dict[str, str] = {}
     for query in dict.fromkeys(queries):
-        for name, nutrition in search_foods(query, PER_QUERY):
+        for name, nutrition in search_foods(query, PER_QUERY, closest=False):
             rows.setdefault(name.casefold(), _row(name, nutrition))
     for name, nutrition in search_foods("", STAPLES):
         rows.setdefault(name.casefold(), _row(name, nutrition))

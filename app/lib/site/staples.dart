@@ -4,6 +4,7 @@ library;
 
 import 'package:diet_guard_app/models/food_suggestion.dart';
 import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:fuzzy_search/fuzzy_search.dart';
 
 /// name, grams of one piece, then kcal, protein, carbs and fat per 100 g.
 const List<(String, double, double, double, double, double)> _staples = [
@@ -27,22 +28,23 @@ const List<(String, double, double, double, double, double)> _staples = [
   ('rice cake', 9, 387, 8.0, 82.0, 2.8),
 ];
 
-/// Staples whose name contains [query], each as one piece.
-List<FoodSuggestion> searchStaples(String query) {
-  final needle = query.trim().toLowerCase();
-  return [
-    for (final (name, unit, kcal, protein, carbs, fat) in _staples)
-      if (name.contains(needle))
-        FoodSuggestion(
-          name: name,
-          nutrition: Nutrition(
-            kcal: kcal * unit / 100,
-            proteinG: protein * unit / 100,
-            carbsG: carbs * unit / 100,
-            fatG: fat * unit / 100,
-            grams: unit,
-            source: 'staple',
-          ),
-        ),
-  ];
-}
+/// Staples whose name matches [query], each as one piece; with no match the
+/// closest one.
+List<FoodSuggestion> searchStaples(String query) => [
+  for (final (name, unit, kcal, protein, carbs, fat) in fuzzySearch(
+    query,
+    _staples,
+    (staple) => [staple.$1],
+  ))
+    FoodSuggestion(
+      name: name,
+      nutrition: Nutrition(
+        kcal: kcal * unit / 100,
+        proteinG: protein * unit / 100,
+        carbsG: carbs * unit / 100,
+        fatG: fat * unit / 100,
+        grams: unit,
+        source: 'staple',
+      ),
+    ),
+];

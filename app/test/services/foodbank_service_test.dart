@@ -168,6 +168,20 @@ void main() {
       expect(results.first.name, 'banana');
     });
 
+    test('no search is ever empty: the closest food stays', () async {
+      final log = {
+        '2026-06-22': [
+          _entry(id: '1', time: '2026-06-22T08:00:00+02:00', desc: 'banana'),
+          _entry(id: '2', time: '2026-06-22T08:01:00+02:00', desc: 'rice'),
+        ],
+      };
+      await FoodBankService.instance.rebuildAndPersist(log);
+      final bank = FoodBankService.instance;
+      expect((await bank.search('bnaana')).first.name, 'banana');
+      expect(await bank.search('xqzw'), hasLength(1));
+      expect(await bank.search('xqzw', closest: false), isEmpty);
+    });
+
     test('empty query returns the most-logged foods first', () async {
       final log = {
         '2026-06-22': [

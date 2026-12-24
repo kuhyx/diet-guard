@@ -59,6 +59,20 @@ void main() {
       ]); // only 'Banana' contains 'an'
     });
 
+    test('nameQuery forgives slips and never empties the list', () {
+      List<String> named(String name) => [
+        for (final record in applyFbFilter(
+          records,
+          FbFilter(nameQuery: name),
+          FbSortField.name,
+          ascending: true,
+        ))
+          record.desc,
+      ];
+      expect(named('bnaana'), ['Banana']);
+      expect(named('xqzw'), isNotEmpty);
+    });
+
     test('minKcal and maxKcal filter by kcal', () {
       final result = applyFbFilter(
         records,

@@ -6,6 +6,7 @@
 library;
 
 import 'package:diet_guard_app/models/food_bank_record.dart';
+import 'package:fuzzy_search/fuzzy_search.dart';
 
 /// Sort field for the food bank list.
 enum FbSortField {
@@ -97,10 +98,6 @@ List<FoodBankRecord> applyFbFilter(
   required bool ascending,
 }) {
   var result = [...entries];
-  if (filter.nameQuery.isNotEmpty) {
-    final q = filter.nameQuery.toLowerCase();
-    result = result.where((e) => e.desc.toLowerCase().contains(q)).toList();
-  }
   if (filter.minKcal != null) {
     result = result.where((e) => e.kcal >= filter.minKcal!).toList();
   }
@@ -125,6 +122,8 @@ List<FoodBankRecord> applyFbFilter(
   if (filter.maxFat != null) {
     result = result.where((e) => e.fatG <= filter.maxFat!).toList();
   }
+  // Last, so that a name never empties the list: the closest one stays.
+  result = fuzzyFilter(filter.nameQuery, result, (e) => [e.desc]);
 
   result.sort((a, b) {
     int cmp;

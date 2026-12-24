@@ -68,12 +68,14 @@ extension FoodBankManual on FoodBankService {
 
   /// Returns banked foods matching [query], best match first.
   ///
-  /// An empty query returns the most-logged foods. Mirrors
+  /// An empty query returns the most-logged foods. With no match, the closest
+  /// food stays, so that no search is empty, unless [closest] is false. Mirrors
   /// `_foodbank.search_foods`. Searches both log-derived and manually-added
   /// entries; log-derived entries win on name collision.
   Future<List<FoodSuggestion>> search(
     String query, {
     int limit = defaultSuggestions,
+    bool closest = true,
   }) async {
     final logBank = await readBank();
     final manualBank = await _readManualBank();
@@ -84,7 +86,6 @@ extension FoodBankManual on FoodBankService {
     final scored = <(double score, double count, FoodSuggestion suggestion)>[];
     for (final mapEntry in bank.entries) {
       final score = matchScore(normalized, mapEntry.key);
-      if (score < fuzzyThreshold) continue;
       final record = mapEntry.value;
       scored.add((
         score,
@@ -99,7 +100,10 @@ extension FoodBankManual on FoodBankService {
       final byScore = b.$1.compareTo(a.$1);
       return byScore != 0 ? byScore : b.$2.compareTo(a.$2);
     });
-    return scored.take(limit).map((s) => s.$3).toList();
+    return [
+      for (final (place, hit) in scored.take(limit).indexed)
+        if (hit.$1 >= fuzzyThreshold || (place == 0 && closest)) hit.$3,
+    ];
   }
 
   List<FoodSuggestion> _rankedAll(Map<String, FoodBankRecord> bank, int limit) {

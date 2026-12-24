@@ -65,6 +65,22 @@ void main() {
       expect(result.map((e) => e.id), ['b']); // 'Banana smoothie'
     });
 
+    test('nameQuery forgives slips and never empties the list', () {
+      List<String?> named(String name, {double? minKcal}) => [
+        for (final entry in applyHistoryFilter(
+          entries,
+          HistoryFilter(nameQuery: name, minKcal: minKcal),
+          HistorySortField.date,
+          ascending: false,
+        ))
+          entry.id,
+      ];
+      expect(named('bnaana'), ['b']);
+      expect(named('xqzw'), isNotEmpty);
+      // The number filters go first, and the closest of what they leave stays.
+      expect(named('bnaana', minKcal: 210), ['c']);
+    });
+
     test('minKcal and maxKcal filter by kcal range', () {
       final result = applyHistoryFilter(
         entries,
