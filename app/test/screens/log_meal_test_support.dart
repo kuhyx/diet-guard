@@ -8,12 +8,13 @@ import 'package:diet_guard_app/screens/log_meal_logged_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
-import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/kuchnia_autolog.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../tracked_store.dart';
 
 /// Pins the screen's clock to [hour]:[minute] today for this test only; the
 /// suite default (07:00, before the first slot) comes back afterwards.
@@ -30,11 +31,11 @@ void pinLogMealClock(int hour, [int minute = 0]) {
 /// Call from `setUp`; the returned function undoes it, for `tearDown`.
 Future<Future<void> Function()> isolateLogScreenState() async {
   final dir = await Directory.systemTemp.createTemp('diet_guard_due_');
-  LogStorageService.resetForTesting(store: FileDocumentStore(dir));
-  FoodBankService.resetForTesting(store: FileDocumentStore(dir));
-  AppSettingsService.resetForTesting(store: FileDocumentStore(dir));
-  BudgetHistoryService.resetForTesting(store: FileDocumentStore(dir));
-  await MealScheduleService.initForTesting(FileDocumentStore(dir));
+  LogStorageService.resetForTesting(store: TrackedFileStore(dir));
+  FoodBankService.resetForTesting(store: TrackedFileStore(dir));
+  AppSettingsService.resetForTesting(store: TrackedFileStore(dir));
+  BudgetHistoryService.resetForTesting(store: TrackedFileStore(dir));
+  await MealScheduleService.initForTesting(TrackedFileStore(dir));
   KuchniaAutoLog.instance = KuchniaAutoLog();
   return () async {
     LogStorageService.resetForTesting();
@@ -50,7 +51,7 @@ Future<Future<void> Function()> isolateLogScreenState() async {
 /// Lets real file I/O finish, then settles the frame (the screens' file
 /// stores run outside the fake-async zone).
 Future<void> settle(WidgetTester tester) async {
-  await Future<void>.delayed(const Duration(milliseconds: 200));
+  await storesQuiet();
   await tester.pumpAndSettle();
 }
 

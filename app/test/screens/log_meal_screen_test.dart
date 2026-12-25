@@ -6,7 +6,6 @@ import 'package:diet_guard_app/screens/log_meal_nav_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
-import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
@@ -15,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../label_finders.dart';
+import '../tracked_store.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
@@ -44,11 +44,11 @@ void main() {
 
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('diet_guard_screen_');
-    LogStorageService.resetForTesting(store: FileDocumentStore(tempDir));
-    FoodBankService.resetForTesting(store: FileDocumentStore(tempDir));
-    AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-    BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
-    await MealScheduleService.initForTesting(FileDocumentStore(tempDir));
+    LogStorageService.resetForTesting(store: TrackedFileStore(tempDir));
+    FoodBankService.resetForTesting(store: TrackedFileStore(tempDir));
+    AppSettingsService.resetForTesting(store: TrackedFileStore(tempDir));
+    BudgetHistoryService.resetForTesting(store: TrackedFileStore(tempDir));
+    await MealScheduleService.initForTesting(TrackedFileStore(tempDir));
   });
 
   tearDown(() async {
@@ -70,7 +70,7 @@ void main() {
   // tester.runAsync() per test, with a short real delay before each
   // pumpAndSettle() to let the in-flight I/O actually complete first.
   Future<void> settle(WidgetTester tester) async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await storesQuiet();
     await tester.pumpAndSettle();
   }
 

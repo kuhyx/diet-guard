@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/models/food_bank_record.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/screens/edit_entry_screen.dart';
@@ -10,6 +9,7 @@ import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../label_finders.dart';
+import '../tracked_store.dart';
 
 const _entry = FoodEntry(
   id: 'test-uuid',
@@ -28,8 +28,8 @@ void main() {
 
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('diet_guard_edit_test_');
-    LogStorageService.resetForTesting(store: FileDocumentStore(tempDir));
-    FoodBankService.resetForTesting(store: FileDocumentStore(tempDir));
+    LogStorageService.resetForTesting(store: TrackedFileStore(tempDir));
+    FoodBankService.resetForTesting(store: TrackedFileStore(tempDir));
   });
 
   tearDown(() async {
@@ -39,7 +39,7 @@ void main() {
   });
 
   Future<void> settle(WidgetTester tester) async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await storesQuiet();
     await tester.pumpAndSettle();
   }
 

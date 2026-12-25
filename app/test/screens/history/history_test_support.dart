@@ -9,9 +9,10 @@ library;
 import 'dart:io';
 
 import 'package:diet_guard_app/services/budget_history_service.dart';
-import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../tracked_store.dart';
 
 /// Point the log and budget-history services at a fresh temp dir per test, and
 /// tear it down afterwards. Call once at the top of a file's `main()`.
@@ -20,8 +21,8 @@ void useTempHistoryStores() {
 
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('diet_guard_history_');
-    LogStorageService.resetForTesting(store: FileDocumentStore(tempDir));
-    BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
+    LogStorageService.resetForTesting(store: TrackedFileStore(tempDir));
+    BudgetHistoryService.resetForTesting(store: TrackedFileStore(tempDir));
   });
 
   tearDown(() async {
@@ -38,6 +39,6 @@ void useTempHistoryStores() {
 /// issue. Every test therefore runs inside runAsync() with a short real delay
 /// before settling.
 Future<void> settle(WidgetTester tester) async {
-  await Future<void>.delayed(const Duration(milliseconds: 200));
+  await storesQuiet();
   await tester.pumpAndSettle();
 }

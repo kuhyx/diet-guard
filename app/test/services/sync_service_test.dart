@@ -13,6 +13,7 @@ import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/sync_device_id.dart';
 import 'package:diet_guard_app/services/sync_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -23,6 +24,7 @@ void main() {
   late Directory tempDir;
 
   setUp(() async {
+    resetSyncDeviceIdForTest();
     TestWidgetsFlutterBinding.ensureInitialized();
     installFakeSecureStorage();
     tempDir = await Directory.systemTemp.createTemp('diet_guard_sync_test_');

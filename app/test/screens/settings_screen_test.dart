@@ -20,17 +20,18 @@ import 'package:sync_settings_ui/sync_settings_ui.dart' show SyncSettingsScreen;
 import '../fake_secure_storage.dart';
 import '../label_finders.dart';
 import '../pickers/picker_test_support.dart';
+import '../tracked_store.dart';
 
 void main() {
   late Directory tempDir;
 
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('diet_guard_settings_');
-    LogStorageService.resetForTesting(store: FileDocumentStore(tempDir));
-    FoodBankService.resetForTesting(store: FileDocumentStore(tempDir));
-    AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-    BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
-    await MealScheduleService.initForTesting(FileDocumentStore(tempDir));
+    LogStorageService.resetForTesting(store: TrackedFileStore(tempDir));
+    FoodBankService.resetForTesting(store: TrackedFileStore(tempDir));
+    AppSettingsService.resetForTesting(store: TrackedFileStore(tempDir));
+    BudgetHistoryService.resetForTesting(store: TrackedFileStore(tempDir));
+    await MealScheduleService.initForTesting(TrackedFileStore(tempDir));
     SharedPreferences.setMockInitialValues({});
     installFakeSecureStorage();
   });
@@ -68,7 +69,7 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await storesQuiet();
     await tester.pumpAndSettle();
   }
 

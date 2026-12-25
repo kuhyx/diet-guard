@@ -98,6 +98,8 @@ Map<String, dynamic> _documents(String export) =>
         as Map<String, dynamic>;
 
 void main() {
+  tearDown(MealPlanService.resetForTesting);
+
   test(
     'round trip: import into an empty store reproduces the export',
     () async {

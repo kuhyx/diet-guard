@@ -22,6 +22,10 @@ void main() {
           return null;
         });
   });
+  tearDown(
+    () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, null),
+  );
 
   Widget host(Widget child, {bool reduceMotion = false}) => MaterialApp(
     theme: buildDarkTheme(),

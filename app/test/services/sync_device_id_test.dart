@@ -10,6 +10,8 @@ void main() {
     resetSyncDeviceIdForTest();
   });
 
+  tearDown(resetSyncDeviceIdForTest);
+
   group('initSyncDeviceId', () {
     test('mints and persists a uuid on first run', () async {
       final minted = await initSyncDeviceId();

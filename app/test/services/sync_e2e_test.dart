@@ -13,6 +13,7 @@ import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/export_keyring_default.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/sync_device_id.dart';
 import 'package:diet_guard_app/services/sync_e2e.dart';
 import 'package:diet_guard_app/services/sync_merge.dart';
 import 'package:diet_guard_app/services/sync_service.dart';
@@ -31,6 +32,7 @@ void main() {
   late Directory tempDir;
 
   setUp(() async {
+    resetSyncDeviceIdForTest();
     TestWidgetsFlutterBinding.ensureInitialized();
     installFakeSecureStorage();
     tempDir = await Directory.systemTemp.createTemp('diet_guard_e2e_test_');

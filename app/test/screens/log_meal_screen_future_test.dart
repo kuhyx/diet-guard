@@ -5,7 +5,6 @@ import 'package:diet_guard_app/models/slot.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
-import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
@@ -13,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../label_finders.dart';
+import '../tracked_store.dart';
 
 /// Covers logging a meal against a future date/slot through [LogMealScreen]'s
 /// "When" row -- its own file, split out the same way
@@ -22,11 +22,11 @@ void main() {
 
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('diet_guard_future_');
-    LogStorageService.resetForTesting(store: FileDocumentStore(tempDir));
-    FoodBankService.resetForTesting(store: FileDocumentStore(tempDir));
-    AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-    BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
-    await MealScheduleService.initForTesting(FileDocumentStore(tempDir));
+    LogStorageService.resetForTesting(store: TrackedFileStore(tempDir));
+    FoodBankService.resetForTesting(store: TrackedFileStore(tempDir));
+    AppSettingsService.resetForTesting(store: TrackedFileStore(tempDir));
+    BudgetHistoryService.resetForTesting(store: TrackedFileStore(tempDir));
+    await MealScheduleService.initForTesting(TrackedFileStore(tempDir));
   });
 
   tearDown(() async {
@@ -43,7 +43,7 @@ void main() {
   // See log_meal_screen_test.dart's `settle` for why: fire-and-forget I/O
   // that pumpAndSettle() alone does not wait for.
   Future<void> settle(WidgetTester tester) async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await storesQuiet();
     await tester.pumpAndSettle();
   }
 

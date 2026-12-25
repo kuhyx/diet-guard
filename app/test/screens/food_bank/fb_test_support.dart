@@ -8,10 +8,11 @@ library;
 
 import 'dart:io';
 
-import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../tracked_store.dart';
 
 /// Point the food bank and log services at a fresh temp dir per test, and tear
 /// it down afterwards. Call once at the top of a file's `main()`.
@@ -20,8 +21,8 @@ void useTempFoodBankStores() {
 
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('diet_guard_fb_screen_');
-    FoodBankService.resetForTesting(store: FileDocumentStore(tempDir));
-    LogStorageService.resetForTesting(store: FileDocumentStore(tempDir));
+    FoodBankService.resetForTesting(store: TrackedFileStore(tempDir));
+    LogStorageService.resetForTesting(store: TrackedFileStore(tempDir));
   });
 
   tearDown(() async {
@@ -37,6 +38,6 @@ void useTempFoodBankStores() {
 /// Flutter's frame scheduler does not track, so every test runs inside
 /// runAsync() with a short real delay before settling.
 Future<void> settle(WidgetTester tester) async {
-  await Future<void>.delayed(const Duration(milliseconds: 200));
+  await storesQuiet();
   await tester.pumpAndSettle();
 }

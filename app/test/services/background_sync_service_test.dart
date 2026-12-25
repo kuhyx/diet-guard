@@ -44,6 +44,7 @@ void main() {
   });
 
   tearDown(() async {
+    resetSyncDeviceIdForTest();
     LogStorageService.resetForTesting();
     FoodBankService.resetForTesting();
     AppSettingsService.resetForTesting();

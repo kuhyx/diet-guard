@@ -11,13 +11,13 @@ import 'package:diet_guard_app/screens/log_meal_nav_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
-import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../tracked_store.dart';
 import 'log_meal_test_support.dart' show pinLogMealClock;
 
 void main() {
@@ -25,11 +25,11 @@ void main() {
 
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('diet_guard_sched_');
-    LogStorageService.resetForTesting(store: FileDocumentStore(tempDir));
-    FoodBankService.resetForTesting(store: FileDocumentStore(tempDir));
-    AppSettingsService.resetForTesting(store: FileDocumentStore(tempDir));
-    BudgetHistoryService.resetForTesting(store: FileDocumentStore(tempDir));
-    await MealScheduleService.initForTesting(FileDocumentStore(tempDir));
+    LogStorageService.resetForTesting(store: TrackedFileStore(tempDir));
+    FoodBankService.resetForTesting(store: TrackedFileStore(tempDir));
+    AppSettingsService.resetForTesting(store: TrackedFileStore(tempDir));
+    BudgetHistoryService.resetForTesting(store: TrackedFileStore(tempDir));
+    await MealScheduleService.initForTesting(TrackedFileStore(tempDir));
   });
 
   tearDown(() async {
@@ -42,7 +42,7 @@ void main() {
   });
 
   Future<void> settle(WidgetTester tester) async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await storesQuiet();
     await tester.pumpAndSettle();
   }
 

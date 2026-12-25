@@ -49,6 +49,8 @@ void main() {
     await initSyncDeviceId();
   });
 
+  tearDown(resetSyncDeviceIdForTest);
+
   setUpAll(() {
     final file = File(
       '${_repoRoot.path}/tests/fixtures/kuchnia_credential.json',
