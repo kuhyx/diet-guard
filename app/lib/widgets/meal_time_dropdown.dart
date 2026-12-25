@@ -100,9 +100,8 @@ class MealTimeDropdown extends StatelessWidget {
           child: Semantics(
             label: semanticLabel,
             container: true,
-            child: DropdownButtonFormField<int>(
+            child: AppMenuField<int>(
               initialValue: value,
-              isExpanded: true,
               decoration: InputDecoration(
                 prefixIcon: ExcludeSemantics(child: Icon(icon)),
               ),

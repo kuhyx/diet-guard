@@ -2,6 +2,7 @@
 /// live preview of the checkpoint times they derive.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/meal_schedule.dart';
 import 'package:diet_guard_app/models/slot.dart';
 import 'package:diet_guard_app/ui/icon_field.dart';
@@ -87,11 +88,10 @@ class MealScheduleEditor extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: AppWidth.field),
           child: SpokenLabel(
             semanticLabel: 'Meals per day',
-            child: DropdownButtonFormField<int>(
+            child: AppMenuField<int>(
               initialValue: counts.contains(schedule.count)
                   ? schedule.count
                   : counts.last,
-              isExpanded: true,
               decoration: const InputDecoration(
                 prefixIcon: ExcludeSemantics(child: Icon(Icons.restaurant)),
               ),
