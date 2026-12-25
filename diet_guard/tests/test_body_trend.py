@@ -11,8 +11,8 @@ from dataclasses import replace
 from datetime import date
 import importlib.util
 import json
-import types
 from pathlib import Path
+import types
 
 import pytest
 
