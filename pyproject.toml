@@ -17,7 +17,7 @@ dependencies = [
     "defusedxml==0.7.1",
     "httpx==0.29.0",
     "requests==2.34.2",
-    "rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.2.6#subdirectory=rtdb_relay",
+    "rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.3.1#subdirectory=rtdb_relay",
 ]
 
 # Optional extras. The `mcp` group is ONLY needed by the MCP server
@@ -34,7 +34,7 @@ mcp = ["mcp==2.4.1"]
 # apply_dep_pins.py (the no-limit runner's bump) could not rewrite it -- the
 # bump commit then failed its own hook and every other bump was dropped.
 dev = [
-    "hypothesis==6.178.0",
+    "hypothesis==6.179.0",
 ]
 
 # Without this, setuptools' flat-layout auto-discovery treats the Flutter
