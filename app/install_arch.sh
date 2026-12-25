@@ -23,7 +23,7 @@ PKGVER="$(grep '^version:' "$SCRIPT_DIR/pubspec.yaml" \
 
 echo "==> Building diet_guard_app $PKGVER (Flutter web release)..."
 cd "$SCRIPT_DIR"
-flutter build web --release
+flutter build web --release --no-wasm-dry-run # the trial wasm compile only prints advice
 
 echo "==> Compiling the desktop wrapper..."
 # `dart build cli`, not `dart compile exe`: the package pulls in dependencies

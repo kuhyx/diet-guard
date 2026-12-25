@@ -46,6 +46,12 @@ android {
         versionName = flutter.versionName
     }
 
+    // Lint isn't part of this repo's gate (CLAUDE.md: lint dropped). Switched off here, a release also skips what lint
+    // needs from the 23 plugin modules (about 100 tasks). Those ran beside R8 while only the lint tasks were off.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     signingConfigs {
         if (keystoreProperties.getProperty("storeFile") != null) {
             create("release") {
@@ -99,3 +105,6 @@ androidComponents {
         )
     }
 }
+
+// The Dart code compiles beside Kotlin, R8 and packaging: see flutter_worker.gradle.
+apply(from = rootProject.file("flutter_worker.gradle"))

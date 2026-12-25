@@ -25,7 +25,7 @@ log "fetching pub packages"
 flutter pub get
 
 log "building the web bundle"
-flutter build web --release
+flutter build web --release --no-wasm-dry-run # the trial wasm compile only prints advice
 
 log "launching the app"
 exec dart run bin/diet_guard_desktop.dart --web-root "$SCRIPT_DIR/build/web"
