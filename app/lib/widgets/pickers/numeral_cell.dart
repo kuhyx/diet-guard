@@ -2,19 +2,17 @@
 /// equal-width row layout both grids use.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Alpha of a weekend numeral: dimmed, with a dot as the second channel.
-const double kWeekendAlpha = 0.6;
-
-/// Alpha of an out-of-range numeral: far below [kWeekendAlpha], so an
+/// Alpha of an out-of-range numeral: far below a weekend's dimming, so an
 /// out-of-range weekend never reads like an in-range one.
 const double kDisabledAlpha = 0.25;
 
 /// Alpha of the shaded band between two range ends.
 const double kBandAlpha = 0.3;
 
-/// A numeral in a stadium. Every visual state is a field, so tests assert
+/// A numeral in a day cell. Every visual state is a field, so tests assert
 /// state rather than colours.
 class NumeralCell extends StatelessWidget {
   /// Creates a [NumeralCell].
@@ -61,21 +59,13 @@ class NumeralCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final alpha = !enabled ? kDisabledAlpha : (dot ? kWeekendAlpha : 1.0);
-    final fg = selected
-        ? scheme.onPrimary
-        : scheme.onSurface.withValues(alpha: alpha);
-    final edge = ring || focused
-        ? BorderSide(color: focused ? scheme.outline : scheme.primary, width: 2)
-        : BorderSide.none;
-    final shape = StadiumBorder(side: edge);
     return Semantics(
       label: semanticLabel,
       button: true,
       selected: selected,
       enabled: enabled,
-      // excludeSemantics drops the InkWell's own tap action, so the node
-      // offers it here or a screen reader cannot pick a day.
+      // excludeSemantics drops the cell's own tap action, so the node offers
+      // it here or a screen reader cannot pick a day.
       onTap: enabled ? onTap : null,
       excludeSemantics: true,
       child: ColoredBox(
@@ -86,41 +76,23 @@ class NumeralCell extends StatelessWidget {
             : Colors.transparent,
         child: Padding(
           padding: const EdgeInsets.all(2),
-          child: Material(
-            type: MaterialType.transparency,
-            // one-look: a day or number cell of a picker grid, not a button.
-            child: InkWell(
-              customBorder: shape,
-              canRequestFocus: false,
-              onTap: enabled ? onTap : null,
-              child: Ink(
-                decoration: ShapeDecoration(
-                  shape: shape,
-                  color: selected ? scheme.primary : null,
-                ),
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        label,
-                        style: TextStyle(
-                          color: fg,
-                          fontWeight: selected ? FontWeight.bold : null,
-                        ),
-                      ),
-                      if (dot)
-                        Container(
-                          width: 4,
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: fg,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+          child: Opacity(
+            opacity: enabled ? 1 : kDisabledAlpha,
+            // The grid has its own keyboard cursor, drawn below.
+            child: ExcludeFocus(
+              child: AppDayCell(
+                label,
+                onTap: enabled ? onTap : null,
+                selected: selected,
+                today: ring || focused,
+                // The cursor has a wash too, so it reads apart from today.
+                color: focused ? scheme.primary : null,
+                muted: dot,
+                below: dot
+                    ? AppDot(
+                        color: selected ? scheme.onPrimary : scheme.onSurface,
+                      )
+                    : null,
               ),
             ),
           ),

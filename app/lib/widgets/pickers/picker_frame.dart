@@ -35,42 +35,33 @@ class PickerFrame extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Dialog(
+  Widget build(BuildContext context) => AlertDialog(
     insetPadding: const EdgeInsets.all(AppSpacing.md),
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: AppWidth.picker),
+    contentPadding: const EdgeInsets.all(AppSpacing.md),
+    // A fixed width, so the dialog never asks a wheel or pager for its own.
+    content: SizedBox(
+      width: AppWidth.picker,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Around the body only: Enter on a focused close icon must
-            // reach that button (cancel), not bubble up into a confirm.
-            CallbackShortcuts(
-              bindings: {
-                const SingleActivator(LogicalKeyboardKey.enter): _enter,
-                const SingleActivator(LogicalKeyboardKey.numpadEnter): _enter,
-              },
-              child: child,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              spacing: AppSpacing.sm,
-              children: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Icon(Icons.close, semanticLabel: 'Cancel'),
-                ),
-                FilledButton(
-                  onPressed: canConfirm ? onConfirm : null,
-                  child: const Icon(Icons.check, semanticLabel: 'Confirm'),
-                ),
-              ],
-            ),
-          ],
+        // Around the body only: Enter on a focused close icon must reach
+        // that button (cancel), not bubble up into a confirm.
+        child: CallbackShortcuts(
+          bindings: {
+            const SingleActivator(LogicalKeyboardKey.enter): _enter,
+            const SingleActivator(LogicalKeyboardKey.numpadEnter): _enter,
+          },
+          child: child,
         ),
       ),
     ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: const Icon(Icons.close, semanticLabel: 'Cancel'),
+      ),
+      FilledButton(
+        onPressed: canConfirm ? onConfirm : null,
+        child: const Icon(Icons.check, semanticLabel: 'Confirm'),
+      ),
+    ],
   );
 }

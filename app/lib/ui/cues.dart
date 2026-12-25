@@ -151,42 +151,36 @@ void showCueSnack(
   int? count,
   VoidCallback? onUndo,
 }) {
-  final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
-  // The snack bar's surface is the inverse of the page's, where the kind's own
-  // tint is unreadable: draw as the shared set's `showMark` does.
+  final messenger = ScaffoldMessenger.of(context);
   final error = kind == CueKind.error;
-  final status = context.statusColors;
+  // The same ink `showMark` gives its bar: the kind's own tint is unreadable
+  // on the inverse surface.
   final foreground = error
-      ? status.onStatus
+      ? context.statusColors.onStatus
       : Theme.of(context).colorScheme.onInverseSurface;
-  messenger.showSnackBar(
-    SnackBar(
-      backgroundColor: error ? status.danger : null,
-      content: Semantics(
-        liveRegion: true,
-        label: semanticLabel,
-        child: Row(
-          children: [
-            ExcludeSemantics(
-              child: _GlyphCount(icon ?? kind.icon, foreground, count),
+  showMark(
+    context,
+    Semantics(
+      liveRegion: true,
+      label: semanticLabel,
+      child: Row(
+        children: [
+          ExcludeSemantics(
+            child: _GlyphCount(icon ?? kind.icon, foreground, count),
+          ),
+          const Spacer(),
+          if (onUndo != null)
+            TextButton(
+              child: Icon(Icons.undo, color: foreground, semanticLabel: 'Undo'),
+              onPressed: () {
+                messenger.hideCurrentSnackBar();
+                onUndo();
+              },
             ),
-            const Spacer(),
-            if (onUndo != null)
-              TextButton(
-                child: Icon(
-                  Icons.undo,
-                  color: foreground,
-                  semanticLabel: 'Undo',
-                ),
-                onPressed: () {
-                  messenger.hideCurrentSnackBar();
-                  onUndo();
-                },
-              ),
-          ],
-        ),
+        ],
       ),
     ),
+    error: error,
   );
 }
 

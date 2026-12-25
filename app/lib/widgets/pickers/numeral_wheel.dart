@@ -155,18 +155,22 @@ class _NumeralWheelState extends State<NumeralWheel> {
     final ok = _ok(value);
     final scheme = Theme.of(context).colorScheme;
     final centred = index == _centred;
-    // one-look: a tap on a wheel's number scrolls the wheel to it.
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: ok ? () => _goTo(index) : null,
-      child: Center(
-        child: Text(
-          '$value'.padLeft(widget.digits, '0'),
-          key: ValueKey('wheel-$value'),
-          style: TextStyle(
-            fontSize: centred ? AppTextSize.title : AppTextSize.subtitle,
-            fontWeight: centred ? FontWeight.bold : null,
-            color: scheme.onSurface.withValues(alpha: ok ? 1 : kDisabledAlpha),
+    // A tap on a wheel's number scrolls the wheel to it. The wheel itself is
+    // the one focus stop.
+    return ExcludeFocus(
+      child: AppTap(
+        onTap: ok ? () => _goTo(index) : null,
+        child: Center(
+          child: Text(
+            '$value'.padLeft(widget.digits, '0'),
+            key: ValueKey('wheel-$value'),
+            style: TextStyle(
+              fontSize: centred ? AppTextSize.title : AppTextSize.subtitle,
+              fontWeight: centred ? FontWeight.bold : null,
+              color: scheme.onSurface.withValues(
+                alpha: ok ? 1 : kDisabledAlpha,
+              ),
+            ),
           ),
         ),
       ),
@@ -175,7 +179,6 @@ class _NumeralWheelState extends State<NumeralWheel> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final behavior = ScrollConfiguration.of(context).copyWith(
       dragDevices: PointerDeviceKind.values.toSet(),
       scrollbars: false,
@@ -190,14 +193,13 @@ class _NumeralWheelState extends State<NumeralWheel> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Container(
-              height: kWheelItemExtent,
-              decoration: BoxDecoration(
-                color: scheme.primaryContainer,
-                border: _focused
-                    ? Border.all(color: scheme.outline, width: 2)
-                    : null,
-                borderRadius: BorderRadius.circular(AppRadius.sm),
+            // Lined while the wheel has the keys.
+            AppCard(
+              selected: _focused,
+              padding: EdgeInsets.zero,
+              child: const SizedBox(
+                height: kWheelItemExtent,
+                width: double.infinity,
               ),
             ),
             NotificationListener<ScrollEndNotification>(

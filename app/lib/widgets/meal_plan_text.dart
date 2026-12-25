@@ -113,31 +113,29 @@ class MealPlanText extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: Text(text),
               ),
-              PlanRow(:final title, :final cells) => Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: theme.textTheme.titleSmall),
-                      for (final (label, value) in cells)
-                        Padding(
-                          padding: const EdgeInsets.only(top: AppSpacing.xs),
-                          child: Text.rich(
-                            TextSpan(
-                              children: [
-                                if (label.isNotEmpty)
-                                  TextSpan(
-                                    text: '$label: ',
-                                    style: theme.textTheme.labelLarge,
-                                  ),
-                                TextSpan(text: value),
-                              ],
-                            ),
+              PlanRow(:final title, :final cells) => AppCard(
+                margin: const EdgeInsets.all(AppSpacing.xs),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: theme.textTheme.titleSmall),
+                    for (final (label, value) in cells)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.xs),
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              if (label.isNotEmpty)
+                                TextSpan(
+                                  text: '$label: ',
+                                  style: theme.textTheme.labelLarge,
+                                ),
+                              TextSpan(text: value),
+                            ],
                           ),
                         ),
-                    ],
-                  ),
+                      ),
+                  ],
                 ),
               ),
             },

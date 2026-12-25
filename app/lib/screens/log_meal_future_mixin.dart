@@ -6,6 +6,7 @@
 /// tomorrow.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/models/local_time.dart';
 import 'package:diet_guard_app/models/meal_schedule.dart';
@@ -104,14 +105,9 @@ mixin LogMealFutureMixin<T extends StatefulWidget> on State<T> {
               Positioned(
                 top: -1,
                 right: -1,
-                child: Container(
+                child: AppDot(
                   key: const ValueKey('log-date-badge'),
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: gold,
-                    shape: BoxShape.circle,
-                  ),
+                  color: gold,
                 ),
               ),
           ],

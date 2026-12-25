@@ -185,28 +185,11 @@ class _Dots extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (count < 2) return const SizedBox.shrink();
-    final scheme = Theme.of(context).colorScheme;
     // Long banks would overflow a row of dots: show a sliding window of 7.
     final start = (current - 3).clamp(0, (count - 7).clamp(0, count));
     final end = (start + 7).clamp(0, count);
     return ExcludeSemantics(
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = start; i < end; i++)
-            Container(
-              width: 8,
-              height: 8,
-              margin: const EdgeInsets.symmetric(horizontal: 3),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: i == current
-                    ? scheme.primary
-                    : scheme.onSurface.withValues(alpha: 0.25),
-              ),
-            ),
-        ],
-      ),
+      child: AppPageDots(count: end - start, current: current - start),
     );
   }
 }

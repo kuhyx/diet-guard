@@ -23,29 +23,18 @@ class SyncHealthBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final message = status?.message;
     if (message == null) return const SizedBox.shrink();
-    final theme = Theme.of(context);
-    // Null-safe lookup, matching slot_selector_row/day_status_calendar: a
-    // widget test that pumps a bare MaterialApp has no theme extension, and
-    // `!` there is a crash rather than a missing colour.
-    final warning = context.statusColors.warning;
-    return MaterialBanner(
-      margin: const EdgeInsets.only(bottom: 12),
-      // MaterialBanner refuses an empty list; there is nothing to press.
-      actions: const [SizedBox.shrink()],
-      // A glyph and, once an hour or more has passed, the elapsed time as a
-      // numeral (`2d`). The sentence survives only as the spoken label.
-      content: Row(
-        children: [
-          Icon(
-            Icons.cloud_off,
-            size: 18,
-            color: warning,
-            semanticLabel: message,
-          ),
-          const SizedBox(width: 8),
-          if (status?.agoShort case final ago?)
-            Text(ago, style: theme.textTheme.bodySmall),
-        ],
+    // A glyph and, once an hour or more has passed, the elapsed time as a
+    // numeral (`2d`). The sentence survives only as the spoken label.
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Semantics(
+        container: true,
+        label: message,
+        child: AppBanner(
+          status?.agoShort ?? '',
+          tone: AppPillTone.warning,
+          icon: Icons.cloud_off,
+        ),
       ),
     );
   }

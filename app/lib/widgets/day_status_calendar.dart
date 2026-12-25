@@ -58,37 +58,16 @@ class DayStatusCalendar extends StatelessWidget {
     return statusByDate[_dateKey(year, m, day)] ?? DayStatus.notLogged;
   }
 
-  Color _cellColor(
-    DayStatus? status,
-    ColorScheme scheme,
-    AppStatusColors statusColors,
-  ) => switch (status) {
-    // Future day: nothing to judge yet, so it reads as part of the
-    // panel rather than an empty/failed slot.
-    null => scheme.surfaceContainerHigh,
-    // Recessed below the panel (darker than the surrounding
-    // ink-raised-1 container) with a visible outline, so it reads as
-    // "empty" without vanishing into the background.
-    DayStatus.notLogged => scheme.surface,
-    DayStatus.red => scheme.error,
-    DayStatus.yellow => statusColors.warning,
-    DayStatus.green => statusColors.success,
-  };
-
-  Color _textColor(DayStatus? status, ColorScheme scheme) => switch (status) {
-    null => scheme.onSurfaceVariant,
-    DayStatus.notLogged => scheme.onSurface,
-    // Status colors sit at mid brightness, so the near-black `ink` role
-    // (not a separate pure black) gives strong, on-palette contrast.
-    DayStatus.red || DayStatus.yellow || DayStatus.green => scheme.surface,
+  AppPillTone _tone(DayStatus? status) => switch (status) {
+    null || DayStatus.notLogged => AppPillTone.neutral,
+    DayStatus.red => AppPillTone.danger,
+    DayStatus.yellow => AppPillTone.warning,
+    DayStatus.green => AppPillTone.success,
   };
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    // Falls back to the library's own colours under a theme without the
-    // extension, as most widget tests' bare MaterialApp is.
-    final statusColors = context.statusColors;
     final year = month.year;
     final m = month.month;
     final daysInMonth = DateTime(year, m + 1, 0).day;
@@ -164,50 +143,20 @@ class DayStatusCalendar extends StatelessWidget {
                   return const SizedBox(width: 30, height: 30);
                 }
                 final status = _statusFor(year, m, day);
-                final cellWidget = Container(
-                  width: 30,
-                  height: 30,
-                  margin: const EdgeInsets.symmetric(vertical: 2),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _cellColor(status, scheme, statusColors),
-                    border: status == DayStatus.notLogged
-                        ? Border.all(color: scheme.outline)
-                        : null,
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    '$day',
-                    // A fixed 30px circle can't fit 16px bold digits for
-                    // two-digit days without overflowing — kept as a
-                    // deliberate chrome exception (rule 4), not accidental.
-                    style: TextStyle(
-                      color: _textColor(status, scheme),
-                      fontSize: AppTextSize.label - 2,
-                      fontWeight:
-                          status != null && status != DayStatus.notLogged
-                          ? FontWeight.bold
-                          : FontWeight.normal,
-                    ),
-                  ),
-                );
-                if (onDaySelected == null) return cellWidget;
-                // one-look: a day in the calendar grid, its colour is the data.
-                // InkWell, not a bare GestureDetector: tapping a day navigates
-                // to the date-filtered history, and a GestureDetector is not
-                // focusable, so that navigation had no keyboard route at all
-                // and no semantics for a screen reader. InkWell is a focus
-                // stop and is activated by Enter/Space.
                 final date = DateTime(year, m, day);
-                final semanticLabel = 'View $day/$m/$year';
-                return Semantics(
-                  button: true,
-                  label: semanticLabel,
-                  // one-look: see above.
-                  child: InkWell(
-                    onTap: () => onDaySelected!(date),
-                    customBorder: const CircleBorder(),
-                    child: cellWidget,
+                final open = onDaySelected;
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: SizedBox.square(
+                    dimension: 30,
+                    child: AppDayCell(
+                      '$day',
+                      tone: _tone(status),
+                      // Nothing to judge yet on a future day.
+                      muted: status == null,
+                      label: open == null ? null : 'View $day/$m/$year',
+                      onTap: open == null ? null : () => open(date),
+                    ),
                   ),
                 );
               }),

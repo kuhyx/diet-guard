@@ -24,11 +24,8 @@ Widget wrapInApp(Widget child) => MaterialApp(
   home: Scaffold(body: child),
 );
 
-/// Returns the background color of the calendar cell showing [day].
-Color colorOfDay(WidgetTester tester, String day) {
-  final container = tester.widget<Container>(
-    find.ancestor(of: find.text(day), matching: find.byType(Container)).first,
-  );
-  final decoration = container.decoration! as BoxDecoration;
-  return decoration.color!;
-}
+/// The calendar cell showing [day]: its tone and dimming are the day's state.
+AppDayCell cellOfDay(WidgetTester tester, String day) =>
+    tester.widget<AppDayCell>(
+      find.ancestor(of: find.text(day), matching: find.byType(AppDayCell)),
+    );

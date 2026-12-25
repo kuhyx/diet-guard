@@ -184,37 +184,36 @@ class MealPlanDayScreen extends StatelessWidget {
             ),
             children: [
               for (var i = 0; i < day.meals.length; i++)
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
-                      vertical: AppSpacing.sm,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Time and meal on one line, macros under them:
-                        // five meals fit one screen with no scrolling.
-                        Row(
-                          spacing: AppSpacing.sm,
-                          children: [
-                            if (i < slots.length)
-                              Text(
-                                clockLabel(slots[i]),
-                                style: theme.textTheme.titleSmall,
-                              ),
-                            Expanded(child: Text(day.meals[i].name)),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        _Macros(
-                          kcal: day.meals[i].kcal,
-                          protein: day.meals[i].proteinG,
-                          fat: day.meals[i].fatG,
-                          carbs: day.meals[i].carbsG,
-                        ),
-                      ],
-                    ),
+                AppCard(
+                  margin: const EdgeInsets.all(AppSpacing.xs),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Time and meal on one line, macros under them:
+                      // five meals fit one screen with no scrolling.
+                      Row(
+                        spacing: AppSpacing.sm,
+                        children: [
+                          if (i < slots.length)
+                            Text(
+                              clockLabel(slots[i]),
+                              style: theme.textTheme.titleSmall,
+                            ),
+                          Expanded(child: Text(day.meals[i].name)),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      _Macros(
+                        kcal: day.meals[i].kcal,
+                        protein: day.meals[i].proteinG,
+                        fat: day.meals[i].fatG,
+                        carbs: day.meals[i].carbsG,
+                      ),
+                    ],
                   ),
                 ),
               Padding(

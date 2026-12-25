@@ -1,3 +1,4 @@
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_bank_record.dart';
 import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/widgets/food_bank/fb_tile_grid.dart';
@@ -91,7 +92,7 @@ void main() {
     await _pump(tester, _foods(400));
     final dots = find.descendant(
       of: find.byType(ExcludeSemantics),
-      matching: find.byType(Container),
+      matching: find.byType(AppDot),
     );
     expect(dots, findsNWidgets(7));
     await tester.fling(find.byType(PageView), const Offset(-600, 0), 3000);

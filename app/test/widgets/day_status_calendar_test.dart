@@ -1,3 +1,4 @@
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/day_status.dart';
 import 'package:diet_guard_app/widgets/day_status_calendar.dart';
 import 'package:material_ui/material_ui.dart';
@@ -91,7 +92,7 @@ void main() {
           ),
         ),
       );
-      expect(colorOfDay(tester, '15'), statusColors.success);
+      expect(cellOfDay(tester, '15').tone, AppPillTone.success);
     });
 
     testWidgets('colors a yellow day', (tester) async {
@@ -106,7 +107,7 @@ void main() {
           ),
         ),
       );
-      expect(colorOfDay(tester, '15'), statusColors.warning);
+      expect(cellOfDay(tester, '15').tone, AppPillTone.warning);
     });
 
     testWidgets('colors a red day', (tester) async {
@@ -121,7 +122,7 @@ void main() {
           ),
         ),
       );
-      expect(colorOfDay(tester, '15'), appTheme.colorScheme.error);
+      expect(cellOfDay(tester, '15').tone, AppPillTone.danger);
     });
 
     testWidgets(
@@ -138,7 +139,8 @@ void main() {
             ),
           ),
         );
-        expect(colorOfDay(tester, '15'), appTheme.colorScheme.surface);
+        expect(cellOfDay(tester, '15').tone, AppPillTone.neutral);
+        expect(cellOfDay(tester, '15').muted, isFalse);
       },
     );
 
@@ -157,10 +159,8 @@ void main() {
           ),
         );
         // Day 25 is after the reference "today" of June 10.
-        expect(
-          colorOfDay(tester, '25'),
-          appTheme.colorScheme.surfaceContainerHigh,
-        );
+        expect(cellOfDay(tester, '25').tone, AppPillTone.neutral);
+        expect(cellOfDay(tester, '25').muted, isTrue);
       },
     );
 
@@ -178,7 +178,7 @@ void main() {
           ),
         ),
       );
-      expect(colorOfDay(tester, '20'), appTheme.colorScheme.error);
+      expect(cellOfDay(tester, '20').tone, AppPillTone.danger);
     });
 
     testWidgets('renders a month starting on Sunday correctly', (tester) async {

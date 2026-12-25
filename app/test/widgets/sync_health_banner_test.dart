@@ -43,11 +43,7 @@ void main() {
     expect(find.byIcon(Icons.cloud_off), findsOneWidget);
     expect(find.text('2d'), findsOneWidget);
     expect(
-      find.byWidgetPredicate(
-        (w) =>
-            w is Icon &&
-            (w.semanticLabel?.contains('Meals stay on this device') ?? false),
-      ),
+      find.bySemanticsLabel(RegExp('Meals stay on this device')),
       findsOneWidget,
     );
   });
