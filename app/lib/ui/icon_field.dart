@@ -19,14 +19,12 @@ class IconField extends StatelessWidget {
     this.obscure = false,
     this.suffix,
     this.onChanged,
-    this.dense = false,
     this.fieldKey,
     this.iconColor,
     this.inputFormatters,
     this.onSubmitted,
     this.autofocus = false,
     this.autocorrect = true,
-    this.fontSize,
     super.key,
   });
 
@@ -41,9 +39,6 @@ class IconField extends StatelessWidget {
 
   /// Whether the keyboard may autocorrect (false for e-mails and secrets).
   final bool autocorrect;
-
-  /// Text size of the typed value; the theme's when null.
-  final double? fontSize;
 
   /// Painted caption.
   final IconData icon;
@@ -69,9 +64,6 @@ class IconField extends StatelessWidget {
   /// Change callback.
   final ValueChanged<String>? onChanged;
 
-  /// Compact vertical padding.
-  final bool dense;
-
   /// Key given to the inner [TextField].
   final Key? fieldKey;
 
@@ -93,15 +85,10 @@ class IconField extends StatelessWidget {
           inputFormatters: inputFormatters,
           autofocus: autofocus,
           autocorrect: autocorrect,
-          style: fontSize == null ? null : TextStyle(fontSize: fontSize),
           enableSuggestions: autocorrect,
           decoration: InputDecoration(
             prefixIcon: ExcludeSemantics(child: Icon(icon, color: iconColor)),
-            prefixIconConstraints: dense
-                ? const BoxConstraints(minWidth: 32, minHeight: 32)
-                : null,
             suffixIcon: suffix,
-            isDense: dense,
           ),
         ),
       ),

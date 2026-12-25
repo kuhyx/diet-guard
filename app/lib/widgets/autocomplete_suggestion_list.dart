@@ -76,7 +76,6 @@ class AutocompleteSuggestionList extends StatelessWidget {
         itemBuilder: (context, index) {
           final suggestion = suggestions[index];
           return ListTile(
-            dense: true,
             title: Text(suggestion.name),
             subtitle: Align(
               alignment: Alignment.centerLeft,

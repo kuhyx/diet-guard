@@ -87,25 +87,20 @@ class MealScheduleEditor extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: AppWidth.field),
           child: SpokenLabel(
             semanticLabel: 'Meals per day',
-            child: InputDecorator(
+            child: DropdownButtonFormField<int>(
+              initialValue: counts.contains(schedule.count)
+                  ? schedule.count
+                  : counts.last,
+              isExpanded: true,
               decoration: const InputDecoration(
                 prefixIcon: ExcludeSemantics(child: Icon(Icons.restaurant)),
               ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<int>(
-                  value: counts.contains(schedule.count)
-                      ? schedule.count
-                      : counts.last,
-                  isDense: true,
-                  isExpanded: true,
-                  items: [
-                    for (final count in counts)
-                      DropdownMenuItem(value: count, child: Text('$count')),
-                  ],
-                  onChanged: (count) =>
-                      count == null ? null : onChanged(_with(count: count)),
-                ),
-              ),
+              items: [
+                for (final count in counts)
+                  DropdownMenuItem(value: count, child: Text('$count')),
+              ],
+              onChanged: (count) =>
+                  count == null ? null : onChanged(_with(count: count)),
             ),
           ),
         ),

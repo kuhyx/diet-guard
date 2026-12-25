@@ -50,7 +50,6 @@ class NameSearchFieldState extends State<NameSearchField> {
       icon: Icons.search,
       semanticLabel: 'Search by name',
       controller: _controller,
-      dense: true,
       onChanged: widget.onChanged,
     );
   }

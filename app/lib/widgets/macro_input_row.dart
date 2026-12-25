@@ -148,7 +148,7 @@ class MacroInputRow extends StatelessWidget {
       children: [
         Row(
           children: [
-            SizedBox(width: 96, child: fields[0]),
+            SizedBox(width: 112, child: fields[0]),
             const SizedBox(width: 8),
             Expanded(child: fields[1]),
           ],
@@ -171,7 +171,8 @@ class MacroInputRow extends StatelessWidget {
   Widget _threeAcross(List<Widget> three) => Row(
     children: [
       for (final (i, field) in three.indexed) ...[
-        if (i > 0) const SizedBox(width: AppSpacing.sm),
+        // Narrow gaps: the 48 px field icon leaves the digits little room.
+        if (i > 0) const SizedBox(width: AppSpacing.xs),
         Expanded(child: field),
       ],
     ],
@@ -184,8 +185,6 @@ class MacroInputRow extends StatelessWidget {
       semanticLabel: kind.semanticLabel(compact: compact),
       controller: controller,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      dense: true,
-      fontSize: AppTextSize.body,
     );
   }
 }

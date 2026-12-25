@@ -100,26 +100,20 @@ class MealTimeDropdown extends StatelessWidget {
           child: Semantics(
             label: semanticLabel,
             container: true,
-            child: InputDecorator(
+            child: DropdownButtonFormField<int>(
+              initialValue: value,
+              isExpanded: true,
               decoration: InputDecoration(
                 prefixIcon: ExcludeSemantics(child: Icon(icon)),
               ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<int>(
-                  value: value,
-                  isDense: true,
-                  isExpanded: true,
-                  items: [
-                    for (final minute in options)
-                      DropdownMenuItem(
-                        value: minute,
-                        child: Text(slotLabel(minute)),
-                      ),
-                  ],
-                  onChanged: (minute) =>
-                      minute == null ? null : onChanged(minute),
-                ),
-              ),
+              items: [
+                for (final minute in options)
+                  DropdownMenuItem(
+                    value: minute,
+                    child: Text(slotLabel(minute)),
+                  ),
+              ],
+              onChanged: (minute) => minute == null ? null : onChanged(minute),
             ),
           ),
         ),

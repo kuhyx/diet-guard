@@ -113,7 +113,6 @@ class FbFilterSheet extends StatelessWidget {
                 IconField(
                   icon: Icons.search,
                   semanticLabel: 'Search by name',
-                  dense: true,
                   controller: TextEditingController(text: filter.nameQuery)
                     ..selection = TextSelection.collapsed(
                       offset: filter.nameQuery.length,

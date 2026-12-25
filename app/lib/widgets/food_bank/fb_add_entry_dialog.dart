@@ -63,7 +63,6 @@ class AddEntryDialogState extends State<AddEntryDialog> {
       semanticLabel: kind.semanticLabel(compact: false),
       controller: ctrl,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      dense: true,
     ),
   );
 
@@ -80,7 +79,6 @@ class AddEntryDialogState extends State<AddEntryDialog> {
                 icon: Icons.restaurant,
                 semanticLabel: 'Name',
                 controller: _name,
-                dense: true,
               ),
             ),
             _field(MacroKind.perGrams, _grams),

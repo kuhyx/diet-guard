@@ -48,7 +48,6 @@ class GoalMark extends StatelessWidget {
       button: true,
       label: spoken,
       child: OutlinedButton(
-        style: AppButton.small,
         onPressed: onTap,
         child: ExcludeSemantics(child: child),
       ),

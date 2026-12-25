@@ -93,12 +93,11 @@ class _WeekPlanCardState extends State<WeekPlanCard> {
                 child: _DayFigure(plan.days[i], belowFloor: plan.belowFloor),
               ),
               SizedBox(
-                width: 96,
+                width: 112,
                 child: IconField(
                   icon: Icons.rice_bowl,
                   semanticLabel: 'ate…',
                   controller: _days[i],
-                  dense: true,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   onChanged: (_) => setState(() {}),
