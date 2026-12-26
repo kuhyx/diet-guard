@@ -12,6 +12,7 @@ import 'package:diet_guard_app/models/local_time.dart';
 import 'package:diet_guard_app/services/body_calc.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 import '../../services/body_test_support.dart';
 
@@ -75,6 +76,7 @@ Future<void> seedKuhy(
     },
   });
   await BodyService.initForTesting(store);
+  addTearDown(BodyService.resetForTesting);
 }
 
 /// Writes [kuhyKcal] into the food log, one entry per day.

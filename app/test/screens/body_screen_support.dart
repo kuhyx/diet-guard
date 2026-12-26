@@ -92,6 +92,7 @@ Future<void> seedPerson(MemoryDocStore store, {Object? goal}) async {
     },
   });
   await BodyService.initForTesting(store);
+  addTearDown(BodyService.resetForTesting);
 }
 
 /// The top edge of [finder]'s first match.

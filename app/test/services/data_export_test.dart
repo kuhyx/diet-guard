@@ -27,7 +27,19 @@ Future<MemoryDocStore> _bindFreshStore() async {
   await MealScheduleService.initForTesting(store);
   await BodyService.initForTesting(store);
   await MealPlanService.initForTesting(store);
+  addTearDown(_unbind);
   return store;
+}
+
+/// All test files of a part share one process: the next one starts clean.
+void _unbind() {
+  LogStorageService.resetForTesting();
+  FoodBankService.resetForTesting();
+  AppSettingsService.resetForTesting();
+  BudgetHistoryService.resetForTesting();
+  MealScheduleService.resetForTesting();
+  BodyService.resetForTesting();
+  MealPlanService.resetForTesting();
 }
 
 FoodEntry _entry(

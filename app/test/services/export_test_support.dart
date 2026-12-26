@@ -9,6 +9,7 @@ import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 import 'body_test_support.dart';
 
@@ -49,6 +50,18 @@ Future<void> bindFresh({(String, String)? kuchnia}) async {
   if (kuchnia != null) {
     await KuchniaCredentialService.instance.save(kuchnia.$1, kuchnia.$2);
   }
+  addTearDown(_unbind);
+}
+
+/// All test files of a part share one process: the next one starts clean.
+void _unbind() {
+  LogStorageService.resetForTesting();
+  FoodBankService.resetForTesting();
+  AppSettingsService.resetForTesting();
+  BudgetHistoryService.resetForTesting();
+  MealScheduleService.resetForTesting();
+  BodyService.resetForTesting();
+  KuchniaCredentialService.resetForTesting();
 }
 
 /// Writes one meal into the food log.
