@@ -5,7 +5,9 @@
 #   1. Pull the durable clone the gate timer runs from (editable install).
 #   2. Reinstall it into system Python's user site: diet-guard-gate.service
 #      runs /usr/bin/python, not a venv (CLAUDE.md, the 2026-06-19 outage).
-#   3. Rebuild and reinstall the desktop app package (app/install_arch.sh).
+#   3. Rebuild and reinstall the desktop app package (app/install_arch.sh),
+#      when app/ changed since the last install or the package is another
+#      version.
 #   4. Restart the long-running Claude worker so it loads the new code (the
 #      gate is a oneshot timer and picks it up on its next tick).
 #
@@ -17,6 +19,8 @@ set -euo pipefail
 
 readonly REPO="$HOME/src/diet-guard"
 readonly PY=/usr/bin/python3
+readonly UTILS="$HOME/src/utils"
+readonly APP_MARKER="$HOME/.local/state/diet-guard/app_tree"
 
 fail() {
     echo "deploy: $*" >&2
@@ -24,8 +28,28 @@ fail() {
 }
 
 git -C "$REPO" pull --ff-only
-"$PY" -m pip install --user --break-system-packages -q -e "$REPO"
-(cd "$REPO/app" && bash install_arch.sh)
+# pip clones utils once for each of its packages: 7 times 3.5 s from GitHub, so
+# git takes these clones from the checkout on this PC (28 s -> 10 s).
+utils_here=()
+if git -C "$UTILS" fetch -q --tags origin 2>/dev/null; then
+    utils_here=(GIT_CONFIG_COUNT=1 "GIT_CONFIG_KEY_0=url.$UTILS/.git.insteadOf"
+        GIT_CONFIG_VALUE_0=https://github.com/kuhyx/utils)
+fi
+env "${utils_here[@]}" "$PY" -m pip install --user --break-system-packages -q -e "$REPO"
+
+want="$(sed -n 's/^version:[[:space:]]*\([^+]*\).*/\1/p' "$REPO/app/pubspec.yaml")"
+desktop_version() { pacman -Q diet-guard-app 2>/dev/null | awk '{print $2}'; }
+# Not committed: a build of edited files must not count as the commit's build.
+app_tree="$(git -C "$REPO" rev-parse HEAD:app)"
+[[ -z "$(git -C "$REPO" status --porcelain -- app)" ]] || app_tree=edited
+if [[ "$app_tree" != edited && "$(cat "$APP_MARKER" 2>/dev/null)" == "$app_tree" \
+    && "$(desktop_version)" == "$want-1" ]]; then
+    echo "deploy: desktop app unchanged since its last install (tree ${app_tree:0:10}); build skipped"
+else
+    (cd "$REPO/app" && bash install_arch.sh)
+    mkdir -p "$(dirname "$APP_MARKER")"
+    echo "$app_tree" > "$APP_MARKER"
+fi
 readonly WORKER=diet-guard-claude.service
 worker_on=false
 if systemctl --user is-enabled --quiet "$WORKER"; then
@@ -43,7 +67,6 @@ if "$worker_on"; then
     systemctl --user is-active --quiet "$WORKER" || fail "$WORKER did not stay up"
 fi
 # ...and the desktop package is the version this checkout builds.
-want="$(sed -n 's/^version:[[:space:]]*\([^+]*\).*/\1/p' "$REPO/app/pubspec.yaml")"
-have="$(pacman -Q diet-guard-app | awk '{print $2}')"
+have="$(desktop_version)"
 [[ "$have" == "$want-1" ]] || fail "desktop app is $have, want $want-1"
 echo "deploy: ok (gate imports, timer enabled, worker restarted=$worker_on, desktop app $have)"
