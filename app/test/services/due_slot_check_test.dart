@@ -19,6 +19,7 @@ import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/notification_backend_io.dart';
 import 'package:diet_guard_app/services/notification_service.dart';
+import 'package:diet_guard_app/services/sync_device_id.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -75,6 +76,7 @@ void main() {
     BodyService.resetForTesting();
     MealPlanService.resetForTesting();
     NotificationService.resetForTesting();
+    resetSyncDeviceIdForTest(); // the tick's sync mints one
     await tempDir.delete(recursive: true);
   });
 
