@@ -227,6 +227,7 @@ def test_install_reopens_the_guard_for_the_next_lock(
 ) -> None:
     """A new lock in the same process re-asserts again."""
     _vt_guard.restore_after_reassert()
+    _join_worker()  # else its late call can land after the re-assert's
     _vt_guard.install()
     mock_subprocess_run.reset_mock()
 
