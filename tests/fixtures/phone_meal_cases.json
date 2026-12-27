@@ -1,0 +1,493 @@
+{
+ "bank": {
+  "owsianka z bananem": {
+   "desc": "owsianka z bananem",
+   "grams": 333.3333333,
+   "kcal": 410,
+   "protein_g": 14.25,
+   "carbs_g": 60,
+   "fat_g": 12,
+   "count": 9
+  },
+  "jajko sadzone": {
+   "desc": "jajko sadzone",
+   "grams": 60,
+   "kcal": 105.5,
+   "protein_g": 6.5,
+   "carbs_g": 0.4,
+   "fat_g": 8.6,
+   "count": 8
+  },
+  "chleb żytni": {
+   "desc": "chleb żytni",
+   "grams": 35,
+   "kcal": 86,
+   "protein_g": 2,
+   "carbs_g": 17,
+   "fat_g": 0.5,
+   "count": 7
+  },
+  "kawa z mlekiem": {
+   "desc": "kawa z mlekiem",
+   "grams": 250,
+   "kcal": 45,
+   "protein_g": 2.4,
+   "carbs_g": 3.6,
+   "fat_g": 2.4,
+   "count": 6
+  },
+  "jabłko": {
+   "desc": "jabłko",
+   "grams": 180,
+   "kcal": 94,
+   "protein_g": 0.5,
+   "carbs_g": 25,
+   "fat_g": 0.3,
+   "count": 5
+  },
+  "ser żółty": {
+   "desc": "ser żółty",
+   "grams": 20,
+   "kcal": 70,
+   "protein_g": 5,
+   "carbs_g": 0,
+   "fat_g": 5.5,
+   "count": 4
+  },
+  "pierogi ruskie": {
+   "desc": "pierogi ruskie",
+   "grams": 300,
+   "kcal": 540,
+   "protein_g": 18,
+   "carbs_g": 84,
+   "fat_g": 14,
+   "count": 3
+  },
+  "zupa pomidorowa": {
+   "desc": "zupa pomidorowa",
+   "grams": 400,
+   "kcal": 180,
+   "protein_g": 6,
+   "carbs_g": 26,
+   "fat_g": 6,
+   "count": 2
+  }
+ },
+ "messages": [
+  {
+   "text": null,
+   "message": "No text.\nFood bank (name | grams | kcal | macros per logged portion):\nowsianka z bananem | 333.333 g | 410 kcal | P14.25 C60 F12\njajko sadzone | 60 g | 105.5 kcal | P6.5 C0.4 F8.6\nchleb żytni | 35 g | 86 kcal | P2 C17 F0.5\nkawa z mlekiem | 250 g | 45 kcal | P2.4 C3.6 F2.4\njabłko | 180 g | 94 kcal | P0.5 C25 F0.3\nser żółty | 20 g | 70 kcal | P5 C0 F5.5"
+  },
+  {
+   "text": "   ",
+   "message": "No text.\nFood bank (name | grams | kcal | macros per logged portion):\nowsianka z bananem | 333.333 g | 410 kcal | P14.25 C60 F12\njajko sadzone | 60 g | 105.5 kcal | P6.5 C0.4 F8.6\nchleb żytni | 35 g | 86 kcal | P2 C17 F0.5\nkawa z mlekiem | 250 g | 45 kcal | P2.4 C3.6 F2.4\njabłko | 180 g | 94 kcal | P0.5 C25 F0.3\nser żółty | 20 g | 70 kcal | P5 C0 F5.5"
+  },
+  {
+   "text": "pierogi ruskie",
+   "message": "Meal as typed: pierogi ruskie\nFood bank (name | grams | kcal | macros per logged portion):\npierogi ruskie | 300 g | 540 kcal | P18 C84 F14\nowsianka z bananem | 333.333 g | 410 kcal | P14.25 C60 F12\njajko sadzone | 60 g | 105.5 kcal | P6.5 C0.4 F8.6\nchleb żytni | 35 g | 86 kcal | P2 C17 F0.5\nkawa z mlekiem | 250 g | 45 kcal | P2.4 C3.6 F2.4\njabłko | 180 g | 94 kcal | P0.5 C25 F0.3\nser żółty | 20 g | 70 kcal | P5 C0 F5.5"
+  },
+  {
+   "text": "  2 jajka sadzone i chleb żytni, ser żółty ",
+   "message": "Meal as typed: 2 jajka sadzone i chleb żytni, ser żółty\nFood bank (name | grams | kcal | macros per logged portion):\njajko sadzone | 60 g | 105.5 kcal | P6.5 C0.4 F8.6\nchleb żytni | 35 g | 86 kcal | P2 C17 F0.5\nser żółty | 20 g | 70 kcal | P5 C0 F5.5\nowsianka z bananem | 333.333 g | 410 kcal | P14.25 C60 F12\nkawa z mlekiem | 250 g | 45 kcal | P2.4 C3.6 F2.4\njabłko | 180 g | 94 kcal | P0.5 C25 F0.3"
+  },
+  {
+   "text": "Zupa pomidorowa + jabłko z cynamonem",
+   "message": "Meal as typed: Zupa pomidorowa + jabłko z cynamonem\nFood bank (name | grams | kcal | macros per logged portion):\nzupa pomidorowa | 400 g | 180 kcal | P6 C26 F6\njabłko | 180 g | 94 kcal | P0.5 C25 F0.3\njajko sadzone | 60 g | 105.5 kcal | P6.5 C0.4 F8.6\nowsianka z bananem | 333.333 g | 410 kcal | P14.25 C60 F12\nchleb żytni | 35 g | 86 kcal | P2 C17 F0.5\nkawa z mlekiem | 250 g | 45 kcal | P2.4 C3.6 F2.4\nser żółty | 20 g | 70 kcal | P5 C0 F5.5"
+  },
+  {
+   "text": "sushi",
+   "message": "Meal as typed: sushi\nFood bank (name | grams | kcal | macros per logged portion):\nowsianka z bananem | 333.333 g | 410 kcal | P14.25 C60 F12\njajko sadzone | 60 g | 105.5 kcal | P6.5 C0.4 F8.6\nchleb żytni | 35 g | 86 kcal | P2 C17 F0.5\nkawa z mlekiem | 250 g | 45 kcal | P2.4 C3.6 F2.4\njabłko | 180 g | 94 kcal | P0.5 C25 F0.3\nser żółty | 20 g | 70 kcal | P5 C0 F5.5"
+  }
+ ],
+ "answers": [
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": {
+    "desc": "owsianka",
+    "grams": 330.0,
+    "kcal": 520.5,
+    "protein_g": 16.0,
+    "carbs_g": 72.0,
+    "fat_g": 18.0,
+    "components": null
+   }
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 5000,
+    "kcal": 5000,
+    "protein_g": 0,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": {
+    "desc": "owsianka",
+    "grams": 5000.0,
+    "kcal": 5000.0,
+    "protein_g": 0.0,
+    "carbs_g": 72.0,
+    "fat_g": 18.0,
+    "components": null
+   }
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 0,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": {
+    "desc": "owsianka",
+    "grams": 330.0,
+    "kcal": 0.0,
+    "protein_g": 16.0,
+    "carbs_g": 72.0,
+    "fat_g": 18.0,
+    "components": null
+   }
+  },
+  {
+   "answer": {
+    "desc": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": {
+    "desc": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "grams": 330.0,
+    "kcal": 520.5,
+    "protein_g": 16.0,
+    "carbs_g": 72.0,
+    "fat_g": 18.0,
+    "components": null
+   }
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18,
+    "components": [
+     {
+      "grams": 330,
+      "kcal": 520.5,
+      "protein_g": 16,
+      "carbs_g": 72,
+      "fat_g": 18,
+      "name": "banan"
+     }
+    ]
+   },
+   "estimate": {
+    "desc": "owsianka",
+    "grams": 330.0,
+    "kcal": 520.5,
+    "protein_g": 16.0,
+    "carbs_g": 72.0,
+    "fat_g": 18.0,
+    "components": [
+     {
+      "name": "banan",
+      "grams": 330.0,
+      "kcal": 520.5,
+      "protein_g": 16.0,
+      "carbs_g": 72.0,
+      "fat_g": 18.0
+     }
+    ]
+   }
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18,
+    "components": []
+   },
+   "estimate": {
+    "desc": "owsianka",
+    "grams": 330.0,
+    "kcal": 520.5,
+    "protein_g": 16.0,
+    "carbs_g": 72.0,
+    "fat_g": 18.0,
+    "components": []
+   }
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18,
+    "components": null
+   },
+   "estimate": {
+    "desc": "owsianka",
+    "grams": 330.0,
+    "kcal": 520.5,
+    "protein_g": 16.0,
+    "carbs_g": 72.0,
+    "fat_g": 18.0,
+    "components": null
+   }
+  },
+  {
+   "answer": null,
+   "estimate": null
+  },
+  {
+   "answer": "owsianka",
+   "estimate": null
+  },
+  {
+   "answer": [
+    {
+     "desc": " owsianka ",
+     "grams": 330,
+     "kcal": 520.5,
+     "protein_g": 16,
+     "carbs_g": 72,
+     "fat_g": 18
+    }
+   ],
+   "estimate": null
+  },
+  {
+   "answer": {},
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 0,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": -5,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 5000.5,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 5001,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": "520",
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": true,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": null,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": -0.1
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 5001,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": "  ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": 7,
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18,
+    "components": "banan"
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18,
+    "components": [
+     "banan"
+    ]
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18,
+    "components": [
+     {
+      "grams": 330,
+      "kcal": 520.5,
+      "protein_g": 16,
+      "carbs_g": 72,
+      "fat_g": 18,
+      "name": ""
+     }
+    ]
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72,
+    "fat_g": 18,
+    "components": [
+     {
+      "grams": 330,
+      "kcal": 9000,
+      "protein_g": 16,
+      "carbs_g": 72,
+      "fat_g": 18,
+      "name": "banan"
+     }
+    ]
+   },
+   "estimate": null
+  },
+  {
+   "answer": {
+    "desc": " owsianka ",
+    "grams": 330,
+    "kcal": 520.5,
+    "protein_g": 16,
+    "carbs_g": 72
+   },
+   "estimate": null
+  }
+ ]
+}

@@ -15,6 +15,13 @@ const String kUnsureSource = 'unsure';
 /// `source` of a confirmed "nothing was eaten": a true zero.
 const String kSkippedSource = 'skipped';
 
+/// `source` of a meal the small model on the phone estimated: food like any
+/// other, but less sure than `claude`.
+const String kPhoneModelSource = 'phone model';
+
+/// `source` of a meal Claude on the phone estimated, the PC being out.
+const String kPhoneClaudeSource = 'phone claude';
+
 /// How many entries in a row without food make "nothing" worth asking about.
 const int kAskAfter = 2;
 
@@ -112,7 +119,13 @@ bool shouldAsk(List<FoodEntry> recent) =>
         .map(entryKind)
         .every(_notFood.contains);
 
-/// Whether an entry names a food worth suggesting again.
+/// Whether an entry names a food worth suggesting again. A guess of the small
+/// model does not: later estimates take the bank's numbers as the user's own.
 bool isBankable(String description, String source) =>
-    !const {kRoughSource, kUnsureSource, kSkippedSource}.contains(source) &&
+    !const {
+      kRoughSource,
+      kUnsureSource,
+      kSkippedSource,
+      kPhoneModelSource,
+    }.contains(source) &&
     !isNothing(description);

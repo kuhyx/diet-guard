@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:diet_guard_app/screens/log_meal_due_mixin.dart';
 import 'package:diet_guard_app/services/log_feedback.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Suite-wide test defaults.
 ///
@@ -13,6 +15,8 @@ import 'package:diet_guard_app/services/log_feedback.dart';
 ///   and fail by day, once due mode hides the app bar. A test that needs due
 ///   mode sets [logMealClock] itself.
 /// * The status bar call goes nowhere; a test that checks it replaces the hook.
+/// * Every test starts with empty preferences: the log screen reads its unlogged
+///   drafts from them when it opens.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   LogFeedback.playConfirmCue = () async {};
   logMealClock = () {
@@ -20,5 +24,6 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     return DateTime(now.year, now.month, now.day, 7);
   };
   setStatusBarHidden = ({required hidden}) async {};
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   await testMain();
 }

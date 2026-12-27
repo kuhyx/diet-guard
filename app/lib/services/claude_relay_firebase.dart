@@ -1,14 +1,10 @@
 /// The real [ClaudeRelayClient]: requests and answers through Firebase RTDB,
 /// end-to-end encrypted, served by the PC's `claude-worker`.
 ///
-/// One send: seal the request with the existing E2E key (header
-/// `diet-guard-sync/e2e`, the key the log sync already uses), PUT it under
-/// `requests/<ULID>/req` ([ClaudeRelaySent]: the phone's part is over, the
-/// spinner stops), then watch the node. The session and key are opened once
-/// ([warmUp] does it before the tap), so a send is one seal and one PUT. No
-/// claim after
-/// [claimWindow] means the PC is offline: [ClaudeRelayQueued], and the same
-/// stream keeps waiting. The worker's sealed `result` becomes
+/// One send: seal the request with the log sync's E2E key, PUT it under
+/// `requests/<ULID>/req` ([ClaudeRelaySent]), then watch the node. No claim
+/// after [claimWindow] means the PC is offline: [ClaudeRelayQueued], and the
+/// same stream keeps waiting. The worker's sealed `result` becomes
 /// [ClaudeRelayLogged] or [ClaudeRelayFailed], and the phone then deletes the
 /// request node as `docs/DOCS-claude-relay.md` asks.
 ///
@@ -33,6 +29,9 @@ import 'package:diet_guard_app/services/claude_relay_rtdb.dart';
 import 'package:diet_guard_app/services/claude_relay_wire.dart';
 import 'package:diet_guard_app/services/firebase_backend.dart';
 import 'package:diet_guard_app/services/firebase_client.dart';
+import 'package:diet_guard_app/services/once.dart';
+import 'package:diet_guard_app/services/relay_http_web.dart'
+    if (dart.library.io) 'package:diet_guard_app/services/relay_http_io.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
 import 'package:diet_guard_app/services/sync_e2e.dart';
 
@@ -57,10 +56,9 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
 
   /// The app's real transport: Firebase session, E2E key from the keystore.
   ///
-  /// Everything resolves at send time, so building it in `main` costs nothing
-  /// and a device that signs in later just works.
+  /// Everything resolves at send time: a device that signs in later works.
   factory RtdbClaudeRelay.firebase() {
-    final session = _Once<FirebaseRestClient>(
+    final session = Once<FirebaseRestClient>(
       () async =>
           await openFirebase() ??
           (throw const RelayTransportError('not signed in to Firebase')),
@@ -70,6 +68,7 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
         final auth = (await session()).auth;
         return RtdbNodes(
           databaseUrl: kProject.databaseUrl,
+          client: relayHttpClient(),
           idToken: auth.idToken,
         );
       },
@@ -100,8 +99,8 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
   // first open in a process, copies the legacy log), which is what made the
   // spinner slow. Dropped after any send that does not end logged, so a
   // changed passphrase or a dead session is re-opened on the next send.
-  late final _cipher = _Once<E2eCipher>(openCipher);
-  late final _nodes = _Once<RelayNodes>(openNodes);
+  late final _cipher = Once<E2eCipher>(openCipher);
+  late final _nodes = Once<RelayNodes>(openNodes);
 
   @override
   Future<void> warmUp() async {
@@ -127,6 +126,7 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
     }
     final RelayNodes nodes;
     final E2eCipher cipher;
+    var putting = false;
     try {
       cipher = await _cipher();
       nodes = await _nodes();
@@ -136,6 +136,7 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
         device: deviceId(),
         nowMs: _now().millisecondsSinceEpoch,
       );
+      putting = true;
       await nodes.put('${requestNode(request.requestId)}/req', unit);
     } on SyncLockedException {
       _forget();
@@ -149,7 +150,13 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
         stackTrace: stackTrace,
       );
       _forget();
-      yield const ClaudeRelayFailed('could not send');
+      // A PUT that failed may still have been stored: only a withdrawal, or
+      // no connection at all, proves that the PC will not see it.
+      final gone =
+          !putting ||
+          (error is RelayTransportError && error.neverSent) ||
+          await cancel(request.requestId);
+      yield ClaudeRelayFailed('could not send', pcOut: gone);
       return;
     }
     yield const ClaudeRelaySent();
@@ -230,25 +237,4 @@ class RtdbClaudeRelay implements ClaudeRelayClient {
       return false;
     }
   }
-}
-
-/// A memoised async open: concurrent callers share one attempt, a failed
-/// attempt is not kept, and [forget] makes the next call open afresh.
-class _Once<T> {
-  _Once(this._open);
-
-  final Future<T> Function() _open;
-  Future<T>? _pending;
-
-  Future<T> call() async {
-    final pending = _pending ??= _open();
-    try {
-      return await pending;
-    } on Object {
-      if (identical(_pending, pending)) _pending = null;
-      rethrow;
-    }
-  }
-
-  void forget() => _pending = null;
 }

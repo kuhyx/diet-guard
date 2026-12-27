@@ -26,6 +26,9 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard_app/models/meal_component.dart';
+import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:phone_claude/phone_claude.dart' show AnsweredBy;
 import 'package:uuid/uuid.dart';
 
 /// The UUID namespace the PC derives entry ids in (`entry_id_namespace` in the
@@ -107,7 +110,10 @@ final class ClaudeRelaySent extends ClaudeRelayEvent {
 /// The PC is offline; the request is stored and will run later (not terminal).
 final class ClaudeRelayQueued extends ClaudeRelayEvent {
   /// Creates the event.
-  const ClaudeRelayQueued();
+  const ClaudeRelayQueued({this.hint});
+
+  /// Why the phone does not answer in the PC's place: a line for the screen.
+  final String? hint;
 }
 
 /// Claude logged the meal (terminal). `entry.id == claudeEntryId(rid)`.
@@ -119,6 +125,34 @@ final class ClaudeRelayLogged extends ClaudeRelayEvent {
   final FoodEntry entry;
 }
 
+/// The phone's own estimate (terminal). Nothing is logged: the user checks
+/// it in the form and logs it, or does not.
+final class ClaudeRelayEstimated extends ClaudeRelayEvent {
+  /// Creates the event.
+  const ClaudeRelayEstimated({
+    required this.requestId,
+    required this.desc,
+    required this.nutrition,
+    required this.by,
+    this.components,
+  });
+
+  /// The request it answers; its entry id is [claudeEntryId] of this.
+  final String requestId;
+
+  /// The meal's name.
+  final String desc;
+
+  /// Its grams, kcal and macros.
+  final Nutrition nutrition;
+
+  /// Who estimated it.
+  final AnsweredBy by;
+
+  /// The parts of the meal, when the model named them.
+  final List<MealComponent>? components;
+}
+
 /// Sync is locked (no passphrase), so nothing can be sent (terminal).
 final class ClaudeRelayLocked extends ClaudeRelayEvent {
   /// Creates the event.
@@ -128,10 +162,17 @@ final class ClaudeRelayLocked extends ClaudeRelayEvent {
 /// The send failed (terminal); [reason] is for logs, never painted.
 final class ClaudeRelayFailed extends ClaudeRelayEvent {
   /// Creates the event.
-  const ClaudeRelayFailed(this.reason);
+  const ClaudeRelayFailed(this.reason, {this.pcOut = false, this.hint});
 
   /// Why it failed.
   final String reason;
+
+  /// Whether the PC certainly will not run this request (any more), so the
+  /// phone may ask a model itself.
+  final bool pcOut;
+
+  /// What the user can do: a line for the screen.
+  final String? hint;
 }
 
 /// Sends a meal to Claude through the relay.

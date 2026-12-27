@@ -1,10 +1,13 @@
 # The "send to Claude" relay (contract)
 
-The phone sends a food description and/or a photo. A worker on the PC runs
-Claude on kuhy's Max subscription, **logs the meal at once (no review)** and
-answers the phone. Transport is Firebase RTDB through the shared
-`rtdb_relay` package (`kuhyx/utils`, tag `rtdb-relay-v0.2.0`), the same wire
-format as the tutor app. No VPN, no open port, only kuhy's Google account.
+The phone sends your words or a shot of your food.
+A tool on your PC runs Claude on your own Max plan.
+It logs the meal at once and tells the phone.
+You do not check the guess first.
+The `rtdb_relay` code moves the data through Firebase.
+You get that code from `kuhyx/utils` at tag `rtdb-relay-v0.3.2`.
+Your school app gets its data the same way.
+You need just your Google sign in, no new port.
 
 This file is the contract both halves build against. The fixture
 `tests/fixtures/claude_relay_contract.json` is read by the Python tests and
@@ -169,6 +172,13 @@ PC:  claim (ETag lease) -> validate -> age check -> already logged? ->    │
    "logged". The price: a request that arrives during a publish waits for it,
    up to one full tick (15 to 27 s) before its own pull. The model call
    itself runs outside the lock.
+
+## The phone can take a request back
+
+The phone can take back `req` while the PC gets data.
+Then the PC's `claim` fails, and the PC skips the meal.
+The phone can then ask its own Claude.
+[The phone page](DOCS-claude-relay-phone.md#your-phone-can-guess-a-meal) tells you more.
 
 ## 6. The worker
 

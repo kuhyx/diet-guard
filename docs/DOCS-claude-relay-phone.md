@@ -36,3 +36,47 @@ keystore passphrase and header as the log sync (locked = `SyncLockedException`
   into a 412, so "unclaimed" is decided atomically. If it was claimed the PC
   *will* log the meal; that race is accepted. The phone keeps the stream open so
   the second meal still shows as a row with an undo instead of arriving unseen.
+
+## Your phone can guess a meal
+
+On your phone, `PhoneFallbackRelay` guards each meal you send.
+It asks the PC first, then Claude on the phone.
+It asks the small model on your phone last.
+The Claude app gives us both, through the `phone_claude` code.
+You find our code in `app/lib/services/phone_*.dart`.
+
+It asks the phone just when the PC can't log the meal:
+
+- The PC got no request, since you had no key or net.
+- The PC sent you `estimate_failed` or `estimate_timeout`.
+- You have not typed your sync key yet.
+- No PC took the request, and the phone took it back.
+
+If the phone can't take it back, it skips the guess.
+
+The phone does not log its own guess.
+It puts the guess in the form for you to check.
+You tap `Log meal` to save it.
+One meal keeps one `rid`, if you tap send twice.
+So the log holds that meal just once.
+Once you log it by hand, the phone drops the job.
+The PC gate counts it like any meal from your phone.
+
+The phone gives each guess the same test.
+The `source` field tells you who made the guess.
+It reads `claude`, `phone claude`, or `phone model`.
+You can trust the small `phone model` less.
+The row tells you this too, and sync sends it to the PC.
+The app never saves or sends your shot to sync.
+
+If the phone fails, it gives the meal to the PC.
+The app keeps a note with your text on disk.
+The app makes no row from this note.
+You may close the screen or kill the app.
+At the next start, the app puts your text back in the form.
+It does this just on the same day.
+You tap `Log meal` to save it.
+At each start, the app also stops the old phone job.
+The PC keeps a shot that waits for it.
+We give the PC and the phone the same rules.
+We build `app/assets/phone_meal_prompt.json` with `scripts/build_phone_meal_prompt.py`.

@@ -2,7 +2,7 @@ name: diet_guard_app
 description: "Companion phone app for diet_guard: log meals on the go."
 publish_to: 'none'
 
-version: 1.0.291+1
+version: 1.0.292+1
 
 environment:
   sdk: ^3.12.2
@@ -73,6 +73,12 @@ dependencies:
   path: 1.9.1
   path_provider: 2.1.7
   permission_handler: 13.1.1
+  # Claude on the phone, then the small model there, when the PC is away.
+  phone_claude:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: phone_claude-v0.1.1
+      path: phone_claude
   shared_preferences: 2.5.6
 
   # Shared "Sync settings" screen (Firebase + optional local backup), reused
@@ -104,6 +110,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/phone_meal_prompt.json
     - assets/sounds/log_confirm.ogg
 
 # Launcher icon generation. Source art is produced by the shared generator:

@@ -144,7 +144,7 @@ def test_a_crash_between_log_and_result_is_replayed_without_a_second_entry() -> 
 
 
 def test_a_duplicate_dispatch_of_one_request_logs_one_entry() -> None:
-    """The same stale node served twice (own claim taken over): one entry."""
+    """The same stale node served twice: one entry, the second time not run."""
     fake = request_fake()
     estimate = estimator()
 
@@ -155,7 +155,8 @@ def test_a_duplicate_dispatch_of_one_request_logs_one_entry() -> None:
         first = await server.answer(RID, node)
         second = await server.answer(RID, node)
         assert first is not None
-        assert second is not None
+        # The answered request is gone, so there is nothing left to claim.
+        assert second is None
         await asyncio.gather(*server.tasks)
         await db.aclose()
 
@@ -193,3 +194,17 @@ def test_a_request_claimed_by_another_worker_is_left_alone() -> None:
     assert fake.get(f"{ROOT}/requests/{RID}/result") is None
     assert fake.get(f"{ROOT}/requests/{RID}/req") is not None
     _claude_sync.publish.assert_not_called()
+
+
+def test_a_request_withdrawn_during_the_peer_pull_is_not_run() -> None:
+    """The phone took it back before the claim, so it has asked elsewhere."""
+    fake = request_fake()
+    _claude_sync.pull_peers.side_effect = lambda: fake.set(
+        f"{ROOT}/requests/{RID}/req", None
+    )
+    estimate = estimator()
+    _, out = serve_once(fake, estimate)
+    assert out is None
+    estimate.assert_not_awaited()
+    assert entries() == []
+    assert fake.get(f"{ROOT}/requests/{RID}/result") is None

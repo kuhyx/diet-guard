@@ -36,6 +36,11 @@ if TYPE_CHECKING:
 ROUGH: Final = "rough"
 UNSURE: Final = "unsure"
 SKIPPED: Final = "skipped"
+#: ``source`` of a meal the small model on the phone estimated: food like any
+#: other, but less sure than ``claude``.
+PHONE_MODEL: Final = "phone model"
+#: ``source`` of a meal Claude on the phone estimated, the PC being out.
+PHONE_CLAUDE: Final = "phone claude"
 #: The kind of an unconfirmed "nothing"; never stored as a ``source``.
 NOTHING: Final = "nothing"
 #: The kind of everything else.
@@ -114,5 +119,9 @@ def should_ask(recent: Sequence[Entry]) -> bool:
 
 
 def is_bankable(description: str, source: str) -> bool:
-    """Whether an entry names a food worth suggesting again."""
-    return source not in _STATES and not is_nothing(description)
+    """Whether an entry names a food worth suggesting again.
+
+    A guess of the phone's small model does not: the bank's numbers are taken
+    as kuhy's own by every later estimate.
+    """
+    return source not in _STATES | {PHONE_MODEL} and not is_nothing(description)

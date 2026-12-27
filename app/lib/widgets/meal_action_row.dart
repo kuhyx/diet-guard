@@ -48,6 +48,7 @@ class MealActionRow extends StatelessWidget {
     required this.onRemovePhoto,
     required this.onSend,
     required this.onLog,
+    this.hint,
     super.key,
   });
 
@@ -78,6 +79,9 @@ class MealActionRow extends StatelessWidget {
   /// The check button.
   final VoidCallback onLog;
 
+  /// What the user can do now: about a wait, a failure or an estimate.
+  final String? hint;
+
   @override
   Widget build(BuildContext context) {
     final status = context.statusColors;
@@ -85,8 +89,12 @@ class MealActionRow extends StatelessWidget {
         canSend &&
         claude != ClaudeButtonState.sending &&
         claude != ClaudeButtonState.working &&
-        claude != ClaudeButtonState.queued;
-    return Row(
+        // A wait the user can act on: send again once that is done.
+        (claude != ClaudeButtonState.queued || hint != null);
+    final busy =
+        claude == ClaudeButtonState.sending ||
+        claude == ClaudeButtonState.working;
+    final row = Row(
       children: [
         // The public build has no Claude to send a photo or a text to.
         if (!siteApp) ...[
@@ -107,6 +115,16 @@ class MealActionRow extends StatelessWidget {
             child: const Icon(Icons.check_circle, semanticLabel: 'Log meal'),
           ),
         ),
+      ],
+    );
+    final line = busy ? null : hint;
+    if (line == null) return row;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        row,
+        const SizedBox(height: AppSpacing.xs),
+        Text(line, style: Theme.of(context).textTheme.bodySmall),
       ],
     );
   }

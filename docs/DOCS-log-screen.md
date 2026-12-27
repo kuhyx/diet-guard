@@ -61,6 +61,10 @@ sparkle, a photo). The sparkle shows a spinner while sending, an hourglass when
 queued (PC offline), a lock when sync is locked, an error glyph on failure
 (a tap retries).
 
+A short line in this row tells you what you can do.
+You can send the meal again if you see that line.
+You can spot a guess that your phone made ([more](DOCS-claude-relay-phone.md#your-phone-can-guess-a-meal)).
+
 The PC gets the meal in less than `1 s`, and the spin stops.
 Then the gold one shows `hourglass_bottom` while the PC does the work.
 You can still type a meal and log it in that time.

@@ -1,11 +1,10 @@
 /// Single-food meal logging screen -- the app's primary, done-criterion
 /// screen: "I can open the diet app on my phone and fill meal I ate."
 ///
-/// Two modes. **Due mode** (a slot elapsed with nothing logged) shows only
-/// what logging needs: the food field, suggestions, macros and the action row,
-/// with the status bar hidden. **Normal mode** adds the app bar, the sync
-/// banner and the date row. Either way the action row is photo / Claude /
-/// log, and the field never moves between states.
+/// **Due mode** (a slot elapsed with nothing logged) shows only the food field,
+/// suggestions, macros and the action row. **Normal mode** adds the app bar,
+/// sync banner and date row. The action row is photo / Claude / log in both,
+/// and the field never moves between them.
 library;
 
 import 'dart:async';
@@ -15,6 +14,7 @@ import 'package:diet_guard_app/models/food_suggestion.dart';
 import 'package:diet_guard_app/screens/log_meal_actions.dart';
 import 'package:diet_guard_app/screens/log_meal_capture_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_claude_mixin.dart';
+import 'package:diet_guard_app/screens/log_meal_draft_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_due_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_future_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_logged_mixin.dart';
@@ -25,7 +25,6 @@ import 'package:diet_guard_app/screens/log_meal_sync_mixin.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_feedback.dart';
-import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_photo_source.dart';
 import 'package:diet_guard_app/site/lock_demo_button.dart';
 import 'package:diet_guard_app/site/today_card.dart';
@@ -68,6 +67,7 @@ class _LogMealScreenState extends State<LogMealScreen>
         LogMealLoggedMixin<LogMealScreen>,
         LogMealNavMixin<LogMealScreen>,
         LogMealFutureMixin<LogMealScreen>,
+        LogMealDraftMixin<LogMealScreen>,
         LogMealClaudeMixin<LogMealScreen>,
         LogMealCaptureMixin<LogMealScreen> {
   @override
@@ -153,10 +153,10 @@ class _LogMealScreenState extends State<LogMealScreen>
     if (nutrition == null || !mounted) return;
     LogFeedback.mealLogged(); // on the tap, before the write
     unawaited(withdrawClaude()); // else Claude would log it a second time
-    final entry = await LogStorageService.instance.logMeal(
+    final logged = await logConfirmed(
       desc,
       nutrition,
-      slotMinute: target.slot,
+      slot: target.slot,
       when: target.when,
     );
     pickedSlot = null;
@@ -172,10 +172,10 @@ class _LogMealScreenState extends State<LogMealScreen>
     });
     await refreshSlots();
     if (!mounted) return;
-    showLogged([LoggedMeal(entry, LoggedOrigin.local)]);
+    showLogged([logged]);
     setState(() {
       _cue = null;
-      _progress = buildTodayProgress(log, logged: entry);
+      _progress = buildTodayProgress(log, logged: logged.entry);
     });
   }
 
@@ -231,6 +231,7 @@ class _LogMealScreenState extends State<LogMealScreen>
                 onRemovePhoto: removePhoto,
                 onSend: sendToClaude,
                 onLog: _onLogMeal,
+                hint: claudeHint,
               ),
               if (!typing)
                 for (final meal in loggedRows)

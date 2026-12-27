@@ -6,6 +6,7 @@ import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phone_claude/phone_claude.dart';
 
 /// How the entry got logged; picks the leading glyph.
 enum LoggedOrigin {
@@ -23,13 +24,16 @@ enum LoggedOrigin {
 @immutable
 class LoggedMeal {
   /// Creates the pair.
-  const LoggedMeal(this.entry, this.origin);
+  const LoggedMeal(this.entry, this.origin, {this.by = AnsweredBy.desktop});
 
   /// The entry that was written.
   final FoodEntry entry;
 
   /// How it got logged.
   final LoggedOrigin origin;
+
+  /// Who estimated it, when it was Claude's way of logging.
+  final AnsweredBy by;
 }
 
 /// Name, kcal and macro figures, and an undo button (no countdown).
@@ -83,6 +87,7 @@ class LoggedMealRow extends StatelessWidget {
                     MacroFigure(kind: MacroKind.fat, value: n(entry.fatG)),
                   ],
                 ),
+                AnsweredByLabel(meal.by),
               ],
             ),
           ),

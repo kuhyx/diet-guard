@@ -362,6 +362,11 @@
       "desc": "some chicken",
       "source": "claude",
       "bankable": true
+    },
+    {
+      "desc": "some chicken",
+      "source": "phone model",
+      "bankable": false
     }
   ]
 }

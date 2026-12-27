@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from typing import Final
 
+from diet_guard._rough import PHONE_CLAUDE, PHONE_MODEL
+
 # Status cues: the status line shows one of these instead of a sentence.
 OK: Final = "✓"
 ERROR: Final = "✗"
@@ -95,6 +97,8 @@ def source_glyph(source: str) -> str:
         "staple": "★",
         "catering": DELIVERY,
         "claude": CLAUDE,
+        PHONE_CLAUDE: CLAUDE,
+        PHONE_MODEL: "✧",
         "manual": FOOD,
         "rough": BUSY,
         "unsure": UNSURE,

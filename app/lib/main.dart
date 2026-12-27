@@ -27,6 +27,8 @@ import 'package:diet_guard_app/services/login_mirror_startup.dart';
 import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/notification_service.dart';
+import 'package:diet_guard_app/services/phone_fallback_relay.dart';
+import 'package:diet_guard_app/services/phone_meal_note.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
 import 'package:diet_guard_app/site/sample_data.dart';
 import 'package:diet_guard_app/site_app.dart';
@@ -62,7 +64,8 @@ Future<void> main() async {
   );
   await _initStores();
   // The sparkle button's transport; until this line it fails closed.
-  claudeRelay = RtdbClaudeRelay.firebase();
+  claudeRelay = withPhoneFallback(RtdbClaudeRelay.firebase());
+  await recoverPhoneMealNotes();
   await CaptureRequests.instance.connect();
   final notifications = await NotificationService.init();
   // Deliberately *not* awaited before the first frame: the browser's

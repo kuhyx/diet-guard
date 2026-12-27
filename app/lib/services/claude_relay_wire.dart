@@ -92,6 +92,10 @@ Future<Map<String, Object?>> sealRequest(
   };
 }
 
+/// The codes of a PC whose Claude did not answer. `estimate_invalid` is not
+/// one: there Claude answered, and found no food.
+const kPcGaveUp = {'estimate_failed', 'estimate_timeout'};
+
 /// Opens the `result` unit of [rid] into the event the screen shows.
 ///
 /// Fail closed: anything that is not exactly a logged meal for this request,
@@ -115,7 +119,8 @@ Future<ClaudeRelayEvent> openResult(
             as Map<String, dynamic>;
     if (plain['id'] != rid) return const ClaudeRelayFailed('result id');
     if (plain['ok'] != true || plain['status'] != 'logged') {
-      return ClaudeRelayFailed('${plain['error_code'] ?? 'error'}');
+      final code = '${plain['error_code'] ?? 'error'}';
+      return ClaudeRelayFailed(code, pcOut: kPcGaveUp.contains(code));
     }
     if (plain['entry_id'] != claudeEntryId(rid)) {
       return const ClaudeRelayFailed('entry id mismatch');

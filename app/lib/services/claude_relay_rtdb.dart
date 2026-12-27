@@ -8,16 +8,21 @@ library;
 
 import 'dart:convert';
 
+import 'package:diet_guard_app/services/relay_http_web.dart'
+    if (dart.library.io) 'package:diet_guard_app/services/relay_http_io.dart';
 import 'package:http/http.dart' as http;
 
 /// A relay call failed on the network or was refused. The message never holds
 /// a URL: its query carries the ID token.
 class RelayTransportError implements Exception {
   /// Creates the error.
-  const RelayTransportError(this.message);
+  const RelayTransportError(this.message, {this.neverSent = false});
 
   /// What went wrong, safe to log.
   final String message;
+
+  /// Whether the call certainly did not reach the relay.
+  final bool neverSent;
 
   @override
   String toString() => 'RelayTransportError: $message';
@@ -75,10 +80,19 @@ class RtdbNodes implements RelayNodes {
     String path, [
     Map<String, String> query = const {},
   ]) async {
+    final Uri uri;
     try {
-      return await call(await _uri(path, query));
+      uri = await _uri(path, query);
+    } on Exception {
+      throw RelayTransportError('no ID token for $what', neverSent: true);
+    }
+    try {
+      return await call(uri);
     } on http.ClientException catch (error) {
-      throw RelayTransportError('network error $what: ${error.message}');
+      throw RelayTransportError(
+        'network error $what: ${error.message}',
+        neverSent: neverConnected(error),
+      );
     }
   }
 
