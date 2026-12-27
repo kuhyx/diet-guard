@@ -37,6 +37,7 @@ from diet_guard import (
     _gatelock_fields,
     _gatelock_layout,
     _gatelock_mealflow,
+    _gatelock_nothing,
     _gatelock_nutrition,
     _gatelock_scheduleedit,
     _gatelock_ui,
@@ -185,6 +186,7 @@ _GATE_TK_MODULES = (
     _gatelock_layout,
     _gatelock_nutrition,
     _gatelock_mealflow,
+    _gatelock_nothing,
     _gatelock_ui,
     # The gate's scroll viewport lives in gatelock, not here, and imports
     # tkinter independently -- so it needs the fake too, or a real tk.Frame

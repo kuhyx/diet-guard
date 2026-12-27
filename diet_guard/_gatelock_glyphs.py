@@ -21,6 +21,7 @@ BUSY: Final = "⋯"
 EMPTY: Final = "∅"
 DEMO_ONLY: Final = "⊘"
 WARN: Final = "⚠"
+UNSURE: Final = "?"
 
 # Fields and concepts.
 FOOD: Final = "✎"
@@ -95,4 +96,7 @@ def source_glyph(source: str) -> str:
         "catering": DELIVERY,
         "claude": CLAUDE,
         "manual": FOOD,
+        "rough": BUSY,
+        "unsure": UNSURE,
+        "skipped": EMPTY,
     }.get(head, "≈")

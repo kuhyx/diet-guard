@@ -38,6 +38,7 @@ if TYPE_CHECKING:
 __all__ = [
     "consumption_band",
     "logged_slots_today",
+    "recent_entries",
     "remaining_budget",
     "today_entries",
     "today_total_kcal",
@@ -48,6 +49,12 @@ __all__ = [
 def today_entries() -> list[dict[str, object]]:
     """Return today's valid log entries (possibly empty)."""
     return load_log().get(_today(), [])
+
+
+def recent_entries(count: int) -> list[dict[str, object]]:
+    """Return the last ``count`` valid entries of any day, oldest first."""
+    entries = [entry for day in load_log().values() for entry in day]
+    return sorted(entries, key=lambda e: str(e.get("time", "")))[-count:]
 
 
 def today_total_kcal() -> float:

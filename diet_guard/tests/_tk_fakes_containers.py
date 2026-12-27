@@ -42,6 +42,13 @@ class FakeWidget:
     def __init__(self, *args: object, **kwargs: object) -> None:
         self.configured: dict[str, object] = dict(kwargs)
         self.packed = False
+        self.master = args[0] if args else None
+
+    def destroy(self) -> None:
+        self.packed = False
+
+    def focus_set(self) -> None:
+        """Focus is not modelled."""
 
     def pack(self, *args: object, **kwargs: object) -> FakeWidget:
         self.packed = True

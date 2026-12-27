@@ -14,18 +14,22 @@ from typing import TYPE_CHECKING
 
 from diet_guard import _gatelock_glyphs as g
 from diet_guard._budget import BudgetError, daily_budget
-from diet_guard._budget_derived import protein_target_g
 from diet_guard._foodbank import remember_food
+from diet_guard._foodbank_search import lookup_food
+from diet_guard._gatelock_dashtext import dashboard_text
 from diet_guard._gatelock_delivery import _PullFlows
 from diet_guard._gatelock_fillall import RECONCILE_LABELS, FillAllFlow, FillHooks
 from diet_guard._gatelock_lookup import LookupRunner
+from diet_guard._gatelock_nothing import NothingChoice, unknown_amount
 from diet_guard._gatelock_ui import ERR, FG, UNIT_GRAMS
+from diet_guard._portions import staple_nutrition
+from diet_guard._rough import ASK_AFTER, ROUGH, is_bankable, is_nothing, should_ask
 from diet_guard._slots import slot_label
-from diet_guard._state import entry_kcal, log_meal
+from diet_guard._state import log_meal
 from diet_guard._state_today import (
+    recent_entries,
     today_entries,
     today_total_kcal,
-    today_total_macros,
 )
 
 if TYPE_CHECKING:
@@ -34,13 +38,6 @@ if TYPE_CHECKING:
 # How long the "unlocking..." confirmation lingers before the window tears down.
 _UNLOCK_DELAY_MS = 1200
 
-# How many recent meals the dashboard lists.
-_DASHBOARD_ROWS = 5
-# ISO timestamp "YYYY-MM-DDTHH:MM:SS": HH:MM is characters 11..16.
-_TIME_SLICE = slice(11, 16)
-# Width a meal description is truncated to in the dashboard.
-_DASH_DESC_WIDTH = 22
-
 
 class _GateMealFlow(_PullFlows):
     """Submit/lookup/log flow for a logged food."""
@@ -48,11 +45,16 @@ class _GateMealFlow(_PullFlows):
     #: The off-thread food lookup, made on first use (it needs ``root``).
     _lookup: LookupRunner | None = None
 
+    #: The "nothing" question, made the first time it is asked.
+    _nothing: NothingChoice | None = None
+
     # -- slot walk ------------------------------------------------------------
 
     def _clear_inputs(self) -> None:
         """Empty the food fields, picker, preview, and basis for a new slot."""
         self._set_desc("")
+        if self._nothing is not None:
+            self._nothing.hide()
         self._widgets.amount_entry.delete(0, tk.END)
         self._vars.unit.set(UNIT_GRAMS)
         self._relabel_basis()
@@ -104,7 +106,7 @@ class _GateMealFlow(_PullFlows):
             return
 
         if values[0] is None:
-            self._begin_lookup(description)
+            self._submit_without_kcal(description)
             return
         nutrition = self._current_nutrition()
         if nutrition is None:
@@ -112,6 +114,28 @@ class _GateMealFlow(_PullFlows):
             self._widgets.macros.kcal.focus_set()
             return
         self._record(description, nutrition)
+
+    def _submit_without_kcal(self, description: str) -> None:
+        """Fill in a known food; log anything else at once, as a rough note.
+
+        A note never waits for the network or a number: Claude fills in the
+        macros later. A "nothing" typed again and again is asked about.
+        """
+        if is_nothing(description):
+            if not should_ask(recent_entries(ASK_AFTER)):
+                self._record(description, unknown_amount("manual"))
+                return
+            if self._nothing is None:
+                self._nothing = NothingChoice(
+                    self._widgets, self._record, self._get_desc
+                )
+            self._nothing.show()
+            self._set_status(f"{g.EMPTY} / {g.UNSURE}")
+            return
+        if lookup_food(description) or staple_nutrition(description):
+            self._begin_lookup(description)
+            return
+        self._record(description, unknown_amount(ROUGH, self._eaten_grams() or 0.0))
 
     def _begin_lookup(self, description: str) -> None:
         """Step 1: look the food up off the Tk thread; fill the form on return.
@@ -145,7 +169,8 @@ class _GateMealFlow(_PullFlows):
         log_meal(description, nutrition, self._slot_for_log())
         remember_food(description, nutrition)
         source = g.source_glyph(nutrition.source)
-        self._finish_slot(f"{nutrition.kcal:g} kcal {source}")
+        known = is_bankable(description, nutrition.source)
+        self._finish_slot(f"{nutrition.kcal:g} kcal {source}" if known else source)
 
     def _slot_for_log(self) -> int | None:
         """Return the slot to tag a log with -- None in demo (satisfies no slot).
@@ -204,7 +229,7 @@ class _GateMealFlow(_PullFlows):
     def _refresh_dashboard(self) -> None:
         """Recompute the prominent calorie headline and the detail panel."""
         self._vars.cal_headline.set(self._cal_headline_text())
-        self._vars.dashboard.set(self._dashboard_text())
+        self._vars.dashboard.set(dashboard_text())
 
     def _cal_headline_text(self) -> str:
         """Return the big calories-today line: consumed, target, and remaining."""
@@ -215,32 +240,6 @@ class _GateMealFlow(_PullFlows):
             return f"{consumed:g} kcal"
         left = round(budget - consumed, 1)
         return f"{consumed:g} / {budget:g} kcal   {g.BUDGET} {left:g}"
-
-    def _dashboard_text(self) -> str:
-        """Build the detail panel: recent meals, then macros and protein."""
-        lines = ["────────────────────────────────────────"]
-        entries = today_entries()
-        if entries:
-            for entry in entries[-_DASHBOARD_ROWS:]:
-                clock = str(entry.get("time", ""))[_TIME_SLICE]
-                desc = str(entry.get("desc", "?"))[:_DASH_DESC_WIDTH]
-                lines.append(
-                    f"  {clock:>5}  {desc:<{_DASH_DESC_WIDTH}}  "
-                    f"{entry_kcal(entry):>5.0f} kcal",
-                )
-        else:
-            lines.append(f"  {g.EMPTY}")
-        protein, carbs, fat = today_total_macros()
-        lines.append(
-            f"  {g.PROTEIN} {protein:g}  {g.CARBS} {carbs:g}  {g.FAT} {fat:g}  g"
-        )
-        target = protein_target_g()
-        if target is not None:
-            left = round(target - protein, 1)
-            lines.append(
-                f"  {g.PROTEIN} {protein:g} / {target:g} g  {g.BUDGET} {left:g} g"
-            )
-        return "\n".join(lines)
 
     def on_callback_error(self) -> None:
         """Surface an unexpected callback error without dropping the grab."""
