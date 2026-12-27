@@ -19,6 +19,7 @@ import 'package:diet_guard_app/screens/log_meal_future_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_logged_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_nav_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_progress.dart';
+import 'package:diet_guard_app/screens/log_meal_rough.dart';
 import 'package:diet_guard_app/screens/log_meal_sync_mixin.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
@@ -140,11 +141,19 @@ class _LogMealScreenState extends State<LogMealScreen>
       setState(() => _cue = CueState.next(_cue, CueKind.error, target.error!));
       return;
     }
+    final nutrition = await nutritionForCheck(
+      context,
+      desc,
+      _macros,
+      _source,
+      _suggestions,
+    );
+    if (nutrition == null || !mounted) return;
     LogFeedback.mealLogged(); // on the tap, before the write
     unawaited(withdrawClaude()); // else Claude would log it a second time
     final entry = await LogStorageService.instance.logMeal(
       desc,
-      nutritionFromControllers(_macros, _source),
+      nutrition,
       slotMinute: target.slot,
       when: target.when,
     );
@@ -181,19 +190,7 @@ class _LogMealScreenState extends State<LogMealScreen>
         claudeState == ClaudeButtonState.working ||
         claudeState == ClaudeButtonState.queued;
     return Scaffold(
-      appBar: due && !siteApp
-          ? null
-          : AppBar(
-              actions: logMealAppBarActions(
-                onFoodBank: onOpenFoodBank,
-                onHistory: onOpenHistory,
-                onCalendar: onOpenCalendar,
-                onSettings: onOpenSettings,
-                onBody: onOpenBody,
-                onMealPlans: onOpenMealPlans,
-                leading: buildDateActions(context),
-              ),
-            ),
+      appBar: due && !siteApp ? null : buildNavBar(buildDateActions(context)),
       floatingActionButton: siteApp && !typing ? const LockDemoButton() : null,
       body: SafeArea(
         child: SingleChildScrollView(

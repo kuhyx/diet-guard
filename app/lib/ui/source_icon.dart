@@ -2,6 +2,7 @@
 /// (`manual`, `food bank`, `catering`) that used to be printed on screen.
 library;
 
+import 'package:diet_guard_app/services/rough.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Icon for a stored entry `source` value; unknown values get a neutral dot.
@@ -9,6 +10,10 @@ IconData sourceIcon(String source) => switch (source) {
   'manual' => Icons.edit,
   'food bank' => Icons.restaurant_menu,
   'catering' => Icons.local_shipping,
+  'claude' => Icons.auto_awesome,
+  kRoughSource => Icons.hourglass_empty,
+  kUnsureSource => Icons.question_mark,
+  kSkippedSource => Icons.no_meals,
   _ => Icons.circle_outlined,
 };
 

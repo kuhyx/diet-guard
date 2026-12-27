@@ -28,6 +28,16 @@ You pick no slot. The app finds the slot for you.
   Then a meal in the last 60 min fills the next slot.
 - A day to come has its own slot row. You owe no slot on that day.
 
+## The check takes a meal with no kcal
+
+- You can log a meal with no kcal. The app makes a rough note at once.
+  The note fills the slot. The PC adds the kcal in the next 5 min.
+- The food bank may know the name. Then the app takes the kcal from there.
+- A typed 0 gives the meal a true 0.
+- You may type "nothing" twice. The third time in a row, the app asks you.
+  One sign means "I did not eat". The next sign means "I ate some food".
+- `log_meal_rough.dart` holds the code.
+
 ## The action row (1A)
 
 Photo (blue; tap = camera, long press = gallery; attached = tinted with a check

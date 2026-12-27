@@ -2,6 +2,7 @@ import 'package:diet_guard_app/screens/body_screen.dart';
 import 'package:diet_guard_app/screens/calendar_screen.dart';
 import 'package:diet_guard_app/screens/food_bank_screen.dart';
 import 'package:diet_guard_app/screens/history_screen.dart';
+import 'package:diet_guard_app/screens/log_meal_actions.dart';
 import 'package:diet_guard_app/screens/meal_plans_screen.dart';
 import 'package:diet_guard_app/screens/settings_screen.dart';
 import 'package:http/http.dart' as http;
@@ -24,6 +25,19 @@ mixin LogMealNavMixin<T extends StatefulWidget> on State<T> {
   /// the phone -- the settings preview and the reminder both updated while the
   /// row behind them did not.
   Future<void> onScheduleMayHaveChanged();
+
+  /// Normal mode's app bar: [leading], then a button per screen below.
+  AppBar buildNavBar(List<Widget> leading) => AppBar(
+    actions: logMealAppBarActions(
+      onFoodBank: onOpenFoodBank,
+      onHistory: onOpenHistory,
+      onCalendar: onOpenCalendar,
+      onSettings: onOpenSettings,
+      onBody: onOpenBody,
+      onMealPlans: onOpenMealPlans,
+      leading: leading,
+    ),
+  );
 
   /// Pushes the entry history screen.
   void onOpenHistory() {
