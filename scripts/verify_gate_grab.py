@@ -23,10 +23,17 @@ close that restores VT switching.
 
 ``--vt-switch`` is the third cause (2026-12-23, 32.7 s): the night lockdown moved
 the PC to tty1 and X stood still until the graphics driver had switched. It
-stops the private X server for 3 s three times. With a terminal switch the freeze
-is only logged (gatelock 0.18.2); without one it is reported, with the call the
-Tk thread stood in; when the PC itself stood still that long (a made-up pressure
-file), it is a ``pc.overload`` and not the gate's (gatelock 0.18.3).
+freezes the gate for 3 s four times:
+
+1. X stopped, with a terminal switch: only logged (gatelock 0.18.2).
+2. X stopped, the window on the monitor: a ``pc.overload``, not the gate's
+   (gatelock 0.18.5). On 2026-12-27 nouveau held X for up to 27 minutes at a
+   time; gatelock 0.18.4 reports this one as the gate's ``perf.slow``.
+3. The PC stood still (a made-up pressure file): a ``pc.overload`` too (0.18.3).
+4. The gate's own Tk thread blocks: ``perf.slow``, with the call it stood in.
+
+When the graphics card hangs, Xvfb hangs with it: add ``-extension GLX`` to its
+options, and it leaves the card alone.
 
 ``--no-xlib`` hides python-xlib and ``--no-vt-guard`` skips the worker: each
 reproduces its stall. Exit 0 only when the longest gap is under 1 s (the flags
@@ -77,7 +84,7 @@ def _sandbox_gate() -> None:
 
 
 def _vt_switch(tmp: Path) -> bool:
-    """Freeze X three times: a terminal switch, the gate's own stall, the PC's."""
+    """Freeze the gate four times: a VT switch, X's stall, the PC's, its own."""
     os.environ["XDG_STATE_HOME"] = str(tmp)
     from gatelock import error_report
 
@@ -107,38 +114,54 @@ def _vt_switch(tmp: Path) -> bool:
     gate = MealGate(demo_mode=False)
     reports: list[list[dict[str, object]]] = []
 
-    def freeze(terminal: str, stalled: float = 0) -> None:
+    def stop_x(terminal: str) -> None:
         os.kill(server, signal.SIGSTOP)
         try:
             time.sleep(FREEZE_S)
             active.write_text(f"{terminal}\n", encoding="ascii")
-            pressure(stalled)
         finally:
             os.kill(server, signal.SIGCONT)
+
+    def block(stalled: float) -> None:
+        def on_tk() -> None:
+            time.sleep(FREEZE_S)
+            pressure(stalled)
+
+        gate.root.after(0, on_tk)
+        time.sleep(FREEZE_S)
+
+    def seen() -> None:
         time.sleep(2)
         lines = spool.read_text(encoding="utf-8") if spool.exists() else ""
         reports.append([json.loads(line) for line in lines.splitlines()])
 
-    def all_three() -> None:
+    def all_four() -> None:
         time.sleep(2)
-        freeze("tty1")
-        freeze("tty1")
-        freeze("tty1", stalled=FREEZE_S)
+        stop_x("tty1")
+        seen()
+        stop_x("tty1")
+        seen()
+        block(FREEZE_S)
+        seen()
+        block(FREEZE_S)  # the total stands: the PC did not
+        seen()
 
-    worker = threading.Thread(target=all_three)
+    worker = threading.Thread(target=all_four)
     gate.root.after(0, worker.start)
     gate.root.after(500, lambda: _close_after(gate, worker))
     gate.run()
-    kinds = [[report["kind"] for report in seen] for seen in reports]
-    ok = kinds == [[], ["perf.slow"], ["perf.slow", "pc.overload"]]
-    stack = reports[1][0].get("stack") if reports[1] else None
+    last = reports[-1]
+    kinds = [report["kind"] for report in last]
+    counts = [len(found) for found in reports]
+    want = ([0, 1, 2, 3], ["pc.overload", "pc.overload", "perf.slow"])
+    ok = (counts, kinds) == want and bool(last[-1].get("stack"))
     sys.stdout.write(
-        f"freeze_s={FREEZE_S} reports after a VT switch, a freeze, the PC's freeze:"
-        f" {kinds} ok={ok}\nthe freeze stood at {stack}\n"
+        f"freeze_s={FREEZE_S} reports after a VT switch, X's freeze, the PC's, the"
+        f" gate's own: {counts} {kinds} ok={ok}\n"
     )
-    if len(reports[2]) > 1:
-        sys.stdout.write(f"the PC's: {reports[2][1]['error']}\n")
-    ok = ok and bool(stack)
+    for report in last:
+        what = report.get("error") or f"{report.get('operation')} {report.get('stack')}"
+        sys.stdout.write(f"{report['kind']}: {what}\n")
     return ok
 
 
