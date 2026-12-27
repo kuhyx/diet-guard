@@ -133,3 +133,6 @@ whole id space — every minute id *and* the legacy `0..23` hour ids an older
 build scheduled — not just the current schedule's slots. Otherwise a schedule
 change (or the upgrade itself) orphans ids it no longer contains, and they
 nag forever.
+
+The first note has the slot's `id`. The late note has the same `id`.
+So the late note takes the place of the first one.

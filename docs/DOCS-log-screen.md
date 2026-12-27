@@ -10,8 +10,8 @@
   back on exit and on `dispose`. `main.dart` sets no system-UI mode, so "back"
   means both bars visible. Only the food field, a fixed-height suggestion block,
   the macro fields (2 rows of 3) and the action row remain.
-- **Normal mode** (nothing due): the old screen minus the slot chips and Fill
-  all, plus the same action row. Notifications are unchanged.
+- `Normal mode`: you owe no slot. The app shows the old screen.
+  It has no slot chips and no Fill all. It keeps the row of signs.
 
 Until the first read of today's log the screen draws neither (no app-bar flash).
 `logMealClock` (`log_meal_due_mixin.dart`) is the clock; the suite pins it to
@@ -37,6 +37,19 @@ You pick no slot. The app finds the slot for you.
 - You may type "nothing" twice. The third time in a row, the app asks you.
   One sign means "I did not eat". The next sign means "I ate some food".
 - `log_meal_rough.dart` holds the code.
+
+## The phone asks you first
+
+- The app sends a note up to 30 min before a slot. The note makes one sound.
+  Its name has a `⏳` in front. You owe that slot no meal yet.
+- Each note has a `📷` key. You can hold the app sign to get the same key.
+  You can put the `DietGuard` key in the quick set of keys.
+- The key brings up `IMAGE_CAPTURE`. You take one shot of the food.
+  The app sends the shot to Claude at once. The new row lets you take it back.
+- The phone may miss a sync. Then the PC may hold a meal the phone lacks.
+  The phone waits 30 min. Then it says you owe the slot.
+- `due_slot_check.dart` picks the notes. `capture_requests.dart` gets the taps.
+  `log_meal_capture_mixin.dart` takes the shot.
 
 ## The action row (1A)
 
