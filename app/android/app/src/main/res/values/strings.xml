@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A launcher shortcut must have a label; the sign says what it opens. -->
+    <string name="capture">📷</string>
+</resources>

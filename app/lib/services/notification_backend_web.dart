@@ -36,7 +36,7 @@ class WebNotificationBackend implements NotificationBackend {
   }
 
   @override
-  Future<void> show(int slot, String title) async {
+  Future<void> show(int slot, String title, {bool upcoming = false}) async {
     // Posting without permission throws; a silent no-op matches this
     // service's degrade-quietly stance everywhere else.
     if (!_granted) return;

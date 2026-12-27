@@ -22,7 +22,10 @@ abstract class NotificationBackend {
 
   /// Posts (or replaces) the notification for [slot], titled with the slot's
   /// clock time and carrying no body text.
-  Future<void> show(int slot, String title);
+  ///
+  /// [upcoming] marks a slot that is not due yet: it makes a sound once, not
+  /// on every tick.
+  Future<void> show(int slot, String title, {bool upcoming = false});
 
   /// Removes the notification for [slot], if one is showing.
   Future<void> cancel(int slot);

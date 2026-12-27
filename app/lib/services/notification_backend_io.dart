@@ -1,6 +1,7 @@
 /// `flutter_local_notifications`-backed [NotificationBackend] (Android).
 library;
 
+import 'package:diet_guard_app/services/capture_requests.dart';
 import 'package:diet_guard_app/services/notification_backend.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
@@ -23,7 +24,14 @@ class LocalNotificationsBackend implements NotificationBackend {
     const settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
     );
-    await plugin.initialize(settings: settings);
+    await plugin.initialize(
+      settings: settings,
+      onDidReceiveNotificationResponse: _onResponse,
+    );
+    // A tap that started the app is reported here, not to the callback.
+    _onResponse(
+      (await plugin.getNotificationAppLaunchDetails())?.notificationResponse,
+    );
 
     // Re-create the channel so Android renames it if an install still shows
     // the old "Meal reminders" label.
@@ -38,6 +46,12 @@ class LocalNotificationsBackend implements NotificationBackend {
             importance: Importance.high,
           ),
         );
+  }
+
+  static void _onResponse(NotificationResponse? response) {
+    if (response?.actionId == captureActionId) {
+      CaptureRequests.instance.request();
+    }
   }
 
   /// Requests Android 13+'s runtime `POST_NOTIFICATIONS` permission.
@@ -62,13 +76,21 @@ class LocalNotificationsBackend implements NotificationBackend {
       Future.value();
 
   @override
-  Future<void> show(int slot, String title) async {
-    const details = NotificationDetails(
+  Future<void> show(int slot, String title, {bool upcoming = false}) async {
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         _channelId,
         _channelName,
         importance: Importance.high,
         priority: Priority.high,
+        onlyAlertOnce: upcoming,
+        actions: const [
+          AndroidNotificationAction(
+            captureActionId,
+            '📷',
+            showsUserInterface: true,
+          ),
+        ],
       ),
     );
     await plugin.show(id: slot, title: title, notificationDetails: details);

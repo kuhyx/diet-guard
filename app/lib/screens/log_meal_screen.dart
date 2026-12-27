@@ -13,6 +13,7 @@ import 'dart:async';
 import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_suggestion.dart';
 import 'package:diet_guard_app/screens/log_meal_actions.dart';
+import 'package:diet_guard_app/screens/log_meal_capture_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_claude_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_due_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_future_mixin.dart';
@@ -67,7 +68,8 @@ class _LogMealScreenState extends State<LogMealScreen>
         LogMealLoggedMixin<LogMealScreen>,
         LogMealNavMixin<LogMealScreen>,
         LogMealFutureMixin<LogMealScreen>,
-        LogMealClaudeMixin<LogMealScreen> {
+        LogMealClaudeMixin<LogMealScreen>,
+        LogMealCaptureMixin<LogMealScreen> {
   @override
   http.Client? get syncHttpClient => widget.httpClient;
   @override

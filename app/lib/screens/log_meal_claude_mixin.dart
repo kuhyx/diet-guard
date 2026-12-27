@@ -67,11 +67,14 @@ mixin LogMealClaudeMixin<T extends StatefulWidget>
       (claudeDesc.text.trim().isNotEmpty || photo != null);
 
   /// Attaches a photo from [origin]; backing out keeps the current one.
-  Future<void> attachPhoto(PhotoOrigin origin) async {
+  ///
+  /// Returns whether a new photo was attached.
+  Future<bool> attachPhoto(PhotoOrigin origin) async {
     final bytes = await photoSource.pick(origin);
-    if (!mounted || bytes == null) return;
+    if (!mounted || bytes == null) return false;
     setState(() => photo = bytes);
     warmClaude();
+    return true;
   }
 
   /// Drops the attached photo.

@@ -23,3 +23,22 @@ int slotForMeal(DateTime now, Set<int> logged, MealSchedule schedule) {
   final left = later.first - minute;
   return left <= kEarlyMinutes && left < minute - base ? later.first : base;
 }
+
+/// How long before a checkpoint the phone may offer the camera.
+///
+/// The background tick is 15 min apart at best, so two ticks fit in here and
+/// a late one still lands before the meal.
+const int kUpcomingMinutes = 30;
+
+/// Returns the slot to remind about *before* it is due, or null.
+///
+/// Only when nothing is overdue and a meal logged at [now] would fill that
+/// slot: a reminder that a meal does not answer would be a false alarm.
+/// Phone only, so `_slot_early.py` has no twin of it.
+int? upcomingSlot(DateTime now, Set<int> logged, MealSchedule schedule) {
+  if (missingSlots(now, logged, schedule).isNotEmpty) return null;
+  final slot = slotForMeal(now, logged, schedule);
+  final left = slot - minuteOfDay(now);
+  final near = left > 0 && left <= kUpcomingMinutes;
+  return near && !logged.contains(slot) ? slot : null;
+}

@@ -71,15 +71,24 @@ class NotificationService {
   /// complete by construction, since an orphan is by definition something
   /// showing. Only when that lookup fails does it fall back to the full
   /// sweep, paying the cost on that one tick to keep the guarantee.
-  Future<void> syncToSlots(List<int> dueSlots) async {
+  ///
+  /// [upcoming] is a slot to remind about before it is due; the same id then
+  /// carries its overdue reminder. A slot in [hold] keeps the reminder it has
+  /// and gets no new one: the caller does not know enough to do either.
+  Future<void> syncToSlots(
+    List<int> dueSlots, {
+    int? upcoming,
+    Set<int> hold = const {},
+  }) async {
     final due = dueSlots.toSet();
+    final keep = {...due, ...hold, ?upcoming};
     Iterable<int> stale;
     try {
-      stale = (await _backend.activeIds()).difference(due);
+      stale = (await _backend.activeIds()).difference(keep);
     } on Object {
       stale = [
         for (var id = 0; id < kMinutesPerDay; id++)
-          if (!due.contains(id)) id,
+          if (!keep.contains(id)) id,
       ];
     }
     for (final id in stale) {
@@ -89,6 +98,11 @@ class NotificationService {
       // The title is only the overdue slot's clock time (a number from the
       // user's own schedule); the launcher icon is the second channel.
       await _backend.show(slot, slotLabel(slot));
+    }
+    if (upcoming != null) {
+      // The hourglass is what tells "soon" from "overdue".
+      final title = '⏳ ${slotLabel(upcoming)}';
+      await _backend.show(upcoming, title, upcoming: true);
     }
   }
 }

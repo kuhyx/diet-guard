@@ -10,12 +10,21 @@
 library;
 
 import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard_app/models/slot_early.dart';
 import 'package:diet_guard_app/services/background_sync_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/notification_service.dart';
 import 'package:diet_guard_app/site_app.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
+
+/// How long a slot must be overdue before a tick whose sync failed says so.
+///
+/// After a failed sync the log may lack a meal the PC already has, and "you
+/// did not log this" would be wrong. Two ticks give the sync another go; an
+/// offline phone still reminds, only later.
+const int kUnsyncedGraceMinutes = 30;
 
 /// Reads the local log, computes today's due-but-unlogged slots as of
 /// [now] (defaults to the real clock), and syncs notifications to match.
@@ -52,23 +61,32 @@ Future<void> checkAndNotify({
   if (siteApp) return;
   await LogStorageService.init();
   final at = now ?? DateTime.now();
+  var synced = true;
   if (pullWhenDue) {
     // Reuses backgroundSyncPush's settings/isConfigured/try-catch guard rather
     // than reimplementing it: that path is already proven to work from a
     // WorkManager isolate, including the token read and singleton init.
-    await backgroundSyncPush(httpClient: httpClient);
+    synced = await backgroundSyncPush(httpClient: httpClient);
   }
   // Deliberately not init()ed here: `current` degrades to the default
   // schedule when the singleton is absent, and forcing initialisation would
   // reach path_provider from contexts that have no plugin channel (widget
   // tests, and the WorkManager isolate before main() has run). `main.dart`
   // owns the real init, the same way it does for the other stores.
-  final due = missingSlots(
-    at,
-    await LogStorageService.instance.loggedSlotsToday(),
-    MealScheduleService.current,
+  final logged = await LogStorageService.instance.loggedSlotsToday();
+  final schedule = MealScheduleService.current;
+  final due = missingSlots(at, logged, schedule);
+  final grace = synced ? 0 : kUnsyncedGraceMinutes;
+  final sure = due.where((slot) => minuteOfDay(at) - slot >= grace).toList();
+  // A PC has its own lock and no camera at hand. After a log on this phone the
+  // next reminder waits for the next tick: one right after a meal is noise.
+  final next = kIsWeb ? null : upcomingSlot(at, logged, schedule);
+  final announce = pullWhenDue && synced;
+  await _reconcileNotifications(
+    sure,
+    upcoming: announce ? next : null,
+    hold: {...due.skip(sure.length), if (!announce) ?next},
   );
-  await _reconcileNotifications(due);
 }
 
 /// Posts/cancels notifications for [due], swallowing platform failures.
@@ -80,10 +98,18 @@ Future<void> checkAndNotify({
 /// rather than `on Exception` because `flutter_local_notifications` reports
 /// an absent platform channel as a `LateInitializationError`, which is an
 /// `Error`.
-Future<void> _reconcileNotifications(List<int> due) async {
+Future<void> _reconcileNotifications(
+  List<int> due, {
+  required int? upcoming,
+  required Set<int> hold,
+}) async {
   try {
     await NotificationService.init();
-    await NotificationService.instance.syncToSlots(due);
+    await NotificationService.instance.syncToSlots(
+      due,
+      upcoming: upcoming,
+      hold: hold,
+    );
   } on Object {
     // Notifications are a nicety; nothing above depends on them.
   }
