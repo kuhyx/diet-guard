@@ -205,6 +205,7 @@ def test_restore_runs_inline_when_no_thread_can_start(
 def test_no_reassert_after_restore(mock_subprocess_run: MagicMock) -> None:
     """Once the lock restored VT switching, a late tick must not disable it."""
     _vt_guard.restore_after_reassert()
+    _join_worker()  # else the restore's own call can land after the reset
     mock_subprocess_run.reset_mock()
 
     _vt_guard.reassert_in_background()
