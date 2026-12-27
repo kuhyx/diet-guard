@@ -98,6 +98,48 @@ def _should_lock(emit: Callable[[str], None], *, autolog: bool = True) -> bool:
     return due
 
 
+def _run_window(emit: Callable[[str], None], *, demo: bool) -> bool:
+    """Open the gate window and block until it closes.
+
+    Args:
+        emit: A one-line output sink.
+        demo: Use safe demo mode for the window.
+
+    Returns:
+        False when no window could or had to open.
+    """
+    # At session start the timer can fire before the X display/auth cookie
+    # is ready; wait it out so the window opens instead of crashing on a
+    # "couldn't connect to display" TclError (see _gatelock.wait_for_display).
+    if not wait_for_display():
+        emit("display not ready yet; will retry on the next timer tick.")
+        return False
+    # Via the module object, not a bare name: ``MealGate`` is resolved by
+    # the lazy ``__getattr__`` above, and a test's ``patch.object`` sets a
+    # real module attribute that must win over it.
+    #
+    # Only the window build is guarded. Building it opens a python-xlib
+    # connection (gatelock's RandR enumeration) that the gatelock backend
+    # does not catch, so an X server that drops between the Tk probe above
+    # and this line raises ``DisplayConnectionError``. Treat that like the
+    # not-ready case: end now, with the lock released by ``finally``, and let
+    # the next timer tick retry. No retry loop here, so the failure path ends
+    # within a second.
+    try:
+        gate = sys.modules[__name__].MealGate(demo_mode=demo)
+    except NothingOwedError:
+        emit("logged on another device while waiting; no lock needed.")
+        return False
+    except display_error_types() as exc:
+        _logger.warning("X display dropped while building the gate: %s", exc)
+        emit(
+            "display dropped while opening the gate; will retry on the next timer tick."
+        )
+        return False
+    gate.run()
+    return True
+
+
 def cmd_gate(emit: Callable[[str], None], *, check: bool, demo: bool) -> int:
     """Run the log-to-unlock gate.
 
@@ -139,36 +181,8 @@ def cmd_gate(emit: Callable[[str], None], *, check: bool, demo: bool) -> int:
         emit("the gate is already running.")
         return 0
     try:
-        # At session start the timer can fire before the X display/auth cookie
-        # is ready; wait it out so the window opens instead of crashing on a
-        # "couldn't connect to display" TclError (see _gatelock.wait_for_display).
-        if not wait_for_display():
-            emit("display not ready yet; will retry on the next timer tick.")
+        if not _run_window(emit, demo=demo):
             return 0
-        # Via the module object, not a bare name: ``MealGate`` is resolved by
-        # the lazy ``__getattr__`` above, and a test's ``patch.object`` sets a
-        # real module attribute that must win over it.
-        #
-        # Only the window build is guarded. Building it opens a python-xlib
-        # connection (gatelock's RandR enumeration) that the gatelock backend
-        # does not catch, so an X server that drops between the Tk probe above
-        # and this line raises ``DisplayConnectionError``. Treat that like the
-        # not-ready case: end now, with the lock released by ``finally``, and let
-        # the next timer tick retry. No retry loop here, so the failure path ends
-        # within a second.
-        try:
-            gate = sys.modules[__name__].MealGate(demo_mode=demo)
-        except NothingOwedError:
-            emit("logged on another device while waiting; no lock needed.")
-            return 0
-        except display_error_types() as exc:
-            _logger.warning("X display dropped while building the gate: %s", exc)
-            emit(
-                "display dropped while opening the gate; "
-                "will retry on the next timer tick."
-            )
-            return 0
-        gate.run()
     finally:
         release_gate_lock(handle)
     # Publish only once ``run()`` has returned -- i.e. the mainloop has ended and

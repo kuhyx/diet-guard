@@ -48,7 +48,7 @@ _NOT_FOOD: Final = frozenset({UNSURE, SKIPPED, NOTHING})
 #: Entries in a row without food before "nothing" is asked about.
 ASK_AFTER: Final = 2
 
-_TRIM: Final = " \t\r\n.,!?-–—_/"
+_TRIM: Final = " \t\r\n.,!?-\u2013\u2014_/"
 _NOTHING_WORDS: Final = frozenset(
     {
         "",
