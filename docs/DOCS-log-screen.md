@@ -43,7 +43,8 @@ You pick no slot. The app finds the slot for you.
 - The app sends a note up to 30 min before a slot. The note makes one sound.
   Its name has a `⏳` in front. You owe that slot no meal yet.
 - Each note has a `📷` key. You can hold the app sign to get the same key.
-  You can put the `DietGuard` key in the quick set of keys.
+  The app shows `Add tile` once. This puts `DietGuard` in the quick set of keys.
+  `TileOffer.kt` shows it. It needs the right to send notes.
 - The key brings up `IMAGE_CAPTURE`. You take one shot of the food.
   The app sends the shot to Claude at once. The new row lets you take it back.
 - The phone may miss a sync. Then the PC may hold a meal the phone lacks.

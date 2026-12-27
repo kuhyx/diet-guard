@@ -16,10 +16,19 @@ class MainActivity : FlutterFragmentActivity() {
     private var capture: MethodChannel? = null
     private var launchedForCapture = false
 
+    // Opened from the launcher, so no camera is about to cover the screen.
+    private var plainOpen = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // A restored activity gets its old intent back; that tap is answered.
         launchedForCapture = savedInstanceState == null && wantsCapture(intent)
+        plainOpen = intent?.action == Intent.ACTION_MAIN
         super.onCreate(savedInstanceState)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (plainOpen) offerCaptureTile(this)
     }
 
     // The Dart end is lib/services/capture_requests.dart.
@@ -39,6 +48,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        plainOpen = intent.action == Intent.ACTION_MAIN
         if (wantsCapture(intent)) capture?.invokeMethod("capture", null)
     }
 
