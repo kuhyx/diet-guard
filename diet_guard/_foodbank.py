@@ -23,6 +23,7 @@ import time
 from diet_guard._coerce import as_float
 from diet_guard._constants import FOOD_BANK_FILE
 from diet_guard._estimator import Nutrition
+from diet_guard._rough import is_bankable
 
 _logger = logging.getLogger(__name__)
 
@@ -136,13 +137,15 @@ def remember_food(description: str, nutrition: Nutrition) -> None:
     """Record (or refresh) a food in the bank, bumping its use count.
 
     The latest macros win, so correcting a food's calories once fixes every
-    future suggestion.  A blank description is ignored.
+    future suggestion.  A blank description, "nothing" and a rough note
+    (:mod:`diet_guard._rough`) name no food and are ignored.
 
     Args:
         description: The user's free-text food name.
         nutrition: The macros to store for it.
     """
-    _upsert(description, nutrition, components=None)
+    if is_bankable(description, nutrition.source):
+        _upsert(description, nutrition, components=None)
 
 
 def _apply_upsert(

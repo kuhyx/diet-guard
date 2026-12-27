@@ -8,6 +8,8 @@ PERIOD AVERAGE SPEC (keep in sync with
   would make every gap in the log read as "well under budget", which is the
   exact opposite of the truth.  ``logged_days`` / ``elapsed_days`` travel with
   the average so a caller can show how much of the period it actually covers.
+  A day whose total is unknown (:func:`diet_guard._rough.counts_in_average`:
+  only "nothing", or a rough note not estimated yet) counts as not logged.
 * the yardstick is the **mean of the per-day budgets over those same logged
   days**, resolved through a
   :class:`~diet_guard._budget_history.BudgetSchedule` -- never today's budget.
@@ -44,6 +46,7 @@ import enum
 from typing import TYPE_CHECKING
 
 from diet_guard._daystatus import OVER_BUDGET_YELLOW_CEILING, day_total_kcal
+from diet_guard._rough import counts_in_average
 
 if TYPE_CHECKING:
     from diet_guard._budget_history import BudgetSchedule
@@ -142,7 +145,7 @@ def period_average(
     day = start
     while day <= end:
         key = day.isoformat()
-        if key in log:
+        if key in log and counts_in_average(log[key]):
             totals.append(day_total_kcal(log, key))
             budgets.append(schedule.for_day(key))
         day += timedelta(days=1)

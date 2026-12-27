@@ -6,7 +6,8 @@
 /// * yellow: `budget < total_kcal <= budget * kOverBudgetYellowCeiling`
 /// * red: `total_kcal > budget * kOverBudgetYellowCeiling`
 /// * notLogged: the day is absent from the log entirely (no valid,
-///   non-tombstoned entries).
+///   non-tombstoned entries), or its entries hold no calories and do not
+///   confirm it (`isBlankDay`).
 /// * ordering, worst to best: notLogged > red > yellow > green.
 /// * the logging streak breaks on a not-logged day.
 /// * the adherence streak breaks on a red or a not-logged day; yellow and
@@ -21,6 +22,7 @@ import 'package:diet_guard_app/models/day_status.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/services/budget_schedule.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/rough.dart';
 
 /// The multiplier defining the top of the "yellow" band above budget: a 20%
 /// margin, mirroring `diet_guard._constants.BUDGET_WARN_FRACTION` (0.80)'s
@@ -87,7 +89,7 @@ double dayTotalKcal(DayLog log, String day) =>
 /// zero kcal.
 DayStatus dayStatus(DayLog log, String day, int budget) {
   final entries = _validEntriesForDay(log, day).toList();
-  if (entries.isEmpty) return DayStatus.notLogged;
+  if (entries.isEmpty || isBlankDay(entries)) return DayStatus.notLogged;
   final total = sumKcal(entries);
   if (total <= budget) return DayStatus.green;
   if (total <= budget * kOverBudgetYellowCeiling) return DayStatus.yellow;
@@ -134,7 +136,8 @@ int _streak(
   DateTime? today,
 }) {
   var day = _dateOnly(today ?? DateTime.now());
-  if (statusMap[_dateKey(day)] == null) {
+  if ((statusMap[_dateKey(day)] ?? DayStatus.notLogged) ==
+      DayStatus.notLogged) {
     day = _addDays(day, -1);
   }
   var count = 0;

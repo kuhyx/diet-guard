@@ -13,6 +13,7 @@ from __future__ import annotations
 from diet_guard._coerce import as_float
 from diet_guard._estimator import Nutrition
 from diet_guard._foodbank import BankRecord, _apply_upsert, _write_bank
+from diet_guard._rough import is_bankable
 
 __all__ = ["rebuild_food_bank"]
 
@@ -60,6 +61,9 @@ def rebuild_food_bank(log: dict[str, list[dict[str, object]]]) -> dict[str, Bank
     )
     bank: dict[str, BankRecord] = {}
     for entry in entries:
+        # "nothing" and rough notes are not foods to suggest again.
+        if not is_bankable(str(entry.get("desc", "")), str(entry.get("source", ""))):
+            continue
         components = entry.get("components")
         component_names: list[str] | None = None
         if isinstance(components, list):

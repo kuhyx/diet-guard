@@ -13,6 +13,7 @@ import 'package:diet_guard_app/services/document_store.dart';
 import 'package:diet_guard_app/services/document_store_factory.dart';
 import 'package:diet_guard_app/services/fuzzy.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/rough.dart';
 import 'package:flutter/foundation.dart';
 
 part 'foodbank_service_manual.dart';
@@ -126,6 +127,8 @@ class FoodBankService {
           });
     final bank = <String, FoodBankRecord>{};
     for (final entry in entries) {
+      // "nothing" and rough notes are not foods to suggest again.
+      if (!isBankable(entry.desc, entry.source)) continue;
       final components = entry.components;
       if (components != null) {
         for (final component in components) {

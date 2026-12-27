@@ -6,7 +6,9 @@ DAY STATUS SPEC (keep in sync with ``app/lib/services/day_status_service.dart``)
 * yellow: ``budget < total_kcal <= budget * (1 + (1 - BUDGET_WARN_FRACTION))``
 * red: ``total_kcal > budget * (1 + (1 - BUDGET_WARN_FRACTION))``
 * not_logged: the day is absent from a filtered log (no valid,
-  non-tombstoned entries) -- see :func:`diet_guard._state.load_log`.
+  non-tombstoned entries) -- see :func:`diet_guard._state.load_log` -- or
+  its entries hold no calories and do not confirm it
+  (:func:`diet_guard._rough.is_blank_day`).
 * ordering, worst to best: not_logged > red > yellow > green.
 * the logging streak breaks on a not_logged day.
 * the adherence streak breaks on a red or a not_logged day; yellow and green
@@ -31,6 +33,7 @@ import enum
 from typing import TYPE_CHECKING
 
 from diet_guard._constants import BUDGET_WARN_FRACTION
+from diet_guard._rough import is_blank_day
 from diet_guard._state import entry_kcal, now_local
 
 if TYPE_CHECKING:
@@ -94,7 +97,7 @@ def day_status(log: DayLog, day: str, budget: int) -> DayStatus:
     Returns:
         The day's :class:`DayStatus`.
     """
-    if day not in log:
+    if day not in log or is_blank_day(log[day]):
         return DayStatus.NOT_LOGGED
     total = day_total_kcal(log, day)
     if total <= budget:
@@ -125,14 +128,14 @@ def _streak(
 ) -> int:
     """Count consecutive days ending at ``today`` whose status is in ``keeps``.
 
-    A ``today`` absent from ``status_map_`` (not yet logged) is skipped
+    A ``today`` absent from ``status_map_`` or not logged so far is skipped
     rather than treated as a break, so the streak does not appear broken
     every morning before the user has eaten; counting resumes from
     yesterday in that case. Any other day missing from ``keeps`` -- logged
     or not -- ends the streak normally.
     """
     day = today if today is not None else now_local().date()
-    if status_map_.get(day.isoformat()) is None:
+    if status_map_.get(day.isoformat()) in {None, DayStatus.NOT_LOGGED}:
         day -= timedelta(days=1)
     count = 0
     while status_map_.get(day.isoformat()) in keeps:

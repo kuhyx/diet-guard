@@ -1,0 +1,367 @@
+{
+  "_comment": "Rough-note rules, asserted by diet_guard/tests/test_rough.py and app/test/services/rough_test.dart.",
+  "nothing_words": [
+    "nothing",
+    " Nothing. ",
+    "NIC",
+    "none",
+    "-",
+    "—",
+    "n/a",
+    "0",
+    "I ate nothing!",
+    "nic nie jadłem",
+    ""
+  ],
+  "food_words": [
+    "nothing but a banana",
+    "nicely done steak",
+    "noodles",
+    "?? soup",
+    "banana",
+    "0% yoghurt",
+    "no idea, soup"
+  ],
+  "kinds": [
+    {
+      "entry": {
+        "desc": "nothing",
+        "kcal": 0,
+        "source": "food bank"
+      },
+      "kind": "nothing"
+    },
+    {
+      "entry": {
+        "desc": "Banana",
+        "kcal": 105,
+        "source": "manual"
+      },
+      "kind": "food"
+    },
+    {
+      "entry": {
+        "desc": "some chicken and potatoes",
+        "kcal": 0,
+        "source": "rough"
+      },
+      "kind": "rough"
+    },
+    {
+      "entry": {
+        "desc": "?",
+        "kcal": 0,
+        "source": "unsure"
+      },
+      "kind": "unsure"
+    },
+    {
+      "entry": {
+        "desc": "nothing",
+        "kcal": 0,
+        "source": "skipped"
+      },
+      "kind": "skipped"
+    },
+    {
+      "entry": {
+        "desc": "nothing",
+        "kcal": 300,
+        "source": "manual"
+      },
+      "kind": "food"
+    },
+    {
+      "entry": {
+        "desc": "water",
+        "kcal": 0,
+        "source": "manual"
+      },
+      "kind": "food"
+    }
+  ],
+  "days": [
+    {
+      "name": "only nothing",
+      "entries": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        },
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        }
+      ],
+      "blank": true,
+      "averaged": false
+    },
+    {
+      "name": "one lone nothing",
+      "entries": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        }
+      ],
+      "blank": true,
+      "averaged": false
+    },
+    {
+      "name": "nothing beside real food",
+      "entries": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        },
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        },
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        },
+        {
+          "desc": "Banana",
+          "kcal": 105,
+          "source": "manual"
+        }
+      ],
+      "blank": false,
+      "averaged": true
+    },
+    {
+      "name": "a confirmed fast",
+      "entries": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "skipped"
+        },
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "skipped"
+        }
+      ],
+      "blank": false,
+      "averaged": true
+    },
+    {
+      "name": "a confirmed skip and an unconfirmed one",
+      "entries": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "skipped"
+        },
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        }
+      ],
+      "blank": true,
+      "averaged": false
+    },
+    {
+      "name": "only a rough note",
+      "entries": [
+        {
+          "desc": "some chicken and potatoes",
+          "kcal": 0,
+          "source": "rough"
+        }
+      ],
+      "blank": true,
+      "averaged": false
+    },
+    {
+      "name": "a rough note beside real food",
+      "entries": [
+        {
+          "desc": "Banana",
+          "kcal": 105,
+          "source": "manual"
+        },
+        {
+          "desc": "some chicken and potatoes",
+          "kcal": 0,
+          "source": "rough"
+        }
+      ],
+      "blank": false,
+      "averaged": false
+    },
+    {
+      "name": "unknown food beside real food",
+      "entries": [
+        {
+          "desc": "Banana",
+          "kcal": 105,
+          "source": "manual"
+        },
+        {
+          "desc": "?",
+          "kcal": 0,
+          "source": "unsure"
+        }
+      ],
+      "blank": false,
+      "averaged": false
+    },
+    {
+      "name": "water only",
+      "entries": [
+        {
+          "desc": "water",
+          "kcal": 0,
+          "source": "manual"
+        }
+      ],
+      "blank": false,
+      "averaged": true
+    },
+    {
+      "name": "no entries",
+      "entries": [],
+      "blank": false,
+      "averaged": true
+    }
+  ],
+  "ask": [
+    {
+      "recent": [],
+      "ask": false
+    },
+    {
+      "recent": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        }
+      ],
+      "ask": false
+    },
+    {
+      "recent": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        },
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        }
+      ],
+      "ask": true
+    },
+    {
+      "recent": [
+        {
+          "desc": "Banana",
+          "kcal": 105,
+          "source": "manual"
+        },
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "skipped"
+        },
+        {
+          "desc": "?",
+          "kcal": 0,
+          "source": "unsure"
+        }
+      ],
+      "ask": true
+    },
+    {
+      "recent": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        },
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        },
+        {
+          "desc": "Banana",
+          "kcal": 105,
+          "source": "manual"
+        }
+      ],
+      "ask": false
+    },
+    {
+      "recent": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        },
+        {
+          "desc": "some chicken and potatoes",
+          "kcal": 0,
+          "source": "rough"
+        }
+      ],
+      "ask": false
+    },
+    {
+      "recent": [
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        },
+        {
+          "desc": "Banana",
+          "kcal": 105,
+          "source": "manual"
+        },
+        {
+          "desc": "nothing",
+          "kcal": 0,
+          "source": "food bank"
+        }
+      ],
+      "ask": false
+    }
+  ],
+  "bankable": [
+    {
+      "desc": "Banana",
+      "source": "manual",
+      "bankable": true
+    },
+    {
+      "desc": "nothing",
+      "source": "food bank",
+      "bankable": false
+    },
+    {
+      "desc": "some chicken",
+      "source": "rough",
+      "bankable": false
+    },
+    {
+      "desc": "some chicken",
+      "source": "claude",
+      "bankable": true
+    }
+  ]
+}

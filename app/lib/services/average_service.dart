@@ -37,6 +37,7 @@ import 'package:diet_guard_app/models/period_average.dart';
 import 'package:diet_guard_app/services/budget_schedule.dart';
 import 'package:diet_guard_app/services/day_status_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/services/rough.dart';
 
 /// Classifies [avgKcal] against [avgBudget].
 AverageBand bandFor(double avgKcal, double avgBudget) {
@@ -87,7 +88,8 @@ PeriodAverage periodAverage(
     elapsedDays++;
     final key = dateKey(day);
     final entries = (log[key] ?? const []).where((e) => !e.deleted);
-    if (entries.isEmpty) continue;
+    // Only "nothing", or a rough note not estimated yet: total unknown.
+    if (entries.isEmpty || !countsInAverage(entries)) continue;
     loggedDays++;
     totalKcal += sumKcal(entries);
     totalBudget += schedule.forDay(key);
