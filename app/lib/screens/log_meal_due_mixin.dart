@@ -6,12 +6,13 @@
 /// because `log_meal_screen.dart` is at the repo's 250-line ceiling.
 ///
 /// Slot arithmetic is not touched here: due slots come from `missingSlots`
-/// and the nearest-slot rule from `slotForLog`, both in `models/slot.dart`.
+/// in `models/slot.dart`, the rule for "now" from `models/slot_early.dart`.
 library;
 
 import 'dart:async';
 
 import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard_app/models/slot_early.dart';
 import 'package:diet_guard_app/screens/log_meal_sync_mixin.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:flutter/services.dart';
@@ -58,13 +59,13 @@ mixin LogMealDueMixin<T extends StatefulWidget> on LogMealSyncMixin<T> {
   /// Whether the screen is in due mode.
   bool get dueMode => slotsLoaded && dueSlots.isNotEmpty;
 
-  /// The slot a log or a send lands in: the oldest due slot, else the slot
-  /// nearest [screenNow] (`slotForLog`).
+  /// The slot a log or a send lands in: the oldest due slot, else the last
+  /// one that passed, or the next when that is covered and this one is near.
   int get targetSlot =>
       pickedSlot ??
       (dueSlots.isNotEmpty
           ? dueSlots.first
-          : slotForLog(screenNow, MealScheduleService.current));
+          : slotForMeal(screenNow, loggedSlots, MealScheduleService.current));
 
   /// A slot tapped in today's row, which only the public build shows.
   int? pickedSlot;

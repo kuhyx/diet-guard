@@ -69,6 +69,15 @@ EDGE_SCHEDULES: list[Triple] = [
 ]
 
 DEFAULT: Triple = (8 * H, 20 * H, 4)
+
+#: Schedules ``slot_for_meal`` is pinned on: wide gaps, the user's 165 min
+#: ones, and one so tight that "nearer" decides before the 60 minutes do.
+EARLY_SCHEDULES: list[Triple] = [
+    DEFAULT,
+    (8 * H, 19 * H, 5),
+    (22 * H, 1439, 3),
+]
+
 SATISFIED: list[tuple[str, Triple, list[int]]] = [
     ("empty input satisfies nothing", DEFAULT, []),
     # Logged 07:00 and 10:00 under 07:00-19:00 x5, then the schedule moved.

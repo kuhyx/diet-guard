@@ -23,6 +23,7 @@ from diet_guard._meal_schedule import (
     schedule_from_wire,
     schedule_to_wire,
 )
+from diet_guard._slot_early import slot_for_meal
 from diet_guard._slot_wire import entry_slot_minute, slot_fields
 from diet_guard._slots import (
     current_slot,
@@ -63,6 +64,7 @@ def _at(minute: int) -> datetime:
 
 #: Every section the builder writes; a missing file fails by name, up front.
 _SECTIONS = (
+    "early",
     "entry_slot_minute",
     "labels",
     "missing",
@@ -99,6 +101,15 @@ def test_schedules(vectors: dict[str, Any]) -> None:
         assert schedule.enforcement_end_minute == row["enforcement_end_minute"]
         assert schedule_to_wire(schedule) == row["wire"], row["input"]
         assert schedule_from_wire(row["wire"]) == normalized, row["input"]
+
+
+def test_early(vectors: dict[str, Any]) -> None:
+    """A meal just before a slot counts for it once the last one is covered."""
+    assert {row["slot"] in row["logged"] for row in vectors["early"]} == {True, False}
+    for row in vectors["early"]:
+        schedule, now = _schedule(row["schedule"]), _at(row["minute"])
+        where = (row["schedule"], row["minute"], row["logged"])
+        assert slot_for_meal(now, set(row["logged"]), schedule) == row["slot"], where
 
 
 def test_time_edges(vectors: dict[str, Any]) -> None:

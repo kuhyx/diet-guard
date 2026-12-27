@@ -20,11 +20,13 @@ Until the first read of today's log the screen draws neither (no app-bar flash).
 
 ## Slot targeting
 
-No slot picker. Due mode: both the check and the sparkle target the **oldest
-due slot** (`dueSlots.first`). Normal mode: `slotForLog` (nearest). The integer
-slot maths in `models/slot.dart` is untouched. A *future* date (the app bar's date icon,
-normal mode only) keeps its own slot row, because it has no due slots to derive
-from.
+You pick no slot. The app finds the slot for you.
+
+- If you owe a slot, the check and the spark fill the first one.
+- If you owe none, `slotForMeal` finds the slot.
+  It takes the last slot that passed. That slot may hold a meal by then.
+  Then a meal in the last 60 min fills the next slot.
+- A day to come has its own slot row. You owe no slot on that day.
 
 ## The action row (1A)
 

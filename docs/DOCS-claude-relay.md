@@ -61,7 +61,7 @@ be wrong.
 | `kind` | exactly `"meal"`; anything else -> `unknown_kind` |
 | `body.text` | optional string, 1..2000 chars after trim |
 | `body.photo_jpeg_b64` | optional standard base64 of a JPEG (starts `FFD8`), longest side <= ~1024 px, <= 600 000 base64 chars |
-| `body.client_slot_min` | required int 0..1439: the slot the phone would use now (its own `slotForLog`) |
+| `body.client_slot_min` | required int 0..1439: the slot the phone would use now (its own `slotForMeal`) |
 | `body.mode` | required: `"due"` or `"normal"` |
 
 At least one of `text` / `photo_jpeg_b64` is required. An invalid body gets

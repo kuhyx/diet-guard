@@ -37,6 +37,7 @@ from diet_guard._meal_schedule import (
     schedule_from_wire,
     schedule_to_wire,
 )
+from diet_guard._slot_early import EARLY_MINUTES, slot_for_meal
 from diet_guard._slot_wire import entry_slot_minute, slot_fields
 from diet_guard._slots import (
     current_slot,
@@ -120,6 +121,25 @@ def _slot_field_row(minute: int) -> dict[str, object]:
         return {"minute": minute, "error": True}
 
 
+def _early_rows(triple: cases.Triple) -> list[object]:
+    """Return ``slot_for_meal`` around each edge, last slot covered and not."""
+    schedule = MealSchedule(*triple)
+    slots = schedule.slots()
+    edges = {after - EARLY_MINUTES for after in slots}
+    edges |= {(a + b) // 2 for a, b in pairwise(slots)} | {*slots}
+    minutes = {m + d for m in edges for d in (-1, 0, 1)}
+    return [
+        {
+            "schedule": list(triple),
+            "minute": m,
+            "logged": sorted(logged),
+            "slot": slot_for_meal(_at(m), logged, schedule),
+        }
+        for m in sorted(m for m in minutes if 0 <= m < MINUTES_PER_DAY)
+        for logged in (set(), {slot_for_log(_at(m), schedule)})
+    ]
+
+
 def _missing_row(triple: cases.Triple, minute: int, logged: list[int]) -> object:
     """Return the unsatisfied elapsed slots at ``minute`` given ``logged``."""
     missing = missing_slots(_at(minute), set(logged), MealSchedule(*triple))
@@ -165,6 +185,7 @@ def build() -> dict[str, object]:
     return {
         "schedules": [_schedule_row(t) for t in cases.SCHEDULES],
         "time_edges": [_edge_row(t, m) for t, s in edge for m in _edge_minutes(s)],
+        "early": [row for t in cases.EARLY_SCHEDULES for row in _early_rows(t)],
         "missing": [_missing_row(*case) for case in cases.MISSING],
         "nearest": [
             {"schedule": list(t), "minute": m, "nearest": nearest_slot(m, s)}

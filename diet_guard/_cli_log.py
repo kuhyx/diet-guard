@@ -22,9 +22,11 @@ from diet_guard._kuchnia_import import refresh_delivery_once
 from diet_guard._meal_schedule_store import current_schedule
 from diet_guard._portions import DEFAULT_ITEM_GRAMS, estimate_unit_grams
 from diet_guard._resolve import ManualMacros, resolve_nutrition
+from diet_guard._slot_early import slot_for_meal
 from diet_guard._slot_wire import parse_hhmm
-from diet_guard._slots import resolve_future_when, slot_for_log, slot_label
+from diet_guard._slots import resolve_future_when, slot_label
 from diet_guard._state import log_meal, now_local
+from diet_guard._state_today import logged_slots_today
 from diet_guard._sync_events import publish_after_log_detached
 
 if TYPE_CHECKING:
@@ -126,7 +128,8 @@ def _resolve_target(
             combination -- see :func:`diet_guard._slots.resolve_future_when`.
     """
     if portion.date is None or portion.hour is None:
-        return None, slot_for_log(now_local(), schedule)
+        logged = logged_slots_today(schedule)
+        return None, slot_for_meal(now_local(), logged, schedule)
     slot = parse_hhmm(portion.hour)
     when = resolve_future_when(portion.date, slot, schedule, now_local())
     return when, slot

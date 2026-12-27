@@ -145,6 +145,8 @@ only); the CLI, gate and phone show both.
   first slot, after the enforcement window → the last slot) must stay
   byte-identical across Python and Dart; do NOT widen `elapsed_slots`, which
   would make every slot fall due at the end of the day.
+  `slot_for_meal`/`slotForMeal` (`_slot_early.py`, `slot_early.dart`) sit on top:
+  a meal in the hour before a slot counts for it once the last slot is covered.
 - Don't reintroduce floating point into the slot derivation. Python's `round`
   is banker's (`round(2.5) == 2`), Dart's is half-away-from-zero
   (`2.5.round() == 3`), so a float path silently desyncs the two devices —

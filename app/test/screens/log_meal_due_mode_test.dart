@@ -113,6 +113,23 @@ void main() {
     });
   });
 
+  testWidgets('a meal just before the next slot counts for it', (tester) async {
+    pinLogMealClock(15, 10); // 12:00 is covered, 16:00 opens in 50 min
+    await tester.runAsync(() async {
+      for (final minute in [480, 720]) {
+        await LogStorageService.instance.logMeal(
+          'seed$minute',
+          _plain,
+          slotMinute: minute,
+        );
+      }
+      await open(tester);
+      await logTyped(tester, 'early dinner');
+      final last = (await LogStorageService.instance.todayEntries()).last;
+      expect(last.slotMinute, 960);
+    });
+  });
+
   testWidgets('the status bar hides in due mode and returns afterwards', (
     tester,
   ) async {

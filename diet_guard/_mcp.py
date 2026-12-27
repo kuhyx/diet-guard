@@ -47,12 +47,14 @@ from diet_guard._mcp_server import APPENDS, logger, mcp
 from diet_guard._meal_schedule import is_wire_int
 from diet_guard._meal_schedule_store import current_schedule
 from diet_guard._resolve import ManualMacros, resolve_nutrition
+from diet_guard._slot_early import slot_for_meal
 from diet_guard._slot_wire import parse_hhmm
-from diet_guard._slots import day_slots, slot_for_log, slot_label
+from diet_guard._slots import day_slots, slot_label
 from diet_guard._state import (
     log_meal as record_meal,
 )
 from diet_guard._state import now_local
+from diet_guard._state_today import logged_slots_today
 from diet_guard._sync_events import publish_after_log
 
 _HOURS_PER_DAY = 24
@@ -92,7 +94,7 @@ def _resolve_slot_arg(slot: int | str | None) -> int:
     """
     schedule = current_schedule()
     if slot is None:
-        return slot_for_log(now_local(), schedule)
+        return slot_for_meal(now_local(), logged_slots_today(schedule), schedule)
     if isinstance(slot, str):
         minute = parse_hhmm(slot)
     elif is_wire_int(slot) and 0 <= slot < _HOURS_PER_DAY:
@@ -142,7 +144,7 @@ def log_meal(
         slot: The meal slot to satisfy, as ``"HH:MM"`` (e.g. ``"07:15"``) or
             a legacy int hour (e.g. ``12`` for 12:00); it must be one of
             today's slots (see ``get_slots``).  When omitted (or None) it
-            falls back to ``slot_for_log``, which clamps to a real slot rather
+            falls back to ``slot_for_meal``, which clamps to a real slot rather
             than returning None, so the entry always satisfies some slot.
             ``target_slot`` in the result is the slot's minute of day.
         confirm: Set ``True`` to actually append the entry; otherwise preview.

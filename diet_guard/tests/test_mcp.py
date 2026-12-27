@@ -149,13 +149,15 @@ class TestLogMealGate:
         with (
             patch.object(_mcp, "resolve_nutrition", return_value=_nutrition()),
             patch.object(_mcp, "ManualMacros") as manual,
-            patch.object(_mcp, "slot_for_log", return_value=480),
+            patch.object(_mcp, "slot_for_meal", return_value=480) as slot_for_meal,
+            patch.object(_mcp, "logged_slots_today", return_value={480}),
             patch.object(_mcp, "now_local"),
             patch.object(_mcp, "record_meal") as record,
         ):
             out = _mcp.log_meal("apple")
         manual.assert_not_called()
         record.assert_not_called()
+        assert slot_for_meal.call_args.args[1] == {480}
         assert out["preview"] is True
         assert out["target_slot"] == 480
 

@@ -15,6 +15,7 @@ import 'dart:io';
 
 import 'package:diet_guard_app/models/meal_schedule.dart';
 import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard_app/models/slot_early.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The repo root, found by walking up from wherever `flutter test` runs.
@@ -36,6 +37,7 @@ Directory get _fixtureDir =>
 
 /// Every section the builder writes; a missing file fails by name, up front.
 const _sections = [
+  'early',
   'entry_slot_minute',
   'labels',
   'missing',
@@ -83,6 +85,20 @@ void main() {
         _sectionFile(name).existsSync(),
         isTrue,
         reason: 'fixture section missing at ${_sectionFile(name).path}',
+      );
+    }
+  });
+
+  test('early: a meal just before a slot counts for it', () {
+    for (final row in rows('early')) {
+      expect(
+        slotForMeal(
+          _at(row['minute'] as int),
+          _ints(row['logged']).toSet(),
+          _schedule(row['schedule']),
+        ),
+        row['slot'],
+        reason: '$row',
       );
     }
   });
