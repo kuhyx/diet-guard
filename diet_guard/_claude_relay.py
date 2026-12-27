@@ -3,7 +3,8 @@
 One SSE stream on ``requests`` does the waiting (``rtdb_relay.sse`` reconnects
 forever with backoff). The only timers are fault retries: an unconfigured or
 locked relay (no session, no passphrase, wrong key) writes nothing and is
-tried again every :data:`RETRY_S`.
+tried again every :data:`RETRY_S`. Beside it runs the one periodic job, the
+rough-note sweep (:mod:`diet_guard._rough_sweep`), which needs no relay.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from rtdb_relay.sse import StreamCancelledError
 
 from diet_guard import _claude_connect, _device
 from diet_guard._claude_worker import MealHandler, MealServer
+from diet_guard._rough_sweep import RoughSweeper
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
@@ -29,17 +31,22 @@ async def serve(
 ) -> None:
     """Connect and serve until cancelled; a setup failure waits and retries."""
     worker = f"claude-{_device.device_id()}"
-    while True:
-        try:
-            rtdb = await _claude_connect.connect_sealed()
-        except _claude_connect.RelaySetupError as err:
-            _logger.warning("relay not started, nothing written: %s", err)
-            await sleep(RETRY_S)
-            continue
-        try:
-            await MealServer(rtdb, worker, MealHandler()).run()
-        finally:
-            await rtdb.aclose()
+    handler = MealHandler()
+    sweep = asyncio.ensure_future(RoughSweeper(handler.log_lock).run())
+    try:
+        while True:
+            try:
+                rtdb = await _claude_connect.connect_sealed()
+            except _claude_connect.RelaySetupError as err:
+                _logger.warning("relay not started, nothing written: %s", err)
+                await sleep(RETRY_S)
+                continue
+            try:
+                await MealServer(rtdb, worker, handler).run()
+            finally:
+                await rtdb.aclose()
+    finally:
+        sweep.cancel()
 
 
 def main() -> int:

@@ -28,4 +28,10 @@ two moments it runs, and the rules around them.
   and last the newest logged weight into `w` via `_phone_weight`).
   `_sync_refresh.pull_peer_logs()` is for anything a user waits on. What must
   follow every tick goes in `run_sync`, not `cmd_sync` (the PC never runs it).
+- The PC tries a failed push again. `publish_after_log` makes the file
+  `.publish_pending` first. A good push drops the file.
+  The next gate tick finds the file and does the push again.
+- The gate may wait its turn. Then `take_turn` pulls the logs.
+  It reads the slots again. If you owe no slot, it shows no window.
+- Claude's loop on the PC pulls the logs each 5 min too.
 - Accepted trade: a PC neither logging nor locking does not pull.

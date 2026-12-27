@@ -182,6 +182,12 @@ unit lives at the repo root with the other two, `install.sh` installs it).
   node, so requests that arrived while the PC was off are served in order.
 - Waits are only for faults: the e2e unlock and a failed pre-pull retry
   every 60 s / 30 s while something is pending. No idle timer.
+- One more loop checks the logs for rough notes each 5 min.
+  First it pulls the logs. Claude reads each note and makes a guess.
+  The PC drops the note. It adds the meal in the same slot.
+  Two PCs give the meal the same key, so you get one meal.
+  A note may name no food. The third miss gives it the source `unsure`.
+  `_rough_sweep.py` holds the code.
 - Session: the worker shares the sync's own Firebase session,
   `~/.config/diet_guard/firebase_auth.json` (app name `diet_guard`); there is
   no separate seed. Sharing is safe: the worker's pull and publish already go

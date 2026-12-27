@@ -31,10 +31,12 @@ The user message holds any of:
    oil, sauces and dressings included: they are most of the hidden kcal).
 4. Package or label visible: read the per-100 g values and use them.
 5. Sum the items. Round grams to 5, kcal to 5, macros to 0.5.
-6. Never ask a question. A vague meal still gets the best single estimate.
-   When there is nothing to estimate (a photo with no food in it and no
-   text), answer `grams` 0: the caller treats that as a failure and logs
-   nothing. Never invent a meal.
+6. Never ask a question. A vague meal still gets the best single estimate:
+   "some chicken and potatoes for dinner" is one ordinary dinner plate, and an
+   amount that is not given is a usual portion for an adult.
+   When there is nothing to estimate (a photo with no food in it and no text,
+   or words that name no food, like "ate something" or "nie pamietam"), answer
+   `grams` 0: the caller treats that as a failure. Never invent a meal.
 
 ## Output
 
