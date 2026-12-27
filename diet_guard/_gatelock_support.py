@@ -29,6 +29,14 @@ _DISPLAY_WAIT_TIMEOUT_S = 60.0
 _DISPLAY_POLL_INTERVAL_S = 1.0
 
 
+class NothingOwedError(Exception):
+    """Every slot was logged while the gate waited for the screen.
+
+    Here rather than in :mod:`._gatelock_turn`, which raises it, so the CLI can
+    name it without importing the sync stack.
+    """
+
+
 def _display_is_ready() -> bool:
     """Return True if a Tk root can connect to the X display right now.
 

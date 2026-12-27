@@ -85,6 +85,10 @@ def state_redirects(tmp_path: Path) -> list[_patch[object]]:
             tmp_path / ".gate.lock",
         ),
         patch(
+            "diet_guard._sync_events.PUBLISH_PENDING_FILE",
+            tmp_path / ".publish_pending",
+        ),
+        patch(
             "diet_guard._sync_client.SYNC_TOKEN_FILE",
             tmp_path / "sync_token",
         ),
@@ -133,6 +137,8 @@ def state_redirects(tmp_path: Path) -> list[_patch[object]]:
         patch("diet_guard._cli_gate.pull_peer_logs", return_value=None),
         # The open gate window's 30 s background pull: a third entry point.
         patch("diet_guard._gatelock_peerpull.pull_peer_logs", return_value=None),
+        # The pull after a long wait behind another locker.
+        patch("diet_guard._gatelock_turn.pull_peer_logs", return_value=None),
         # The catering credentials and its cached session cookie. Redirected
         # for the same reason as `sync_token`: `_test_guard` raises on any
         # write under the real ~/.config/diet_guard, and a test that logs in

@@ -49,6 +49,7 @@ _REDIRECTED_CONSTANTS = {
     "FOOD_BANK_FILE": "_foodbank",
     "MANUAL_BANK_FILE": "_foodbank_manual",
     "MEAL_PLANS_FILE": "_meal_plans",
+    "PUBLISH_PENDING_FILE": "_sync_events",
 }
 
 

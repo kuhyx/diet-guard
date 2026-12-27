@@ -96,6 +96,8 @@ DEFAULT_PORTION_GRAMS: float = 100.0
 # cutoff come from the user's schedule (``_meal_schedule``), not constants here.
 # flock single-instance guard: stops a timer from stacking lock windows.
 GATE_LOCK_FILE: Path = DATA_DIR / ".gate.lock"
+# Exists while a meal logged here has not reached the shared store.
+PUBLISH_PENDING_FILE: Path = DATA_DIR / ".publish_pending"
 
 # --- Sync (cross-device log merge) ------------------------------------------
 # GitHub is used purely as dumb file storage via the REST Contents API (not a

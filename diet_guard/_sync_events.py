@@ -21,6 +21,12 @@ The trade this makes explicit: a PC that is on but neither logging nor locking
 no longer pulls at all, so an inbound phone edit lands at the next log or lock
 rather than within 15 min.  That is bounded by the meal-slot spacing, since a
 day that goes unlogged raises a lock by construction.
+
+A publish that fails is retried: a marker file is set before the tick and
+removed when it completes, so an outage or a shutdown in the middle leaves it
+behind, and the gate's next not-due timer tick publishes again
+(:func:`publish_pending`). Without it the phone kept asking for a meal logged
+here until the next log or lock (seen 2026-12-24, twice).
 """
 
 from __future__ import annotations
@@ -30,6 +36,8 @@ import logging
 import sys
 import threading
 from typing import TYPE_CHECKING
+
+from diet_guard._constants import PUBLISH_PENDING_FILE
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -51,6 +59,23 @@ def __getattr__(name: str) -> object:
     return import_module("diet_guard._sync").pull_shared_log
 
 
+def publish_pending() -> bool:
+    """Whether an earlier publish from this machine did not complete."""
+    return PUBLISH_PENDING_FILE.exists()
+
+
+def _mark_pending(*, pending: bool) -> None:
+    """Set or remove the marker; losing it only costs the retry."""
+    try:
+        if pending:
+            PUBLISH_PENDING_FILE.parent.mkdir(parents=True, exist_ok=True)
+            PUBLISH_PENDING_FILE.touch()
+        else:
+            PUBLISH_PENDING_FILE.unlink(missing_ok=True)
+    except OSError as exc:
+        _logger.warning("could not update the publish marker: %s", exc)
+
+
 def publish_after_log() -> str | None:
     """Run a full sync tick after a local write, swallowing any outage.
 
@@ -63,10 +88,13 @@ def publish_after_log() -> str | None:
         it could not -- callers that have somewhere to show it (the CLI) print
         it; callers that do not (the gate, the MCP tool) let it fall to the log.
     """
+    _mark_pending(pending=True)
     reason = sys.modules[__name__].pull_shared_log()
     if reason is not None:
         _logger.info("post-log sync skipped: %s", reason)
-    return reason
+        return reason
+    _mark_pending(pending=False)
+    return None
 
 
 def publish_after_log_detached(on_failure: Callable[[str], None]) -> None:

@@ -47,7 +47,6 @@ from gatelock import (
     LockConfig,
     LockWindow,
     SurfaceInfo,
-    wait_for_turn,
 )
 
 from diet_guard import _errors, _vt_guard
@@ -60,6 +59,7 @@ from diet_guard._gatelock_groups import GateWidgetsGroup
 from diet_guard._gatelock_lockfile import acquire_gate_lock, release_gate_lock
 from diet_guard._gatelock_logo import place_logo
 from diet_guard._gatelock_peerpull import arm_peer_pull
+from diet_guard._gatelock_turn import take_turn
 from diet_guard._gatelock_ui import GateCallbacks, make_vars
 from diet_guard._hold import watch_hold
 from diet_guard._meal_schedule_store import current_schedule
@@ -122,7 +122,6 @@ class MealGate(_GateCalendar):
         """
         _assert_not_under_pytest()
         self.demo_mode = demo_mode
-        self._pending = _pending_slots(demo_mode=demo_mode)
         # All mutable logical state lives in one bundle (see _GateState).
         self._state = _GateState()
         self.root = GateRoot()
@@ -143,8 +142,9 @@ class MealGate(_GateCalendar):
         )
         arbiter.publish()
         # Wait, nothing on screen, for a stronger claim: "later", never "skip".
-        wait_for_turn(arbiter)
-        arbiter.acquire_holder()
+        self._pending = take_turn(
+            self.root, arbiter, lambda: _pending_slots(demo_mode=demo_mode)
+        )
         self._lock = LockWindow(self.root, config, hooks=self, arbiter=arbiter)
         self._vars = make_vars(self.root)
         # Built before setup(), which calls build_surface per live output.

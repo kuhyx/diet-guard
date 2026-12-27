@@ -15,8 +15,12 @@ from typing import TYPE_CHECKING
 
 from diet_guard._gate import gate_is_due
 from diet_guard._gatelock_lockfile import acquire_gate_lock, release_gate_lock
-from diet_guard._gatelock_support import display_error_types, wait_for_display
-from diet_guard._sync_events import publish_after_log
+from diet_guard._gatelock_support import (
+    NothingOwedError,
+    display_error_types,
+    wait_for_display,
+)
+from diet_guard._sync_events import publish_after_log, publish_pending
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -120,6 +124,14 @@ def cmd_gate(emit: Callable[[str], None], *, check: bool, demo: bool) -> int:
         emit("due (a lock is warranted)" if due else "ok (no lock needed)")
         return 1 if due else 0
     if not demo and not _should_lock(emit):
+        # Only when an earlier publish failed: the usual tick stays offline.
+        if publish_pending():
+            reason = publish_after_log()
+            emit(
+                f"earlier meals still not published ({reason})."
+                if reason
+                else "published the meals an earlier tick could not."
+            )
         emit("ok - no lock needed right now.")
         return 0
     handle = acquire_gate_lock()
@@ -146,6 +158,9 @@ def cmd_gate(emit: Callable[[str], None], *, check: bool, demo: bool) -> int:
         # within a second.
         try:
             gate = sys.modules[__name__].MealGate(demo_mode=demo)
+        except NothingOwedError:
+            emit("logged on another device while waiting; no lock needed.")
+            return 0
         except display_error_types() as exc:
             _logger.warning("X display dropped while building the gate: %s", exc)
             emit(
