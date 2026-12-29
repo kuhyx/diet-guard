@@ -166,11 +166,11 @@ packages:
     dependency: "direct main"
     description:
       path: crdt_sync_flutter
-      ref: "crdt_sync_flutter-v0.10.2"
-      resolved-ref: "4ca418dd941194b47fc7ad5e0a2124bf3d0a4100"
+      ref: "crdt_sync_flutter-v0.10.3"
+      resolved-ref: "048d824043dc566eb49faa662a362ca835d90837"
       url: "https://github.com/kuhyx/utils"
     source: git
-    version: "0.10.2"
+    version: "0.10.3"
   cross_file:
     dependency: transitive
     description:
@@ -600,10 +600,10 @@ packages:
     dependency: "direct main"
     description:
       name: idb_shim
-      sha256: "9b6f2caa1509d540ae35ab1736a323349eb09fc6c782e15065c6718ed844ef29"
+      sha256: "27e5b4bbe15febb34db867e05a41326bbebc77c0e21e535e7e34144ebb17e6c8"
       url: "https://pub.dev"
     source: hosted
-    version: "2.11.7"
+    version: "2.11.8"
   image:
     dependency: transitive
     description:
