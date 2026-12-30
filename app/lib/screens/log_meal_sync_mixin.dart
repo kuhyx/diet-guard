@@ -125,6 +125,15 @@ mixin LogMealSyncMixin<T extends StatefulWidget> on State<T>
     }
   }
 
+  /// A sync the user asked for: waits for one already running, then runs its
+  /// own, so it always sees what the peers have now.
+  Future<void> syncNow() async {
+    while (autoSyncing) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+    await autoSync();
+  }
+
   /// Re-reads sync health so the banner reflects the tick that just ran.
   Future<void> refreshSyncHealth() async {
     if (siteApp) return;

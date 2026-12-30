@@ -84,6 +84,11 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE"/>
             </intent-filter>
         </service>
+        <!-- The PC's "sync now" over adb; only the adb shell holds DUMP. -->
+        <receiver
+            android:name=".SyncNowReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP"/>
         <!-- Health Connect (Android 14+) links "view permission usage" here. -->
         <activity-alias
             android:name="ViewPermissionUsageActivity"

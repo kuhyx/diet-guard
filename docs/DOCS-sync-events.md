@@ -35,3 +35,20 @@ two moments it runs, and the rules around them.
   It reads the slots again. If you owe no slot, it shows no window.
 - Claude's loop on the PC pulls the logs each 5 min too.
 - Accepted trade: a PC neither logging nor locking does not pull.
+
+## Four things start a phone sync
+
+The phone runs a full sync (`runSync`) at four times.
+
+- You start the app, or you leave it (`autoSync`).
+- You log a meal (`syncPushTaskName`).
+- You tap the sync sign on the `MealPlansScreen` page (`SyncButton`).
+- The PC asks the phone to sync. It does not start the app's screen:
+
+  `adb shell am broadcast -n com.kuhy.diet_guard_app/.SyncNowReceiver`
+
+  Just `adb` can send this, since `SyncNowReceiver` asks for `android.permission.DUMP`.
+
+The job that runs each 15 minutes does not sync the phone.
+It just finds the meals you owe.
+So a new meal plan on the PC needs one of the four.

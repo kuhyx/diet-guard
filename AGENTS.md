@@ -13,6 +13,7 @@ show adherence, streaks, a YTD tally and weekly/monthly averages, all derived fr
 ## Commands
 
 - One sync tick: `python -m diet_guard sync`
+- Make the phone sync now, nothing opens there: `adb shell am broadcast -n com.kuhy.diet_guard_app/.SyncNowReceiver` ([when it syncs by itself](docs/DOCS-sync-events.md))
 - Averages: `python -m diet_guard averages`; Body: `body`, `weight KG`, `profile`, `plan-week`
 - Prune dead sync peers (dry run): `python -m diet_guard prune-peers`
 - "Send to Claude" worker: `python -m diet_guard claude-worker` ([relay](docs/DOCS-claude-relay.md), [screen](docs/DOCS-log-screen.md))

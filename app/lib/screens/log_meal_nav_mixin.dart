@@ -5,6 +5,7 @@ import 'package:diet_guard_app/screens/history_screen.dart';
 import 'package:diet_guard_app/screens/log_meal_actions.dart';
 import 'package:diet_guard_app/screens/meal_plans_screen.dart';
 import 'package:diet_guard_app/screens/settings_screen.dart';
+import 'package:diet_guard_app/site_app.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
@@ -13,6 +14,9 @@ import 'package:material_ui/material_ui.dart';
 /// Split out of `log_meal_screen.dart` for the repo's 250-line cap. The routes
 /// are unchanged -- each pushes exactly the [MaterialPageRoute] it did before.
 mixin LogMealNavMixin<T extends StatefulWidget> on State<T> {
+  /// One full sync on demand; `LogMealSyncMixin` supplies it.
+  Future<void> syncNow();
+
   /// The screen's injected HTTP client, forwarded to [SettingsScreen].
   http.Client? get syncHttpClient;
 
@@ -62,9 +66,11 @@ mixin LogMealNavMixin<T extends StatefulWidget> on State<T> {
 
   /// Pushes the Meal plans screen.
   void onOpenMealPlans() {
-    Navigator.of(
-      context,
-    ).push<void>(MaterialPageRoute(builder: (_) => const MealPlansScreen()));
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => MealPlansScreen(onSync: siteApp ? null : syncNow),
+      ),
+    );
   }
 
   /// Pushes the food bank screen.

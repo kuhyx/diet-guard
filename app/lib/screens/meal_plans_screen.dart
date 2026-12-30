@@ -13,6 +13,7 @@ import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
 import 'package:diet_guard_app/widgets/meal_plan_text.dart';
+import 'package:diet_guard_app/widgets/sync_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -82,10 +83,13 @@ class _Macros extends StatelessWidget {
 /// Lists the planned days.
 class MealPlansScreen extends StatefulWidget {
   /// Creates a [MealPlansScreen]; [today] overrides the clock for tests.
-  const MealPlansScreen({super.key, this.today});
+  const MealPlansScreen({super.key, this.today, this.onSync});
 
   /// The day treated as today, or null for the clock's.
   final DateTime? today;
+
+  /// Syncs now; null (the site) shows no sync button.
+  final Future<void> Function()? onSync;
 
   @override
   State<MealPlansScreen> createState() => _MealPlansScreenState();
@@ -113,6 +117,8 @@ class _MealPlansScreenState extends State<MealPlansScreen> {
       appBar: AppBar(
         title: const Icon(Icons.event_note, semanticLabel: 'Plans'),
         actions: [
+          if (widget.onSync case final onSync?)
+            SyncButton(onSync: onSync, onDone: () => setState(() {})),
           IconButton(
             tooltip: 'Past',
             isSelected: _showPast,

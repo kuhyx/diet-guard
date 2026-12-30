@@ -93,6 +93,11 @@ flutter {
     source = "../.."
 }
 
+dependencies {
+    // SyncNowReceiver.kt; the version workmanager_android 0.10.9 brings.
+    implementation("androidx.work:work-runtime:2.11.2")
+}
+
 // Release APKs are arm64-v8a only (see release-apk.yml). `flutter build
 // --target-platform` filters Flutter's own libraries but not the prebuilt
 // ones plugins ship in their AARs (libdartjni, and book-guard's tesseract and
