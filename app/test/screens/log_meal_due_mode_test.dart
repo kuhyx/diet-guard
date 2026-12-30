@@ -6,7 +6,7 @@ import 'package:diet_guard_app/models/nutrition.dart';
 import 'package:diet_guard_app/screens/log_meal_due_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
-import 'package:diet_guard_app/widgets/sync_health_banner.dart';
+import 'package:diet_guard_app/widgets/sync_health_warning.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -46,14 +46,14 @@ void main() {
     await settle(tester);
   }
 
-  testWidgets('due mode strips the bar, banner, date row and chips', (
+  testWidgets('due mode strips the bar, warning, date row and chips', (
     tester,
   ) async {
     pinLogMealClock(13);
     await tester.runAsync(() async {
       await open(tester);
       expect(find.byType(AppBar), findsNothing);
-      expect(find.byType(SyncHealthBanner), findsNothing);
+      expect(find.byType(SyncHealthWarning), findsNothing);
       expect(find.byIcon(Icons.edit_calendar), findsNothing);
       expect(find.byType(ChoiceChip), findsNothing);
       expect(find.byIcon(Icons.playlist_add_check), findsNothing);

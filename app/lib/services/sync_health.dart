@@ -5,13 +5,13 @@
 /// *were* logged, and every screen looked completely normal. A sync that
 /// silently stops must not be indistinguishable from a sync with nothing to
 /// say, so the outcome of every tick is recorded here and surfaced by
-/// [SyncHealthBanner] on the log screen.
+/// [SyncHealthWarning] on the log screen.
 ///
 /// This is the *only* signal that reaches the user on a release build. The
 /// `log()` calls at each failure site go to `dart:developer`, which surfaces
 /// through the VM service and **not** logcat on a release APK -- verified on
 /// device: zero Dart-side lines appear under `adb logcat` even from paths that
-/// definitely ran. So the logging is for a debug session; the banner is what
+/// definitely ran. So the logging is for a debug session; the warning is what
 /// makes a stalled sync noticeable in real use. Do not "simplify" this away in
 /// favour of logging alone.
 ///
@@ -22,7 +22,7 @@ library;
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// How stale the last success may get before the banner appears.
+/// How stale the last success may get before the warning appears.
 ///
 /// Comfortably longer than the ~15 min periodic tick, so one missed or
 /// battery-deferred tick stays quiet and only a real stall shows up.
@@ -58,7 +58,7 @@ abstract final class SyncHealth {
   static Future<void> _recordFailure(SyncFailureKind kind) =>
       _withPrefs((prefs) => prefs.setString(_kFailureKind, kind.name));
 
-  /// The current health, for the banner.
+  /// The current health, for the warning.
   ///
   /// Reports "healthy" when prefs are unreachable: a banner that cannot read
   /// its own state must not accuse a working device of being stalled.
@@ -127,7 +127,7 @@ class SyncHealthStatus {
   /// True when the user should be told that syncing has stopped.
   ///
   /// A device that has never synced is *not* flagged: a fresh install with no
-  /// account yet is a normal state, and nagging there would train the banner
+  /// account yet is a normal state, and nagging there would train the warning
   /// to be ignored. Only a device that used to work, or one that explicitly
   /// failed, is worth interrupting for.
   bool get isStalled {
@@ -146,7 +146,7 @@ class SyncHealthStatus {
     final since = lastSuccess == null ? null : now.difference(lastSuccess!);
     // An elapsed time is only worth showing once it has actually elapsed.
     // A sync that failed moments after a success rendered "Not syncing since
-    // 0h ago", which reads like a bug in the banner rather than a report
+    // 0h ago", which reads like a bug in the warning rather than a report
     // about the sync.
     if (since == null || since < const Duration(hours: 1)) {
       return 'Not syncing. Meals stay on this device.';
@@ -154,7 +154,7 @@ class SyncHealthStatus {
     return 'Not syncing since ${_ago(since)}. Meals stay on this device.';
   }
 
-  /// Compact elapsed time (`5h`, `2d`) for a numeral beside the banner's
+  /// Compact elapsed time (`5h`, `2d`) for a numeral beside the warning's
   /// glyph; null when it has not been at least an hour or never succeeded.
   String? get agoShort {
     final last = lastSuccess;

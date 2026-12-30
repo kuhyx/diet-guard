@@ -3,7 +3,7 @@
 ///
 /// **Due mode** (a slot elapsed with nothing logged) shows only the food field,
 /// suggestions, macros and the action row. **Normal mode** adds the app bar,
-/// sync banner and date row. The action row is photo / Claude / log in both,
+/// sync warning and date row. The action row is photo / Claude / log in both,
 /// and the field never moves between them.
 library;
 
@@ -35,7 +35,7 @@ import 'package:diet_guard_app/widgets/macro_input_row.dart';
 import 'package:diet_guard_app/widgets/meal_action_row.dart';
 import 'package:diet_guard_app/widgets/meal_entry_fields.dart';
 import 'package:diet_guard_app/widgets/slot_selector_row.dart';
-import 'package:diet_guard_app/widgets/sync_health_banner.dart';
+import 'package:diet_guard_app/widgets/sync_health_warning.dart';
 import 'package:diet_guard_app/widgets/today_progress_card.dart'
     show TodayProgress;
 import 'package:http/http.dart' as http;
@@ -200,7 +200,7 @@ class _LogMealScreenState extends State<LogMealScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (!due) SyncHealthBanner(status: syncHealth),
+              if (!due) SyncHealthWarning(status: syncHealth),
               if (siteApp && futureDate == null)
                 SlotSelectorRow(
                   now: screenNow,

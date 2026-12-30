@@ -182,8 +182,8 @@ class TodayProgressCard extends StatelessWidget {
     final remaining = progress.budgetKcal - consumed;
     final over = remaining < 0;
     final tint = over ? colors.error : colors.onSurface;
-    // Bar fill = share of the budget used; it turns red AND the right-hand
-    // glyph flips from a flag (room left) to a warning (over) past the budget.
+    // Bar fill = share of the budget used; past the budget the right-hand
+    // glyph turns red and flips from a flag (room left) to a warning (over) past the budget.
     final used = progress.budgetKcal > 0
         ? (consumed / progress.budgetKcal).clamp(0.0, 1.0)
         : 1.0;
@@ -218,10 +218,7 @@ class TodayProgressCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
-        LinearProgressIndicator(
-          value: used,
-          color: over ? colors.error : colors.primary,
-        ),
+        LinearProgressIndicator(value: used),
       ],
     );
   }

@@ -84,7 +84,7 @@ Future<bool> isFirebaseConfigured() async {
     if (await storedAccount() == null) return false;
     // A marker with no session behind it cannot sign a single request. Drop
     // just the marker so the settings screen offers a sign-in instead of a
-    // dead banner -- not clearAccount(), which also sets the opt-out flag and
+    // dead warning -- not clearAccount(), which also sets the opt-out flag and
     // would stop the desktop wrapper re-provisioning after the next sign-in.
     await forgetAccountMarker();
     return false;

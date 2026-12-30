@@ -29,7 +29,7 @@ mixin LogMealSyncMixin<T extends StatefulWidget> on State<T>
   /// Single-flight guard so a launch sync and a lifecycle sync never overlap.
   bool autoSyncing = false;
 
-  /// Latest sync health, driving the "not syncing" banner. Null until read.
+  /// Latest sync health, driving the "not syncing" warning. Null until read.
   SyncHealthStatus? syncHealth;
 
   /// The slots that already carry a logged meal today.
@@ -80,7 +80,7 @@ mixin LogMealSyncMixin<T extends StatefulWidget> on State<T>
       if (!settings.isConfigured && await openFirebase() == null) {
         // Never a silent return: an unconfigured device looked exactly like a
         // healthy one with nothing to send, which is how meals sat unpublished
-        // for days. Recorded so the banner can say so.
+        // for days. Recorded so the warning can say so.
         log(
           'diet_guard auto-sync: no backend configured; nothing to push',
           level: 900,
@@ -134,7 +134,7 @@ mixin LogMealSyncMixin<T extends StatefulWidget> on State<T>
     await autoSync();
   }
 
-  /// Re-reads sync health so the banner reflects the tick that just ran.
+  /// Re-reads sync health so the warning reflects the tick that just ran.
   Future<void> refreshSyncHealth() async {
     if (siteApp) return;
     final status = await SyncHealth.read();

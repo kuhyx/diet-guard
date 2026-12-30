@@ -1,7 +1,7 @@
 /// Due mode: some slot has elapsed with nothing logged.
 ///
 /// The log screen then strips everything that is not "log this meal now" (the
-/// app bar, sync banner, date row), hides the Android status bar, and targets
+/// app bar, sync warning, date row), hides the Android status bar, and targets
 /// the oldest due slot with both the check and the sparkle. Its own file
 /// because `log_meal_screen.dart` is at the repo's 250-line ceiling.
 ///

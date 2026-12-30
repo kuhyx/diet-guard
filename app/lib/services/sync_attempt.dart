@@ -1,6 +1,6 @@
-/// Runs one sync and records its outcome for the "not syncing" banner.
+/// Runs one sync and records its outcome for the "not syncing" warning.
 ///
-/// The banner said "Not syncing" on a phone whose sync looked fine, and the
+/// The warning said "Not syncing" on a phone whose sync looked fine, and the
 /// release build keeps no log that could say why (see `sync_health.dart`).
 /// So a failure here also goes to the board through the app-wide reporter:
 /// the next one files its own ticket with the exception that caused it.
@@ -33,7 +33,7 @@ bool isTransientNetworkError(Object error) =>
 ///
 /// A dropped connection is retried once after [retryDelay]: a tick reads
 /// before it writes and skips unchanged pushes, so running it again is safe.
-/// If the retry drops too, the failure is recorded (the banner stays honest
+/// If the retry drops too, the failure is recorded (the warning stays honest
 /// and a background run returns false so WorkManager retries) but not
 /// reported: being offline is no app bug. Every other error is attempted
 /// once, recorded and reported.

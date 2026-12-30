@@ -141,7 +141,7 @@ mixin _GitHubMirrorActions on State<GitHubMirrorScreen> {
     try {
       await runSync(await syncBackend(client));
       // Clears any stored failure: this is the button a user reaches
-      // *because* the banner told them syncing had stopped, so a successful
+      // *because* the warning told them syncing had stopped, so a successful
       // run here must dismiss the warning it caused.
       await SyncHealth.recordSuccess();
       _showCue(CueKind.ok, spoken: 'Synced.');

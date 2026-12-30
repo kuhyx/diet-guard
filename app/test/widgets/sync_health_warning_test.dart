@@ -1,12 +1,12 @@
 import 'package:diet_guard_app/services/sync_health.dart';
-import 'package:diet_guard_app/widgets/sync_health_banner.dart';
+import 'package:diet_guard_app/widgets/sync_health_warning.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Future<void> pump(WidgetTester tester, SyncHealthStatus? status) =>
     tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(body: SyncHealthBanner(status: status)),
+        home: Scaffold(body: SyncHealthWarning(status: status)),
       ),
     );
 
@@ -58,7 +58,7 @@ void main() {
       MaterialApp(
         theme: ThemeData(extensions: const []),
         home: Scaffold(
-          body: SyncHealthBanner(
+          body: SyncHealthWarning(
             status: SyncHealthStatus(
               lastSuccess: now.subtract(const Duration(days: 2)),
               failureKind: SyncFailureKind.unconfigured,

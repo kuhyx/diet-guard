@@ -1,4 +1,4 @@
-/// The "not syncing" banner for the log screen.
+/// The "not syncing" warning for the log screen.
 library;
 
 import 'package:design_system/design_system.dart';
@@ -12,9 +12,9 @@ import 'package:material_ui/material_ui.dart';
 /// than buried in Settings: the whole failure mode being guarded against is
 /// one that stayed invisible while the user kept logging meals that went
 /// nowhere.
-class SyncHealthBanner extends StatelessWidget {
-  /// Creates a [SyncHealthBanner] for [status].
-  const SyncHealthBanner({required this.status, super.key});
+class SyncHealthWarning extends StatelessWidget {
+  /// Creates a [SyncHealthWarning] for [status].
+  const SyncHealthWarning({required this.status, super.key});
 
   /// The health to render, or null before the first read.
   final SyncHealthStatus? status;
@@ -30,10 +30,12 @@ class SyncHealthBanner extends StatelessWidget {
       child: Semantics(
         container: true,
         label: message,
-        child: AppBanner(
-          status?.agoShort ?? '',
-          tone: AppPillTone.warning,
-          icon: Icons.cloud_off,
+        child: AppCard(
+          padding: EdgeInsets.zero,
+          child: ListTile(
+            leading: Icon(Icons.cloud_off, color: AppPillTone.warning.color),
+            title: Text(status?.agoShort ?? ''),
+          ),
         ),
       ),
     );
