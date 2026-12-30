@@ -148,7 +148,7 @@ void main() {
       expect(entry.id, claudeEntryId(relay.sent.single.requestId));
       expect(entry.source, kPhoneModelSource);
       expect(entry.kcal, 540.4);
-      expect(find.textContaining('check it'), findsOneWidget);
+      expect(find.text('Check'), findsOneWidget);
       expect(find.text(estimateHint(AnsweredBy.phoneModel)), findsNothing);
     });
   });
