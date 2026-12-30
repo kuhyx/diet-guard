@@ -8,6 +8,7 @@
 
 import 'dart:io';
 
+import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
 import 'package:diet_guard_app/models/food_bank_record.dart';
 import 'package:diet_guard_app/screens/body_screen.dart';
 import 'package:diet_guard_app/screens/calendar_screen.dart';
@@ -29,7 +30,8 @@ import '../../label_finders.dart';
 import '../body_screen_support.dart';
 import 'fit_support.dart';
 
-Future<void> _pump(WidgetTester tester, Widget screen) async {
+/// Pumps [screen] until its stored data is read: no wait bar, and [until] is there.
+Future<void> _pump(WidgetTester tester, Widget screen, {Finder? until}) async {
   usePixel6a(tester);
   final previous = FlutterError.onError;
   FlutterError.onError = (details) {
@@ -40,6 +42,14 @@ Future<void> _pump(WidgetTester tester, Widget screen) async {
     await tester.pumpWidget(MaterialApp(home: screen));
     await Future<void>.delayed(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
+    // A busy PC needs longer than that to read the store.
+    bool reading() =>
+        find.byType(WaitWatch).evaluate().isNotEmpty ||
+        (until?.evaluate().isEmpty ?? false);
+    for (var i = 0; i < 100 && reading(); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await tester.pump(const Duration(milliseconds: 300));
+    }
   });
 }
 
@@ -74,7 +84,11 @@ void main() {
   testWidgets('log meal screen still fits once the progress card shows', (
     tester,
   ) async {
-    await _pump(tester, const LogMealScreen());
+    await _pump(
+      tester,
+      const LogMealScreen(),
+      until: find.byType(TodayProgressCard),
+    );
     await tester.enterText(find.byType(TextField).first, 'Oats');
     await tester.pump(); // the log button greys until text is typed
     await tester.runAsync(() async {

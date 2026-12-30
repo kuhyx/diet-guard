@@ -1,3 +1,4 @@
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/meal_schedule.dart';
 import 'package:diet_guard_app/widgets/meal_schedule_editor.dart';
 import 'package:diet_guard_app/widgets/meal_time_dropdown.dart';
@@ -62,7 +63,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: bySemLabel(label),
-        matching: find.byType(DropdownButton<int>),
+        matching: find.byType(AppMenuField<int>),
       ),
     );
     await tester.pumpAndSettle();
@@ -91,7 +92,7 @@ void main() {
   }
 
   testWidgets('an off-grid value from another device renders', (tester) async {
-    // A dropdown whose value matches no item asserts; a PC-set 07:23 must
+    // A PC-set 07:23 must
     // show as itself rather than take the settings screen down.
     await pump(
       tester,
@@ -138,10 +139,10 @@ void main() {
   testWidgets('no "Custom…" item remains in either menu', (tester) async {
     await pump(tester, _fiveMeals);
 
-    for (final dropdown in tester.widgetList<DropdownButton<int>>(
-      find.byType(DropdownButton<int>),
+    for (final field in tester.widgetList<AppMenuField<int>>(
+      find.byType(AppMenuField<int>),
     )) {
-      final values = [for (final item in dropdown.items!) item.value!];
+      final values = [for (final item in field.items) item.value!];
       expect(values.every((v) => v >= 0), isTrue, reason: 'no sentinel');
     }
     await openDropdown(tester, 'First meal');

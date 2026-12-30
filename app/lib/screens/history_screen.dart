@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/screens/edit_entry_screen.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
@@ -177,7 +178,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
         ],
       ),
       body: allEntries == null
-          ? const WaitWatch.centered('history.load')
+          ? const WaitWatch(
+              operation: 'history.load',
+              child: Center(child: AppProgress()),
+            )
           : _displayed.isEmpty
           ? Center(
               child: Icon(

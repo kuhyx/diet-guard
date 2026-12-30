@@ -3,6 +3,7 @@ library;
 
 import 'dart:typed_data';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
@@ -138,7 +139,7 @@ void main() {
       expect(sent.text, 'kurczak');
       expect(sent.photoJpeg, photos.bytes);
       expect(sent.slotMinute, 480);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(AppProgress), findsOneWidget);
     });
   });
 
@@ -165,11 +166,11 @@ void main() {
       await settle(tester);
       await tester.tap(controlByLabel('Ask Claude'));
       await tester.pump();
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(AppProgress), findsOneWidget);
 
       relay.emit(const ClaudeRelaySent());
       await settle(tester);
-      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(AppProgress), findsNothing);
       expect(byIconLabel('Claude is estimating'), findsOneWidget);
       final button = tester.widget<OutlinedButton>(
         find.ancestor(

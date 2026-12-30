@@ -10,6 +10,7 @@ library;
 import 'dart:async';
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/day_status.dart';
 import 'package:diet_guard_app/models/period_average.dart';
 import 'package:diet_guard_app/screens/history_screen.dart';
@@ -154,7 +155,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Scaffold(body: WaitWatch.centered('calendar.load'));
+      return const Scaffold(
+        body: WaitWatch(
+          operation: 'calendar.load',
+          child: Center(child: AppProgress()),
+        ),
+      );
     }
     return Scaffold(
       appBar: AppBar(),

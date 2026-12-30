@@ -1,6 +1,7 @@
 /// The 1A action row: photo, Claude, log; greyed until there is something.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/widgets/logged_meal_row.dart';
 import 'package:diet_guard_app/widgets/meal_action_row.dart';
@@ -93,7 +94,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(_row(claude: ClaudeButtonState.sending));
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(AppProgress), findsOneWidget);
     final send = tester.widget<OutlinedButton>(
       find.byType(OutlinedButton).at(1),
     );
@@ -104,7 +105,7 @@ void main() {
     'working: no spinner (the PC is busy, not the phone), no resend',
     (tester) async {
       await tester.pumpWidget(_row(claude: ClaudeButtonState.working));
-      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(AppProgress), findsNothing);
       final send = tester.widget<OutlinedButton>(
         find.byType(OutlinedButton).at(1),
       );
@@ -152,7 +153,7 @@ void main() {
     final size = tester.getSize(find.byType(TextButton));
     expect(size.width, greaterThanOrEqualTo(48));
     expect(size.height, greaterThanOrEqualTo(48));
-    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byType(AppProgress), findsNothing);
     await tester.tap(byIconLabel('Undo'));
     expect(undone, 1);
   });

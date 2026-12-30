@@ -72,6 +72,7 @@ void main() {
       MealTimeDropdown(
         icon: Icons.wb_sunny,
         semanticLabel: 'First meal',
+        tooltip: 'First',
         value: 480,
         minMinute: 0,
         maxMinute: 1424,

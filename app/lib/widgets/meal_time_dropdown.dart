@@ -1,4 +1,4 @@
-/// A minute-of-day picker: a 15-minute dropdown plus an exact-time button.
+/// A minute-of-day picker: a 15-minute menu plus an exact-time button.
 library;
 
 import 'dart:async';
@@ -6,7 +6,6 @@ import 'dart:async';
 import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/meal_schedule.dart';
 import 'package:diet_guard_app/models/slot.dart';
-import 'package:diet_guard_app/ui/layout.dart';
 import 'package:diet_guard_app/widgets/pickers/pickers.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,21 +14,21 @@ import 'package:material_ui/material_ui.dart';
 /// picker for any minute in that range.
 ///
 /// A separate button rather than a "Custom…" menu item: the menu opens
-/// centred on the current value, so an item at either end of ~95 entries was
+/// at the current value, so an item at either end of ~95 entries was
 /// always a long scroll away.
 ///
 /// The grid is what most people want and keeps the list short; the button
 /// exists because an endpoint may legitimately sit off the grid (07:23 to
 /// match a train), and because the PC can set such a value and sync it here.
 /// That second case is why the current [value] is always offered as an item
-/// even when it is off-grid or outside the range: a [DropdownButton] whose
-/// value matches no item asserts, which would take the settings screen down
-/// over a value another device wrote.
+/// even when it is off-grid or outside the range: the field shows nothing for
+/// a value that matches no item.
 class MealTimeDropdown extends StatelessWidget {
   /// Creates a [MealTimeDropdown].
   const MealTimeDropdown({
     required this.icon,
     required this.semanticLabel,
+    required this.tooltip,
     required this.value,
     required this.minMinute,
     required this.maxMinute,
@@ -43,6 +42,9 @@ class MealTimeDropdown extends StatelessWidget {
 
   /// The spoken caption, e.g. "First meal"; never painted.
   final String semanticLabel;
+
+  /// The caption on hover, in one word.
+  final String tooltip;
 
   /// The current minute of day.
   final int value;
@@ -91,40 +93,33 @@ class MealTimeDropdown extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(maxWidth: AppWidth.field),
-    child: Row(
-      spacing: AppSpacing.xs,
-      children: [
-        Expanded(
-          child: Semantics(
-            label: semanticLabel,
-            container: true,
-            child: AppMenuField<int>(
-              initialValue: value,
-              decoration: InputDecoration(
-                prefixIcon: ExcludeSemantics(child: Icon(icon)),
-              ),
-              items: [
-                for (final minute in options)
-                  DropdownMenuItem(
-                    value: minute,
-                    child: Text(slotLabel(minute)),
-                  ),
-              ],
-              onChanged: (minute) => minute == null ? null : onChanged(minute),
-            ),
+  Widget build(BuildContext context) => Row(
+    spacing: AppSpacing.xs,
+    children: [
+      Flexible(
+        child: Semantics(
+          label: semanticLabel,
+          container: true,
+          child: AppMenuField<int>(
+            initialValue: value,
+            tooltip: tooltip,
+            icon: ExcludeSemantics(child: Icon(icon)),
+            items: [
+              for (final minute in options)
+                DropdownMenuItem(value: minute, child: Text(slotLabel(minute))),
+            ],
+            onChanged: (minute) => minute == null ? null : onChanged(minute),
           ),
         ),
-        IconButton(
-          tooltip: 'Time',
-          icon: const Icon(
-            Icons.schedule,
-            semanticLabel: 'Type or pick an exact time',
-          ),
-          onPressed: () => unawaited(_pickExact(context)),
+      ),
+      IconButton(
+        tooltip: 'Time',
+        icon: const Icon(
+          Icons.schedule,
+          semanticLabel: 'Type or pick an exact time',
         ),
-      ],
-    ),
+        onPressed: () => unawaited(_pickExact(context)),
+      ),
+    ],
   );
 }

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/screens/body_screen.dart';
 import 'package:diet_guard_app/screens/calendar_screen.dart';
@@ -135,7 +136,7 @@ void main() {
       await settle(tester);
 
       // SettingsScreen briefly shows a perpetually-animating
-      // CircularProgressIndicator while its settings load; pumpAndSettle
+      // AppProgress while its settings load; pumpAndSettle
       // never settles against that, so pump explicit frames instead (see
       // history_screen_test.dart's note on the same pitfall).
       await tester.tap(find.byIcon(Icons.settings));

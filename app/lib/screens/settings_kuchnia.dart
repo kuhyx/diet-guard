@@ -193,10 +193,7 @@ class _KuchniaSettingsSectionState extends State<KuchniaSettingsSection> {
               child: _busy
                   ? const WaitWatch(
                       operation: 'kuchnia.sync',
-                      child: SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator(),
-                      ),
+                      child: AppProgress.small(),
                     )
                   : const Icon(
                       Icons.local_shipping_outlined,

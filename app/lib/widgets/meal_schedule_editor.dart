@@ -6,7 +6,6 @@ import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/meal_schedule.dart';
 import 'package:diet_guard_app/models/slot.dart';
 import 'package:diet_guard_app/ui/icon_field.dart';
-import 'package:diet_guard_app/ui/layout.dart';
 import 'package:diet_guard_app/widgets/meal_time_dropdown.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -66,6 +65,7 @@ class MealScheduleEditor extends StatelessWidget {
         MealTimeDropdown(
           icon: Icons.light_mode_outlined,
           semanticLabel: 'First meal',
+          tooltip: 'First',
           value: schedule.firstMinute,
           minMinute: 0,
           maxMinute: _firstMax,
@@ -76,6 +76,7 @@ class MealScheduleEditor extends StatelessWidget {
         MealTimeDropdown(
           icon: Icons.dark_mode_outlined,
           semanticLabel: 'Last meal',
+          tooltip: 'Last',
           value: schedule.lastMinute,
           // At least one grid step after the first meal: the shortest window
           // that still holds two distinct checkpoints.
@@ -84,17 +85,16 @@ class MealScheduleEditor extends StatelessWidget {
           onChanged: (minute) => onChanged(_with(last: minute)),
         ),
         const SizedBox(height: 12),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppWidth.field),
+        Align(
+          alignment: Alignment.centerLeft,
           child: SpokenLabel(
             semanticLabel: 'Meals per day',
             child: AppMenuField<int>(
               initialValue: counts.contains(schedule.count)
                   ? schedule.count
                   : counts.last,
-              decoration: const InputDecoration(
-                prefixIcon: ExcludeSemantics(child: Icon(Icons.restaurant)),
-              ),
+              tooltip: 'Meals',
+              icon: const ExcludeSemantics(child: Icon(Icons.restaurant)),
               items: [
                 for (final count in counts)
                   DropdownMenuItem(value: count, child: Text('$count')),

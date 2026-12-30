@@ -132,11 +132,7 @@ class MealActionRow extends StatelessWidget {
   Widget _claudeFace() => switch (claude) {
     ClaudeButtonState.sending => const WaitWatch(
       operation: 'claude.estimate',
-      child: SizedBox(
-        width: 24,
-        height: 24,
-        child: CircularProgressIndicator(),
-      ),
+      child: AppProgress.small(),
     ),
     ClaudeButtonState.working => const Icon(
       Icons.hourglass_bottom,

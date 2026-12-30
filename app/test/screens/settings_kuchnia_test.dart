@@ -13,6 +13,7 @@ library;
 
 import 'dart:async';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/screens/settings_kuchnia.dart';
 import 'package:diet_guard_app/services/document_store.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
@@ -52,9 +53,7 @@ const _fetchLabel = "Fetch today's delivery";
 /// fetch runs, the spinner that replaces it).
 Finder _fetchButton() => find.ancestor(
   of: find.byWidgetPredicate(
-    (w) =>
-        w is CircularProgressIndicator ||
-        (w is Icon && w.semanticLabel == _fetchLabel),
+    (w) => w is AppProgress || (w is Icon && w.semanticLabel == _fetchLabel),
   ),
   matching: find.byType(OutlinedButton),
 );
@@ -145,7 +144,7 @@ void main() {
 
     await tester.tap(controlByLabel(_fetchLabel));
     await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(AppProgress), findsOneWidget);
     expect(tester.widget<OutlinedButton>(_fetchButton()).onPressed, isNull);
 
     gate.complete(const FetchOutcome(CueKind.ok, 'done'));

@@ -97,99 +97,95 @@ class FbFilterSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DraggableScrollableSheet(
-      initialChildSize: 0.85,
-      minChildSize: 0.5,
-      maxChildSize: 0.95,
-      builder: (context, scroll) => Column(
-        children: [
-          FilterSheetHeader(onClear: onClear),
-          const Divider(),
-          Expanded(
-            child: ListView(
-              controller: scroll,
-              padding: const EdgeInsets.all(16),
-              children: [
-                IconField(
-                  icon: Icons.search,
-                  semanticLabel: 'Search by name',
-                  controller: TextEditingController(text: filter.nameQuery)
-                    ..selection = TextSelection.collapsed(
-                      offset: filter.nameQuery.length,
-                    ),
-                  onChanged: (v) {
-                    filter.nameQuery = v;
-                    onFilterChanged(filter);
-                  },
-                ),
-                const SizedBox(height: 16),
-                FilterRangeRow(
-                  kind: MacroKind.kcal,
-                  sliderKey: const Key('fb-kcal-range-slider'),
-                  maxValue: maxKcal,
-                  min: filter.minKcal,
-                  max: filter.maxKcal,
-                  showEndpointLabels: false,
-                  onChanged: (lo, hi) {
-                    filter.minKcal = lo;
-                    filter.maxKcal = hi;
-                    onFilterChanged(filter);
-                  },
-                ),
-                FilterRangeRow(
-                  kind: MacroKind.protein,
-                  sliderKey: const Key('fb-protein-range-slider'),
-                  maxValue: maxProtein,
-                  min: filter.minProtein,
-                  max: filter.maxProtein,
-                  unit: 'g',
-                  showEndpointLabels: false,
-                  onChanged: (lo, hi) {
-                    filter.minProtein = lo;
-                    filter.maxProtein = hi;
-                    onFilterChanged(filter);
-                  },
-                ),
-                FilterRangeRow(
-                  kind: MacroKind.carbs,
-                  sliderKey: const Key('fb-carbs-range-slider'),
-                  maxValue: maxCarbs,
-                  min: filter.minCarbs,
-                  max: filter.maxCarbs,
-                  unit: 'g',
-                  showEndpointLabels: false,
-                  onChanged: (lo, hi) {
-                    filter.minCarbs = lo;
-                    filter.maxCarbs = hi;
-                    onFilterChanged(filter);
-                  },
-                ),
-                FilterRangeRow(
-                  kind: MacroKind.fat,
-                  sliderKey: const Key('fb-fat-range-slider'),
-                  maxValue: maxFat,
-                  min: filter.minFat,
-                  max: filter.maxFat,
-                  unit: 'g',
-                  showEndpointLabels: false,
-                  onChanged: (lo, hi) {
-                    filter.minFat = lo;
-                    filter.maxFat = hi;
-                    onFilterChanged(filter);
-                  },
-                ),
-                SortChoiceRow<FbSortField>(
-                  options: _sortOptions,
-                  selected: sortField,
-                  ascending: ascending,
-                  onChanged: onSortChanged,
-                ),
-              ],
-            ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FilterSheetHeader(onClear: onClear),
+        const Divider(),
+        Flexible(
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.all(16),
+            children: [
+              IconField(
+                icon: Icons.search,
+                semanticLabel: 'Search by name',
+                controller: TextEditingController(text: filter.nameQuery)
+                  ..selection = TextSelection.collapsed(
+                    offset: filter.nameQuery.length,
+                  ),
+                onChanged: (v) {
+                  filter.nameQuery = v;
+                  onFilterChanged(filter);
+                },
+              ),
+              const SizedBox(height: 16),
+              FilterRangeRow(
+                kind: MacroKind.kcal,
+                sliderKey: const Key('fb-kcal-range-slider'),
+                maxValue: maxKcal,
+                min: filter.minKcal,
+                max: filter.maxKcal,
+                showEndpointLabels: false,
+                onChanged: (lo, hi) {
+                  filter.minKcal = lo;
+                  filter.maxKcal = hi;
+                  onFilterChanged(filter);
+                },
+              ),
+              FilterRangeRow(
+                kind: MacroKind.protein,
+                sliderKey: const Key('fb-protein-range-slider'),
+                maxValue: maxProtein,
+                min: filter.minProtein,
+                max: filter.maxProtein,
+                unit: 'g',
+                showEndpointLabels: false,
+                onChanged: (lo, hi) {
+                  filter.minProtein = lo;
+                  filter.maxProtein = hi;
+                  onFilterChanged(filter);
+                },
+              ),
+              FilterRangeRow(
+                kind: MacroKind.carbs,
+                sliderKey: const Key('fb-carbs-range-slider'),
+                maxValue: maxCarbs,
+                min: filter.minCarbs,
+                max: filter.maxCarbs,
+                unit: 'g',
+                showEndpointLabels: false,
+                onChanged: (lo, hi) {
+                  filter.minCarbs = lo;
+                  filter.maxCarbs = hi;
+                  onFilterChanged(filter);
+                },
+              ),
+              FilterRangeRow(
+                kind: MacroKind.fat,
+                sliderKey: const Key('fb-fat-range-slider'),
+                maxValue: maxFat,
+                min: filter.minFat,
+                max: filter.maxFat,
+                unit: 'g',
+                showEndpointLabels: false,
+                onChanged: (lo, hi) {
+                  filter.minFat = lo;
+                  filter.maxFat = hi;
+                  onFilterChanged(filter);
+                },
+              ),
+              SortChoiceRow<FbSortField>(
+                options: _sortOptions,
+                selected: sortField,
+                ascending: ascending,
+                onChanged: onSortChanged,
+              ),
+            ],
           ),
-          FilterApplyBar(onApply: onApply),
-        ],
-      ),
+        ),
+        FilterApplyBar(onApply: onApply),
+      ],
     );
   }
 }

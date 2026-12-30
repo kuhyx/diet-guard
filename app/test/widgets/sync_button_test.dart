@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/screens/meal_plans_screen.dart';
 import 'package:diet_guard_app/services/meal_plan_service.dart';
 import 'package:diet_guard_app/services/sync_health.dart';
@@ -57,7 +58,7 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.sync));
     await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(AppProgress), findsOneWidget);
     // A second tap while it runs starts nothing.
     await tester.tap(find.byTooltip('Sync'), warnIfMissed: false);
 

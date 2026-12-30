@@ -70,146 +70,138 @@ class FilterSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DraggableScrollableSheet(
-      initialChildSize: 0.9,
-      minChildSize: 0.5,
-      maxChildSize: 0.95,
-      builder: (context, scroll) => Column(
-        children: [
-          FilterSheetHeader(onClear: onClear),
-          const Divider(),
-          Expanded(
-            child: SingleChildScrollView(
-              controller: scroll,
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Name search
-                  NameSearchField(
-                    initialQuery: filter.nameQuery,
-                    onChanged: (v) {
-                      filter.nameQuery = v;
-                      onFilterChanged(filter);
-                    },
-                  ),
-                  const SizedBox(height: 16),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FilterSheetHeader(onClear: onClear),
+        const Divider(),
+        Flexible(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Name search
+                NameSearchField(
+                  initialQuery: filter.nameQuery,
+                  onChanged: (v) {
+                    filter.nameQuery = v;
+                    onFilterChanged(filter);
+                  },
+                ),
+                const SizedBox(height: 16),
 
-                  // Date range: the glyph alone means "any date"; once a range
-                  // is set its dates (data, not chrome) appear beside it.
-                  OutlinedButton(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          Icons.date_range,
-                          semanticLabel: 'Date range',
-                        ),
-                        if (filter.dateRange != null) ...[
-                          const SizedBox(width: 8),
-                          Text(dateRangeLabel(filter.dateRange!)),
-                        ],
+                // Date range: the glyph alone means "any date"; once a range
+                // is set its dates (data, not chrome) appear beside it.
+                OutlinedButton(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.date_range, semanticLabel: 'Date range'),
+                      if (filter.dateRange != null) ...[
+                        const SizedBox(width: 8),
+                        Text(dateRangeLabel(filter.dateRange!)),
                       ],
+                    ],
+                  ),
+                  onPressed: () async {
+                    final picked = await pickDateRange(
+                      context: context,
+                      firstDate: DateTime(2020),
+                      lastDate: DateTime.now().add(const Duration(days: 1)),
+                      initialDateRange: filter.dateRange,
+                    );
+                    if (picked != null) {
+                      filter.dateRange = picked;
+                      onFilterChanged(filter);
+                    }
+                  },
+                ),
+                if (filter.dateRange != null)
+                  IconButton(
+                    tooltip: 'Clear',
+                    onPressed: () {
+                      filter.dateRange = null;
+                      onFilterChanged(filter);
+                    },
+                    icon: const Icon(
+                      Icons.event_busy,
+                      semanticLabel: 'Clear date range',
                     ),
-                    onPressed: () async {
-                      final picked = await pickDateRange(
-                        context: context,
-                        firstDate: DateTime(2020),
-                        lastDate: DateTime.now().add(const Duration(days: 1)),
-                        initialDateRange: filter.dateRange,
-                      );
-                      if (picked != null) {
-                        filter.dateRange = picked;
-                        onFilterChanged(filter);
-                      }
-                    },
                   ),
-                  if (filter.dateRange != null)
-                    IconButton(
-                      tooltip: 'Clear',
-                      onPressed: () {
-                        filter.dateRange = null;
-                        onFilterChanged(filter);
-                      },
-                      icon: const Icon(
-                        Icons.event_busy,
-                        semanticLabel: 'Clear date range',
-                      ),
-                    ),
-                  const SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-                  FilterRangeRow(
-                    kind: MacroKind.kcal,
-                    sliderKey: const Key('kcal-range-slider'),
-                    maxValue: maxKcal,
-                    min: filter.minKcal,
-                    max: filter.maxKcal,
-                    onChanged: (lo, hi) {
-                      filter.minKcal = lo;
-                      filter.maxKcal = hi;
-                      onFilterChanged(filter);
-                    },
-                  ),
-                  FilterRangeRow(
-                    kind: MacroKind.protein,
-                    sliderKey: const Key('protein-range-slider'),
-                    maxValue: maxProtein,
-                    min: filter.minProtein,
-                    max: filter.maxProtein,
-                    unit: 'g',
-                    onChanged: (lo, hi) {
-                      filter.minProtein = lo;
-                      filter.maxProtein = hi;
-                      onFilterChanged(filter);
-                    },
-                  ),
-                  FilterRangeRow(
-                    kind: MacroKind.carbs,
-                    sliderKey: const Key('carbs-range-slider'),
-                    maxValue: maxCarbs,
-                    min: filter.minCarbs,
-                    max: filter.maxCarbs,
-                    unit: 'g',
-                    onChanged: (lo, hi) {
-                      filter.minCarbs = lo;
-                      filter.maxCarbs = hi;
-                      onFilterChanged(filter);
-                    },
-                  ),
-                  FilterRangeRow(
-                    kind: MacroKind.fat,
-                    sliderKey: const Key('fat-range-slider'),
-                    maxValue: maxFat,
-                    min: filter.minFat,
-                    max: filter.maxFat,
-                    unit: 'g',
-                    onChanged: (lo, hi) {
-                      filter.minFat = lo;
-                      filter.maxFat = hi;
-                      onFilterChanged(filter);
-                    },
-                  ),
+                FilterRangeRow(
+                  kind: MacroKind.kcal,
+                  sliderKey: const Key('kcal-range-slider'),
+                  maxValue: maxKcal,
+                  min: filter.minKcal,
+                  max: filter.maxKcal,
+                  onChanged: (lo, hi) {
+                    filter.minKcal = lo;
+                    filter.maxKcal = hi;
+                    onFilterChanged(filter);
+                  },
+                ),
+                FilterRangeRow(
+                  kind: MacroKind.protein,
+                  sliderKey: const Key('protein-range-slider'),
+                  maxValue: maxProtein,
+                  min: filter.minProtein,
+                  max: filter.maxProtein,
+                  unit: 'g',
+                  onChanged: (lo, hi) {
+                    filter.minProtein = lo;
+                    filter.maxProtein = hi;
+                    onFilterChanged(filter);
+                  },
+                ),
+                FilterRangeRow(
+                  kind: MacroKind.carbs,
+                  sliderKey: const Key('carbs-range-slider'),
+                  maxValue: maxCarbs,
+                  min: filter.minCarbs,
+                  max: filter.maxCarbs,
+                  unit: 'g',
+                  onChanged: (lo, hi) {
+                    filter.minCarbs = lo;
+                    filter.maxCarbs = hi;
+                    onFilterChanged(filter);
+                  },
+                ),
+                FilterRangeRow(
+                  kind: MacroKind.fat,
+                  sliderKey: const Key('fat-range-slider'),
+                  maxValue: maxFat,
+                  min: filter.minFat,
+                  max: filter.maxFat,
+                  unit: 'g',
+                  onChanged: (lo, hi) {
+                    filter.minFat = lo;
+                    filter.maxFat = hi;
+                    onFilterChanged(filter);
+                  },
+                ),
 
-                  FilterSourceChips(
-                    selected: filter.source,
-                    onSelected: (src) {
-                      filter.source = src;
-                      onFilterChanged(filter);
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  FilterSortControls(
-                    sortField: sortField,
-                    ascending: ascending,
-                    onSortChanged: onSortChanged,
-                  ),
-                ],
-              ),
+                FilterSourceChips(
+                  selected: filter.source,
+                  onSelected: (src) {
+                    filter.source = src;
+                    onFilterChanged(filter);
+                  },
+                ),
+                const SizedBox(height: 16),
+                FilterSortControls(
+                  sortField: sortField,
+                  ascending: ascending,
+                  onSortChanged: onSortChanged,
+                ),
+              ],
             ),
           ),
-          FilterApplyBar(onApply: onApply),
-        ],
-      ),
+        ),
+        FilterApplyBar(onApply: onApply),
+      ],
     );
   }
 }

@@ -1,10 +1,11 @@
 /// App bar button that syncs now and shows how it went.
 library;
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/sync_health.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Runs [onSync] on tap: a spinner while it runs, a crossed-out cloud when
+/// Runs [onSync] on tap: a small bar while it runs, a crossed-out cloud when
 /// it did not get through (tap again to retry).
 class SyncButton extends StatefulWidget {
   /// Creates a [SyncButton].
@@ -41,10 +42,7 @@ class _SyncButtonState extends State<SyncButton> {
     tooltip: 'Sync',
     onPressed: _busy ? null : _sync,
     icon: _busy
-        ? const SizedBox.square(
-            dimension: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
+        ? const AppProgress.small()
         : Icon(
             _failed ? Icons.cloud_off : Icons.sync,
             semanticLabel: _failed ? 'Not synced, try again' : 'Sync now',
