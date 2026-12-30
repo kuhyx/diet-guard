@@ -33,7 +33,7 @@ class AccuracyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final acc = accuracy;
     final scheme = Theme.of(context).colorScheme;
-    Widget glyph(IconData icon, String spoken) => Icon(
+    Widget glyph(IconData icon, {required String spoken}) => Icon(
       icon,
       size: 18,
       color: scheme.onSurfaceVariant,
@@ -41,15 +41,15 @@ class AccuracyCard extends StatelessWidget {
     );
     final window = Row(
       children: [
-        glyph(Icons.date_range, 'Last $accuracyWindowDays days'),
+        glyph(Icons.date_range, spoken: 'Last $accuracyWindowDays days'),
         const SizedBox(width: AppSpacing.xs),
         const Text('$accuracyWindowDays'),
         const SizedBox(width: AppSpacing.md),
-        glyph(Icons.restaurant, 'food-logged days'),
+        glyph(Icons.restaurant, spoken: 'food-logged days'),
         const SizedBox(width: AppSpacing.xs),
         Text('${acc?.days ?? 0}'),
         const SizedBox(width: AppSpacing.md),
-        glyph(Icons.monitor_weight, 'of them weighed'),
+        glyph(Icons.monitor_weight, spoken: 'of them weighed'),
         const SizedBox(width: AppSpacing.xs),
         Text('${acc?.weighedDays ?? 0}'),
       ],
@@ -74,7 +74,7 @@ class AccuracyCard extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         BodyStatRow.icon(
           Icons.monitor_weight,
-          'Actual trend change',
+          spoken: 'Actual trend change',
           signedKg(acc.actualKg),
         ),
         Row(
@@ -82,7 +82,7 @@ class AccuracyCard extends StatelessWidget {
             Expanded(
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: glyph(Icons.balance, 'Implied maintenance'),
+                child: glyph(Icons.balance, spoken: 'Implied maintenance'),
               ),
             ),
             MacroFigure(

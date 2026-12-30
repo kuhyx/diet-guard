@@ -54,14 +54,15 @@ class BodyStatRow extends StatelessWidget {
     : icon = null,
       semanticLabel = null;
 
-  /// A row led by [icon], spoken as [semanticLabel].
+  /// A row led by [icon], spoken as `spoken`.
   const BodyStatRow.icon(
     IconData this.icon,
-    String this.semanticLabel,
     this.value, {
+    required String spoken,
     this.color,
     super.key,
-  }) : name = null;
+  }) : name = null,
+       semanticLabel = spoken;
 
   /// Proper-noun lead, or null when an icon leads.
   final String? name;

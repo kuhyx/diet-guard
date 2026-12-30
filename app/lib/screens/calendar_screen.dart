@@ -51,7 +51,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   PeriodAverage _monthAverage = PeriodAverage.empty;
   bool _loading = true;
   bool _editingBudget = false;
-  String? _budgetStatus;
+  String? _budgetSemantic;
   bool _budgetError = false;
 
   @override
@@ -122,7 +122,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     if (!_editingBudget) {
       setState(() {
         _editingBudget = true;
-        _budgetStatus = null;
+        _budgetSemantic = null;
         _budgetError = false;
       });
       return;
@@ -130,14 +130,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final value = int.tryParse(_budgetController.text.trim());
     if (value == null) {
       setState(() {
-        _budgetStatus = 'Enter a whole number of kcal.';
+        _budgetSemantic = 'Enter a whole number of kcal.';
         _budgetError = true;
       });
       return;
     }
     if (value <= 0) {
       setState(() {
-        _budgetStatus = 'Budget must be a positive number.';
+        _budgetSemantic = 'Budget must be a positive number.';
         _budgetError = true;
       });
       return;
@@ -146,7 +146,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     if (!mounted) return;
     setState(() {
       _editingBudget = false;
-      _budgetStatus = 'Saved.';
+      _budgetSemantic = 'Saved.';
       _budgetError = false;
     });
     await _load();
@@ -173,13 +173,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
               editing: _editingBudget,
               onEditOrSave: _onEditOrSaveBudget,
             ),
-            if (_budgetStatus != null)
+            if (_budgetSemantic != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: StatusCue(
-                  key: ValueKey(_budgetStatus),
+                  key: ValueKey(_budgetSemantic),
                   kind: _budgetError ? CueKind.error : CueKind.ok,
-                  semanticLabel: _budgetStatus!,
+                  semanticLabel: _budgetSemantic!,
                 ),
               ),
             const SizedBox(height: 12),

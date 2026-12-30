@@ -7,6 +7,7 @@ import 'package:diet_guard_app/services/body_calc.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/body_steps.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
+import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:material_ui/material_ui.dart' show IconData, Icons;
 
 /// Builds the person from the stored profile and newest weight, or null
@@ -103,11 +104,18 @@ List<IconData> bodyMissingIcons(BodyService body) => [
 /// painted).
 String bodyMissingNote(BodyService body) {
   if (body.latestWeight == null && body.birth == null) {
-    return 'Set your profile and enter your weight to see BMI, ideal '
-        'weight and calorie targets.';
+    return spokenText(
+      spoken:
+          'Set your profile and enter your weight to see BMI, ideal '
+          'weight and calorie targets.',
+    );
   }
-  if (body.latestWeight == null) return 'Enter your weight to see the numbers.';
-  return 'Set your profile (birth date, height, sex) to see the numbers.';
+  if (body.latestWeight == null) {
+    return spokenText(spoken: 'Enter your weight to see the numbers.');
+  }
+  return spokenText(
+    spoken: 'Set your profile (birth date, height, sex) to see the numbers.',
+  );
 }
 
 /// The age in whole years, or null while no birth date is stored.

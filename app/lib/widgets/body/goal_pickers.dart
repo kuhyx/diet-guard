@@ -7,6 +7,7 @@ library;
 
 import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_energy.dart';
+import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart' show whole;
 import 'package:diet_guard_app/widgets/body/goal_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -134,7 +135,7 @@ Future<Goal?> pickTimeUnit(BuildContext context, Goal goal) async {
 }
 
 /// Spoken on the Calibrated option while it cannot be picked.
-const String notEnoughData = 'not enough data';
+final String notEnoughData = spokenText(spoken: 'not enough data');
 
 /// The five levels, the three measured formulas, then Calibrated captioned
 /// with its kcal ([calibratedKcal]; null = not enough data, unselectable).

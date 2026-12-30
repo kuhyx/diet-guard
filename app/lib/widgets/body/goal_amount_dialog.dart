@@ -6,6 +6,7 @@ library;
 import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/services/body_energy.dart';
 import 'package:diet_guard_app/ui/cues.dart';
+import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -60,7 +61,9 @@ class _AmountDialogState extends State<AmountDialog> {
     final floor = _typedFloor;
     if (floor == null) {
       setState(
-        () => _rejected = 'floor must be $minTargetKcal-$maxFloorKcal kcal',
+        () => _rejected = spokenText(
+          spoken: 'floor must be $minTargetKcal-$maxFloorKcal kcal',
+        ),
       );
       return;
     }
@@ -79,7 +82,7 @@ class _AmountDialogState extends State<AmountDialog> {
       _close(widget.goal.copyWith(amount: typed, auto: false));
       return;
     }
-    setState(() => _rejected = 'not a number');
+    setState(() => _rejected = spokenText(spoken: 'not a number'));
   }
 
   @override

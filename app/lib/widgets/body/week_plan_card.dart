@@ -9,6 +9,7 @@ import 'package:diet_guard_app/services/body_energy.dart';
 import 'package:diet_guard_app/services/week_plan.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
+import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -125,7 +126,10 @@ class _DayFigure extends StatelessWidget {
     final (icon, spoken) = switch (day.source) {
       'typed' => (Icons.edit, '(typed)'),
       'logged' => (Icons.check, '(logged)'),
-      'unlogged' => (Icons.help_outline, '(not logged -- type it)'),
+      'unlogged' => (
+        Icons.help_outline,
+        spokenText(spoken: '(not logged -- type it)'),
+      ),
       _ => (Icons.insights, '(plan)'),
     };
     final bad = day.source == 'plan' && belowFloor;

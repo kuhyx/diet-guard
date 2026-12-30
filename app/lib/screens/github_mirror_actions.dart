@@ -38,15 +38,15 @@ mixin _GitHubMirrorActions on State<GitHubMirrorScreen> {
     );
   }
 
-  /// Shows the outcome as an icon cue; [semanticLabel] is spoken, never
+  /// Shows the outcome as an icon cue; [spoken] is spoken, never
   /// painted.
-  void _showCue(CueKind kind, String semanticLabel) {
+  void _showCue(CueKind kind, {required String spoken}) {
     if (!mounted) return;
     setState(
       () => _status = StatusCue(
         key: UniqueKey(),
         kind: kind,
-        semanticLabel: semanticLabel,
+        semanticLabel: spoken,
       ),
     );
   }
@@ -78,12 +78,12 @@ mixin _GitHubMirrorActions on State<GitHubMirrorScreen> {
           _storedToken = token;
           if (SyncSettings.exposesTokenValue) _tokenController.text = token;
         });
-        _showCue(CueKind.info, 'Connected — syncing…');
+        _showCue(CueKind.info, spoken: 'Connected — syncing…');
         await _currentSettings().save();
         await _syncAfterConnect();
       }
     } on Exception catch (e) {
-      _showCue(CueKind.error, 'Could not start device flow: $e');
+      _showCue(CueKind.error, spoken: 'Could not start device flow: $e');
     } finally {
       auth.close();
     }
@@ -97,10 +97,10 @@ mixin _GitHubMirrorActions on State<GitHubMirrorScreen> {
     try {
       await runSync(await syncBackend(client));
       await SyncHealth.recordSuccess();
-      _showCue(CueKind.ok, 'Connected and synced.');
+      _showCue(CueKind.ok, spoken: 'Connected and synced.');
     } on Exception catch (e) {
       await SyncHealth.recordFailure();
-      _showCue(CueKind.error, 'Connected, but sync failed: $e');
+      _showCue(CueKind.error, spoken: 'Connected, but sync failed: $e');
     } finally {
       client.close();
     }
@@ -111,7 +111,7 @@ mixin _GitHubMirrorActions on State<GitHubMirrorScreen> {
     await _currentSettings().save();
     if (!mounted) return;
     setState(() => _busy = false);
-    _showCue(CueKind.ok, 'Saved.');
+    _showCue(CueKind.ok, spoken: 'Saved.');
   }
 
   Future<void> _testConnection() async {
@@ -121,12 +121,12 @@ mixin _GitHubMirrorActions on State<GitHubMirrorScreen> {
     try {
       final ok = await client.canAccessRepo();
       if (ok) {
-        _showCue(CueKind.ok, 'GitHub connection OK.');
+        _showCue(CueKind.ok, spoken: 'GitHub connection OK.');
       } else {
-        _showCue(CueKind.error, 'GitHub connection failed.');
+        _showCue(CueKind.error, spoken: 'GitHub connection failed.');
       }
     } on Exception catch (e) {
-      _showCue(CueKind.error, 'GitHub connection failed: $e');
+      _showCue(CueKind.error, spoken: 'GitHub connection failed: $e');
     } finally {
       client.close();
       if (mounted) setState(() => _busy = false);
@@ -144,10 +144,10 @@ mixin _GitHubMirrorActions on State<GitHubMirrorScreen> {
       // *because* the banner told them syncing had stopped, so a successful
       // run here must dismiss the warning it caused.
       await SyncHealth.recordSuccess();
-      _showCue(CueKind.ok, 'Synced.');
+      _showCue(CueKind.ok, spoken: 'Synced.');
     } on Exception catch (e) {
       await SyncHealth.recordFailure();
-      _showCue(CueKind.error, 'Sync failed: $e');
+      _showCue(CueKind.error, spoken: 'Sync failed: $e');
     } finally {
       client.close();
       if (mounted) setState(() => _busy = false);

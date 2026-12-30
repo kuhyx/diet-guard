@@ -14,6 +14,7 @@ import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/rough.dart';
 import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/source_icon.dart';
+import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:diet_guard_app/widgets/macro_input_row.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -62,13 +63,13 @@ Future<String?> _askAboutNothing(BuildContext context) => showDialog<String>(
     content: Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        for (final (source, label) in const [
-          (kSkippedSource, 'Did not eat'),
-          (kUnsureSource, 'Ate, not sure what'),
+        for (final (source, word, spoken) in [
+          (kSkippedSource, 'Skipped', spokenText(spoken: 'Did not eat')),
+          (kUnsureSource, 'Unsure', spokenText(spoken: 'Ate, not sure what')),
         ])
           IconButton(
-            tooltip: label,
-            icon: Icon(sourceIcon(source), semanticLabel: label),
+            tooltip: word,
+            icon: Icon(sourceIcon(source), semanticLabel: spoken),
             onPressed: () => Navigator.of(context).pop(source),
           ),
       ],

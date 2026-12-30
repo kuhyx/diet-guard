@@ -10,3 +10,6 @@ kind = "tool"
 build = "scripts/build_site_app.sh"
 dist = "app/build/site"
 limits = "No sync, photo or AI estimates, catering import or reminders. The PC lock is shown as a harmless demo."
+
+[one_word]
+names = ["Diet Guard", "Diet Gate", "BMI Prime"]

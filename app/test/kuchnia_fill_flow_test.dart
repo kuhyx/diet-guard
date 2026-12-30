@@ -65,7 +65,7 @@ void main() {
     final outcome = await flow.tap();
 
     expect(outcome!.written, isEmpty);
-    expect(outcome.message, startsWith('Will log 4'));
+    expect(outcome.spoken, startsWith('Will log 4'));
     expect(flow.armedCount, 4);
     expect(await storage.todayEntries(), isEmpty);
     expect(fetcher.days, [DateTime(2026, 8, 23)]);
@@ -75,7 +75,7 @@ void main() {
     await flow.tap();
     final outcome = await flow.tap();
 
-    expect(outcome!.message, 'Logged 4 catering dishes.');
+    expect(outcome!.spoken, 'Logged 4 catering dishes.');
     expect(await loggedToday(storage), [
       'D1@480',
       'D2@720',
@@ -105,7 +105,7 @@ void main() {
 
       final outcome = await flow.tap();
 
-      expect(outcome!.message, 'Logged 3 catering dishes.');
+      expect(outcome!.spoken, 'Logged 3 catering dishes.');
       expect(await loggedToday(storage), [
         'my own lunch@720',
         'D1@480',
@@ -122,7 +122,7 @@ void main() {
 
     final outcome = await flow.tap();
 
-    expect(outcome!.message, nothingToFillMessage);
+    expect(outcome!.spoken, nothingToFillMessage);
     expect(outcome.written, isEmpty);
     expect(await storage.todayEntries(), isEmpty);
     expect(flow.armedCount, 0);
@@ -156,7 +156,7 @@ void main() {
 
       expect(fetcher.days, [DateTime(2026, 8, 23), DateTime(2026, 8, 24)]);
       expect(outcome!.written, isEmpty);
-      expect(outcome.message, startsWith('Will log 4'));
+      expect(outcome.spoken, startsWith('Will log 4'));
       expect(await storage.todayEntries(), isEmpty);
       expect(flow.armedCount, 4, reason: 're-armed for the new day');
     });
@@ -185,7 +185,7 @@ void main() {
       fetcher.result = const KuchniaRefresh(reason: 'Login failed (401).');
       final outcome = await flow.tap();
 
-      expect(outcome!.message, 'Login failed (401).');
+      expect(outcome!.spoken, 'Login failed (401).');
       expect(flow.armedCount, 0);
     });
 
@@ -193,7 +193,7 @@ void main() {
       fetcher.result = const KuchniaRefresh();
       final outcome = await flow.tap();
 
-      expect(outcome!.message, 'No catering delivery today.');
+      expect(outcome!.spoken, 'No catering delivery today.');
       expect(flow.armedCount, 0);
     });
 
@@ -201,7 +201,7 @@ void main() {
       occupied = {480, 720, 960, 1200};
       final outcome = await flow.tap();
 
-      expect(outcome!.message, nothingToFillMessage);
+      expect(outcome!.spoken, nothingToFillMessage);
       expect(flow.armedCount, 0);
       // The next tap fetches again instead of "confirming" an empty plan.
       await flow.tap();
@@ -222,7 +222,7 @@ void main() {
       fetcher.gate!.complete();
       final outcome = await first;
       expect(flow.busy, isFalse);
-      expect(outcome!.message, startsWith('Will log 4'));
+      expect(outcome!.spoken, startsWith('Will log 4'));
       expect(await storage.todayEntries(), isEmpty);
     });
 

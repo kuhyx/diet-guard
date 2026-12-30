@@ -10,13 +10,13 @@ mixin _SettingsKcalGoal on State<SettingsScreen> {
   /// The latest outcome as an icon cue; null until something happened.
   Widget? _status;
 
-  void _showCue(CueKind kind, String semanticLabel) {
+  void _showCue(CueKind kind, {required String spoken}) {
     if (!mounted) return;
     setState(
       () => _status = StatusCue(
         key: UniqueKey(),
         kind: kind,
-        semanticLabel: semanticLabel,
+        semanticLabel: spoken,
       ),
     );
   }
@@ -58,12 +58,12 @@ mixin _SettingsKcalGoal on State<SettingsScreen> {
     try {
       final status = await request();
       if (status.isGranted) {
-        _showCue(CueKind.ok, 'Battery optimization exemption granted.');
+        _showCue(CueKind.ok, spoken: 'Battery optimization exemption granted.');
       } else {
-        _showCue(CueKind.warn, 'Exemption not granted.');
+        _showCue(CueKind.warn, spoken: 'Exemption not granted.');
       }
     } on Exception catch (e) {
-      _showCue(CueKind.error, 'Could not request exemption: $e');
+      _showCue(CueKind.error, spoken: 'Could not request exemption: $e');
     }
   }
 }

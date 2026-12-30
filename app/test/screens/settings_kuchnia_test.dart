@@ -111,7 +111,7 @@ void main() {
       _host(
         canFetch: true,
         onFetch: () async =>
-            const FetchOutcome(CueKind.ok, '3 dishes added', count: 3),
+            const FetchOutcome(CueKind.ok, spoken: '3 dishes added', count: 3),
       ),
     );
     await tester.tap(controlByLabel(_fetchLabel));
@@ -124,8 +124,10 @@ void main() {
     await tester.pumpWidget(
       _host(
         canFetch: true,
-        onFetch: () async =>
-            const FetchOutcome(CueKind.error, 'catering login rejected'),
+        onFetch: () async => const FetchOutcome(
+          CueKind.error,
+          spoken: 'catering login rejected',
+        ),
       ),
     );
     await tester.tap(controlByLabel(_fetchLabel));
@@ -147,7 +149,7 @@ void main() {
     expect(find.byType(AppProgress), findsOneWidget);
     expect(tester.widget<OutlinedButton>(_fetchButton()).onPressed, isNull);
 
-    gate.complete(const FetchOutcome(CueKind.ok, 'done'));
+    gate.complete(const FetchOutcome(CueKind.ok, spoken: 'done'));
     await tester.pumpAndSettle();
   });
 }

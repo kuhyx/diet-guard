@@ -56,13 +56,13 @@ void main() {
     final first = await flow.tap(day: tomorrow);
 
     expect(fetched, [tomorrow]);
-    expect(first!.message, startsWith('Will log 4'));
+    expect(first!.spoken, startsWith('Will log 4'));
     expect(await loggedOn(storage, tomorrow), isEmpty);
 
     final second = await flow.tap(day: tomorrow);
 
     expect(
-      second!.message,
+      second!.spoken,
       'Logged 4 catering dishes for '
       '${localDateKey(tomorrow)}.',
     );
@@ -113,7 +113,7 @@ void main() {
     final outcome = await flow.tap(day: tomorrow);
 
     expect(
-      outcome!.message,
+      outcome!.spoken,
       'No catering delivery on ${localDateKey(tomorrow)}.',
     );
   });

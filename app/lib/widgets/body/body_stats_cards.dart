@@ -61,7 +61,7 @@ class BmiCard extends StatelessWidget {
         BodyStatRow.named('Trefethen', oneDecimal(report.trefethen)),
         BodyStatRow.icon(
           Icons.favorite,
-          'Healthy weight for your height (BMI 18.5-24.9)',
+          spoken: 'Healthy weight for your height (BMI 18.5-24.9)',
           '${oneDecimal(low)}-${oneDecimal(high)} kg',
         ),
       ],

@@ -13,6 +13,7 @@ import 'package:diet_guard_app/models/meal_schedule.dart';
 import 'package:diet_guard_app/models/slot.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
+import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:diet_guard_app/widgets/pickers/pickers.dart';
 import 'package:diet_guard_app/widgets/slot_selector_row.dart';
 import 'package:material_ui/material_ui.dart';
@@ -151,7 +152,7 @@ mixin LogMealFutureMixin<T extends StatefulWidget> on State<T> {
     final slot = _futureSlot;
     if (slot == null) {
       return (
-        error: 'Pick a slot for that date first.',
+        error: spokenText(spoken: 'Pick a slot for that date first.'),
         slot: null,
         when: null,
       );

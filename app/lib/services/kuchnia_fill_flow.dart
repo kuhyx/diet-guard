@@ -24,8 +24,9 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 /// Fetches one day's delivery.
 typedef DeliveryFetch = Future<KuchniaRefresh> Function(DateTime day);
 
-/// What one tap produced: a line for the user, and what (if anything) landed.
-typedef FillOutcome = ({String message, List<SlottedDish> written});
+/// What one tap produced: the line a screen reader says, and what (if
+/// anything) landed.
+typedef FillOutcome = ({String spoken, List<SlottedDish> written});
 
 /// The empty "nothing written" half of a [FillOutcome].
 const _none = <SlottedDish>[];
@@ -125,18 +126,18 @@ class FillAllFlow {
     // Cancelled while the fetch was in flight: arming now would show
     // "Confirm (N)" for a plan the user already dismissed.
     if (_planDay != day) return null;
-    if (!result.ok) return (message: result.reason!, written: _none);
+    if (!result.ok) return (spoken: result.reason!, written: _none);
     if (result.dishes.isEmpty) {
       final when = day == _today() ? 'today' : 'on ${localDateKey(day)}';
-      return (message: 'No catering delivery $when.', written: _none);
+      return (spoken: 'No catering delivery $when.', written: _none);
     }
     final plan = fillPlan(
       assignSlots(result.dishes, _slots(day)),
       await _occupied(day),
     );
-    if (plan.isEmpty) return (message: nothingToFillMessage, written: _none);
+    if (plan.isEmpty) return (spoken: nothingToFillMessage, written: _none);
     _plan = plan;
-    return (message: planSummary(plan), written: _none);
+    return (spoken: planSummary(plan), written: _none);
   }
 
   Future<FillOutcome> _confirm() async {
@@ -148,7 +149,7 @@ class FillAllFlow {
       final plan = fillPlan(_plan, await _occupied(day));
       cancel();
       if (plan.isEmpty) {
-        return (message: nothingToFillMessage, written: _none);
+        return (spoken: nothingToFillMessage, written: _none);
       }
       // A later day's dishes are stamped at their slot times on that day;
       // today's at now, like any manual log.
@@ -157,7 +158,7 @@ class FillAllFlow {
       final noun = written.length == 1 ? 'dish' : 'dishes';
       final suffix = later == null ? '' : ' for ${localDateKey(later)}';
       return (
-        message: 'Logged ${written.length} catering $noun$suffix.',
+        spoken: 'Logged ${written.length} catering $noun$suffix.',
         written: written,
       );
     } finally {

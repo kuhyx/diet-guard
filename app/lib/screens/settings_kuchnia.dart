@@ -28,13 +28,13 @@ import 'package:material_ui/material_ui.dart';
 /// painted) and, when dishes were banked, their [count] (painted as a number).
 class FetchOutcome {
   /// Creates an outcome.
-  const FetchOutcome(this.kind, this.label, {this.count});
+  const FetchOutcome(this.kind, {required this.spoken, this.count});
 
   /// Icon/colour of the cue.
   final CueKind kind;
 
   /// Spoken description; never painted.
-  final String label;
+  final String spoken;
 
   /// Dishes banked, shown as a bare number next to the cue.
   final int? count;
@@ -47,12 +47,15 @@ class FetchOutcome {
 /// Top-level so the settings screen can pass it without growing.
 Future<FetchOutcome> fetchTodaysDelivery() async {
   final result = await refreshDelivery(DateTime.now());
-  if (!result.ok) return FetchOutcome(CueKind.error, result.reason!);
+  if (!result.ok) return FetchOutcome(CueKind.error, spoken: result.reason!);
   if (result.dishes.isEmpty) {
-    return const FetchOutcome(CueKind.warn, 'No delivery found for today.');
+    return const FetchOutcome(
+      CueKind.warn,
+      spoken: 'No delivery found for today.',
+    );
   }
   final count = result.dishes.length;
-  return FetchOutcome(CueKind.ok, '$count dishes added', count: count);
+  return FetchOutcome(CueKind.ok, spoken: '$count dishes added', count: count);
 }
 
 /// Credential fields plus, on Android, a "fetch today's delivery" action.
@@ -126,7 +129,7 @@ class _KuchniaSettingsSectionState extends State<KuchniaSettingsSection> {
           StatusCue(
             key: UniqueKey(),
             kind: outcome.kind,
-            semanticLabel: outcome.label,
+            semanticLabel: outcome.spoken,
           ),
           if (outcome.count != null) Text('${outcome.count}'),
         ],

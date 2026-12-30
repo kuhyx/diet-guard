@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:data_transfer_flutter/data_transfer_flutter.dart';
 import 'package:diet_guard_app/services/data_export.dart';
+import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -100,8 +101,18 @@ class _DataBackupRowState extends State<DataBackupRow> {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _button(_export, Icons.save_alt, 'Export data', _onExport),
-        _button(_import, Icons.file_open, 'Import data', _onImport),
+        _button(
+          _export,
+          Icons.save_alt,
+          spokenText(spoken: 'Export data'),
+          _onExport,
+        ),
+        _button(
+          _import,
+          Icons.file_open,
+          spokenText(spoken: 'Import data'),
+          _onImport,
+        ),
       ],
     );
   }

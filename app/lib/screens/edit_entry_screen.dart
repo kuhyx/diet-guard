@@ -9,6 +9,7 @@ import 'package:diet_guard_app/models/nutrition.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/ui/cues.dart';
+import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:diet_guard_app/widgets/autocomplete_suggestion_list.dart';
 import 'package:diet_guard_app/widgets/macro_input_row.dart';
 import 'package:material_ui/material_ui.dart';
@@ -105,7 +106,7 @@ class _EditEntryScreenState extends State<EditEntryScreen> {
     final desc = _descController.text.trim();
     if (desc.isEmpty) {
       setState(() {
-        _status = 'Description cannot be empty.';
+        _status = spokenText(spoken: 'Description cannot be empty.');
         _rejections++;
       });
       return;

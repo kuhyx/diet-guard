@@ -194,7 +194,7 @@ class _GoalCardState extends State<GoalCard> {
             semanticLabel: 'target reached -- maintaining',
           ),
         if (kcal == null && _goal.activity == calibrated)
-          const StatusCue(
+          StatusCue(
             kind: CueKind.warn,
             icon: Icons.hourglass_empty,
             semanticLabel: notEnoughData,

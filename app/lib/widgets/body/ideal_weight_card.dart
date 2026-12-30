@@ -70,12 +70,12 @@ class _IdealWeightCardState extends State<IdealWeightCard> {
           const Divider(),
           BodyStatRow.icon(
             Icons.functions,
-            'Average of all',
+            spoken: 'Average of all',
             formatKg(summary.$1),
           ),
           BodyStatRow.icon(
             Icons.swap_horiz,
-            'Ideal range',
+            spoken: 'Ideal range',
             '${oneDecimal(summary.$2)}-${oneDecimal(summary.$3)} kg',
           ),
         ],
