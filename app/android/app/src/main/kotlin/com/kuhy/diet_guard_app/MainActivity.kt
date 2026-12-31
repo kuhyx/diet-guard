@@ -19,6 +19,10 @@ class MainActivity : FlutterFragmentActivity() {
     // Opened from the launcher, so no camera is about to cover the screen.
     private var plainOpen = false
 
+    /** image_picker starts the camera here (Camera.kt). */
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) =
+        super.startActivityForResult(Camera.aim(intent, packageManager), requestCode, options)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // A restored activity gets its old intent back; that tap is answered.
         launchedForCapture = savedInstanceState == null && wantsCapture(intent)
