@@ -6,6 +6,7 @@ library;
 import 'dart:async';
 
 import 'package:crdt_sync/crdt_sync.dart';
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/meal_schedule.dart';
 import 'package:diet_guard_app/screens/github_mirror_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
@@ -147,9 +148,8 @@ class _SettingsScreenState extends State<SettingsScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      // No title: the gear that opened this screen already names it.
-      appBar: AppBar(),
+    return AppPage(
+      name: 'Settings',
       // Capped at the prose width so fields do not span a ~1366px window.
       body: Center(
         child: ConstrainedBox(

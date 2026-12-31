@@ -83,7 +83,7 @@ mixin LogMealFutureMixin<T extends StatefulWidget> on State<T> {
     onLogDateChanged();
   }
 
-  /// The app bar's date actions: the picker (leftmost icon) and, once a date
+  /// The nav row's date actions: the picker (first icon) and, once a date
   /// is picked, a way back to today. A picked date tints the picker gold with
   /// a small dot; no text is painted.
   List<Widget> buildDateActions(BuildContext context) {
@@ -92,7 +92,7 @@ mixin LogMealFutureMixin<T extends StatefulWidget> on State<T> {
     return [
       IconButton(
         tooltip: date == null ? 'Schedule' : 'Reschedule',
-        // Not Icons.calendar_month: the bar's own "Calendar" nav button uses
+        // Not Icons.calendar_month: the row's own "Calendar" nav button uses
         // that, and two on screen make `find.byIcon` ambiguous.
         icon: Stack(
           clipBehavior: Clip.none,

@@ -9,7 +9,7 @@ import 'package:diet_guard_app/site_app.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
-/// The five app-bar destinations reachable from [LogMealScreen].
+/// The destinations reachable from [LogMealScreen].
 ///
 /// Split out of `log_meal_screen.dart` for the repo's 250-line cap. The routes
 /// are unchanged -- each pushes exactly the [MaterialPageRoute] it did before.
@@ -30,16 +30,20 @@ mixin LogMealNavMixin<T extends StatefulWidget> on State<T> {
   /// row behind them did not.
   Future<void> onScheduleMayHaveChanged();
 
-  /// Normal mode's app bar: [leading], then a button per screen below.
-  AppBar buildNavBar(List<Widget> leading) => AppBar(
-    actions: logMealAppBarActions(
-      onFoodBank: onOpenFoodBank,
-      onHistory: onOpenHistory,
-      onCalendar: onOpenCalendar,
-      onSettings: onOpenSettings,
-      onBody: onOpenBody,
-      onMealPlans: onOpenMealPlans,
-      leading: leading,
+  /// Normal mode's buttons, part of the content: [leading], then one per
+  /// screen below.
+  Widget buildNavRow(List<Widget> leading) => Center(
+    child: Wrap(
+      key: const ValueKey('log-nav'),
+      children: logMealNavActions(
+        onFoodBank: onOpenFoodBank,
+        onHistory: onOpenHistory,
+        onCalendar: onOpenCalendar,
+        onSettings: onOpenSettings,
+        onBody: onOpenBody,
+        onMealPlans: onOpenMealPlans,
+        leading: leading,
+      ),
     ),
   );
 

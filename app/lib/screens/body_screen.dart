@@ -106,8 +106,8 @@ class _BodyScreenState extends State<BodyScreen> {
     final tiles = _tiles(
       BodyDerived.of(BodyService.instance, _logged, DateTime.now()),
     );
-    return Scaffold(
-      appBar: AppBar(),
+    return AppPage(
+      name: 'Body',
       body: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Center(

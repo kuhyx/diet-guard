@@ -153,24 +153,8 @@ class _FoodBankScreenState extends State<FoodBankScreen> {
   @override
   Widget build(BuildContext context) {
     final all = _allEntries;
-    return Scaffold(
-      appBar: AppBar(
-        actions: [
-          if (all != null)
-            IconButton(
-              tooltip: 'Filter',
-              icon: Badge(
-                isLabelVisible: _filter.isActive,
-                smallSize: 8,
-                child: const Icon(
-                  Icons.filter_list,
-                  semanticLabel: 'Filter & sort',
-                ),
-              ),
-              onPressed: _openFilterSheet,
-            ),
-        ],
-      ),
+    return AppPage(
+      name: 'Food bank',
       body: all == null
           ? const WaitWatch(
               operation: 'food_bank.load',
@@ -188,9 +172,30 @@ class _FoodBankScreenState extends State<FoodBankScreen> {
               ),
             )
           : FbTileGrid(records: _displayed, onOpen: _openDetail),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _openAddDialog,
-        child: const Icon(Icons.add, semanticLabel: 'Add manual entry'),
+      // Both in the strip the grid keeps free under its tiles: a paged grid
+      // never scrolls, so nothing else may float over it.
+      floatingActionButton: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.sm,
+        children: [
+          if (all != null)
+            IconButton.filledTonal(
+              tooltip: 'Filter',
+              icon: Badge(
+                isLabelVisible: _filter.isActive,
+                smallSize: 8,
+                child: const Icon(
+                  Icons.filter_list,
+                  semanticLabel: 'Filter & sort',
+                ),
+              ),
+              onPressed: _openFilterSheet,
+            ),
+          FloatingActionButton(
+            onPressed: _openAddDialog,
+            child: const Icon(Icons.add, semanticLabel: 'Add manual entry'),
+          ),
+        ],
       ),
     );
   }

@@ -166,16 +166,18 @@ mixin LogMealClaudeMixin<T extends StatefulWidget>
   /// `docs/DOCS-claude-relay.md`.
   Future<void> withdrawClaude() async {
     final rid = unsettled?.requestId;
-    final waiting =
-        claudeState == ClaudeButtonState.sending ||
-        claudeState == ClaudeButtonState.working ||
-        claudeState == ClaudeButtonState.queued ||
-        claudeState == ClaudeButtonState.error;
+    final waiting = claudeInFlight || claudeState == ClaudeButtonState.error;
     if (rid == null || !waiting) return;
     // The meal is logged: whatever is sent next is another one.
     unsettled = null;
     if (await relay.cancel(rid)) await _relaySub?.cancel();
   }
+
+  /// Whether a request is on its way to Claude or being worked on.
+  bool get claudeInFlight =>
+      claudeState == ClaudeButtonState.sending ||
+      claudeState == ClaudeButtonState.working ||
+      claudeState == ClaudeButtonState.queued;
 
   /// Cancels the event subscription; call from `dispose`. A request still
   /// queued on the PC reaches this phone through sync instead.

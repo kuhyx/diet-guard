@@ -52,7 +52,7 @@ void main() {
     pinLogMealClock(13);
     await tester.runAsync(() async {
       await open(tester);
-      expect(find.byType(AppBar), findsNothing);
+      expect(find.byKey(const ValueKey('log-nav')), findsNothing);
       expect(find.byType(SyncHealthWarning), findsNothing);
       expect(find.byIcon(Icons.edit_calendar), findsNothing);
       expect(find.byType(ChoiceChip), findsNothing);
@@ -70,7 +70,7 @@ void main() {
   ) async {
     await tester.runAsync(() async {
       await open(tester);
-      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.byKey(const ValueKey('log-nav')), findsOneWidget);
       expect(find.byIcon(Icons.edit_calendar), findsOneWidget);
       expect(find.byType(ChoiceChip), findsNothing);
       expect(find.byIcon(Icons.playlist_add_check), findsNothing);
@@ -106,7 +106,7 @@ void main() {
         );
       }
       await open(tester);
-      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.byKey(const ValueKey('log-nav')), findsOneWidget);
       await logTyped(tester, 'late snack');
       final last = (await LogStorageService.instance.todayEntries()).last;
       expect(last.slotMinute, 960);

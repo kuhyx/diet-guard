@@ -32,13 +32,11 @@ Nutrition nutritionFromControllers(MacroControllers macros, String source) =>
       source: source,
     );
 
-/// The destination buttons in [LogMealScreen]'s app bar, after [leading]
+/// The destination buttons of [LogMealScreen], after [leading]
 /// (the date picker).
 ///
-/// Split out of `log_meal_screen.dart` for the repo's 250-line cap. Returned
-/// as a list to be spread into `AppBar.actions`, so the bar's structure and
-/// the order of the buttons are unchanged.
-List<Widget> logMealAppBarActions({
+/// Split out of `log_meal_screen.dart` for the repo's 250-line cap.
+List<Widget> logMealNavActions({
   required VoidCallback onFoodBank,
   required VoidCallback onHistory,
   required VoidCallback onCalendar,

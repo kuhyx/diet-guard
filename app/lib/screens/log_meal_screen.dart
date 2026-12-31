@@ -2,8 +2,8 @@
 /// screen: "I can open the diet app on my phone and fill meal I ate."
 ///
 /// **Due mode** (a slot elapsed with nothing logged) shows only the food field,
-/// suggestions, macros and the action row. **Normal mode** adds the app bar,
-/// sync warning and date row. The action row is photo / Claude / log in both,
+/// suggestions, macros and the action row. **Normal mode** adds the sync
+/// warning and the navigation row. The action row is photo / Claude / log in both,
 /// and the field never moves between them.
 library;
 
@@ -187,12 +187,8 @@ class _LogMealScreenState extends State<LogMealScreen>
     final busy = claudeState == ClaudeButtonState.sending;
     // Hard rule: nothing sits under the keyboard, so the extras collapse.
     final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
-    final dim =
-        busy ||
-        claudeState == ClaudeButtonState.working ||
-        claudeState == ClaudeButtonState.queued;
-    return Scaffold(
-      appBar: due && !siteApp ? null : buildNavBar(buildDateActions(context)),
+    return AppPage(
+      name: 'Log meal',
       floatingActionButton: siteApp && !typing ? const LockDemoButton() : null,
       body: SafeArea(
         child: SingleChildScrollView(
@@ -212,7 +208,7 @@ class _LogMealScreenState extends State<LogMealScreen>
                 buildSlotRow(),
               MealEntryFields(
                 busy: busy,
-                dim: dim,
+                dim: claudeInFlight,
                 due: due,
                 desc: _descController,
                 macros: _macros,
@@ -233,6 +229,9 @@ class _LogMealScreenState extends State<LogMealScreen>
                 onLog: _onLogMeal,
                 hint: claudeHint,
               ),
+              // Due mode on a phone offers no way out; typing needs the room.
+              if ((!due || siteApp) && !typing)
+                buildNavRow(buildDateActions(context)),
               if (!typing)
                 for (final meal in loggedRows)
                   LoggedMealRow(meal: meal, onUndo: () => undoLogged(meal)),

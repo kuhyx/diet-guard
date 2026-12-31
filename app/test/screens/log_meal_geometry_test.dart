@@ -125,8 +125,13 @@ void main() {
       // The logged row collapses while the keyboard is up (no cover by
       // keyboard); log_meal_keyboard_test.dart covers it coming back.
       expect(find.byIcon(Icons.undo), findsNothing);
-      // Still due (12:00 is open): the screen stays in due mode.
-      expect(find.byType(AppBar), findsNothing);
+      // Still due (12:00 is open): the screen stays in due mode. Looked at with
+      // the keyboard down, which hides the buttons in either mode.
+      _phone(tester, keyboard: false);
+      await settle(tester);
+      expect(find.byKey(const ValueKey('log-nav')), findsNothing);
+      _phone(tester, keyboard: true);
+      await settle(tester);
       await fillWorstCase(tester);
       await expectSteady('logged row');
 
@@ -134,7 +139,9 @@ void main() {
       await settle(tester);
       // Both due slots are logged now: due mode ends, so this is the one
       // transition where the field is allowed to move.
-      expect(find.byType(AppBar), findsOneWidget);
+      _phone(tester, keyboard: false);
+      await settle(tester);
+      expect(find.byKey(const ValueKey('log-nav')), findsOneWidget);
       expect(
         (await LogStorageService.instance.todayEntries()).map(
           (e) => e.slotMinute,

@@ -42,7 +42,7 @@ void main() {
   testWidgets('without plans it shows only the icon', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MealPlansScreen()));
     expect(find.byType(ListTile), findsNothing);
-    expect(find.byIcon(Icons.event_note), findsNWidgets(2));
+    expect(find.byIcon(Icons.event_note), findsOneWidget);
   });
 
   test('orderDays puts today first, then coming days, past on request', () {
@@ -125,7 +125,7 @@ void main() {
     expect(find.text('30'), findsNWidgets(2));
     expect(find.text('60'), findsOneWidget);
 
-    await tester.pageBack();
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Free text'));
     await tester.pumpAndSettle();

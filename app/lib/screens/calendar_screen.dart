@@ -162,8 +162,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
       );
     }
-    return Scaffold(
-      appBar: AppBar(),
+    return AppPage(
+      name: 'Calendar',
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

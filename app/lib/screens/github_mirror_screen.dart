@@ -109,10 +109,8 @@ class _GitHubMirrorScreenState extends State<GitHubMirrorScreen>
         ),
       );
     }
-    return Scaffold(
-      // No title and no explanatory paragraph: the code glyph that opened this
-      // screen names it, and the connect button is self-evident.
-      appBar: AppBar(),
+    return AppPage(
+      name: 'GitHub mirror',
       // Centred and capped at the prose width so fields do not span the
       // whole window on the desktop surface.
       body: Center(

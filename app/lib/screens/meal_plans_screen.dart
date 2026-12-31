@@ -113,26 +113,25 @@ class _MealPlansScreenState extends State<MealPlansScreen> {
       for (final plan in service?.visible() ?? const <MealPlan>[])
         if (plan.days.isEmpty) plan,
     ];
-    return Scaffold(
-      appBar: AppBar(
-        title: const Icon(Icons.event_note, semanticLabel: 'Plans'),
-        actions: [
-          if (widget.onSync case final onSync?)
-            SyncButton(onSync: onSync, onDone: () => setState(() {})),
-          IconButton(
-            tooltip: 'Past',
-            isSelected: _showPast,
-            icon: const Icon(Icons.history, semanticLabel: 'Past days'),
-            onPressed: () => setState(() => _showPast = !_showPast),
-          ),
-        ],
-      ),
+    return AppPage(
+      name: 'Plans',
+      actions: [
+        if (widget.onSync case final onSync?)
+          SyncButton(onSync: onSync, onDone: () => setState(() {})),
+        IconButton(
+          tooltip: 'Past',
+          isSelected: _showPast,
+          icon: const Icon(Icons.history, semanticLabel: 'Past days'),
+          onPressed: () => setState(() => _showPast = !_showPast),
+        ),
+      ],
       body: days.isEmpty && textPlans.isEmpty
           ? const Center(
               // Nothing planned from today on; plans are added on the PC.
               child: Icon(Icons.event_note, size: 64, semanticLabel: 'Plans'),
             )
           : ListView(
+              padding: AppPage.room,
               children: [
                 for (final day in days)
                   ListTile(
@@ -179,8 +178,8 @@ class MealPlanDayScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final slots = MealScheduleService.history.forDay(day.day).slots();
-    return Scaffold(
-      appBar: AppBar(title: Text(dayLabel(day.day))),
+    return AppPage(
+      name: dayLabel(day.day),
       body: SafeArea(
         child: SelectionArea(
           child: ListView(
@@ -189,6 +188,13 @@ class MealPlanDayScreen extends StatelessWidget {
               vertical: AppSpacing.sm,
             ),
             children: [
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.xs),
+                child: Text(
+                  dayLabel(day.day),
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
               for (var i = 0; i < day.meals.length; i++)
                 AppCard(
                   margin: const EdgeInsets.all(AppSpacing.xs),
@@ -248,12 +254,19 @@ class MealPlanDetailScreen extends StatelessWidget {
   final MealPlan plan;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(plan.title)),
+  Widget build(BuildContext context) => AppPage(
+    name: plan.title,
     body: SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.md),
-        child: MealPlanText(plan.text),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AppSpacing.sm,
+          children: [
+            Text(plan.title, style: Theme.of(context).textTheme.titleMedium),
+            MealPlanText(plan.text),
+          ],
+        ),
       ),
     ),
   );

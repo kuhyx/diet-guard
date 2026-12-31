@@ -159,24 +159,23 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final allEntries = _allEntries;
-    return Scaffold(
-      appBar: AppBar(
-        actions: [
-          if (allEntries != null)
-            IconButton(
-              tooltip: 'Filter',
-              icon: Badge(
-                isLabelVisible: _filter.isActive,
-                smallSize: 8,
-                child: const Icon(
-                  Icons.filter_list,
-                  semanticLabel: 'Filter & sort',
-                ),
+    return AppPage(
+      name: 'History',
+      actions: [
+        if (allEntries != null)
+          IconButton(
+            tooltip: 'Filter',
+            icon: Badge(
+              isLabelVisible: _filter.isActive,
+              smallSize: 8,
+              child: const Icon(
+                Icons.filter_list,
+                semanticLabel: 'Filter & sort',
               ),
-              onPressed: _openFilterSheet,
             ),
-        ],
-      ),
+            onPressed: _openFilterSheet,
+          ),
+      ],
       body: allEntries == null
           ? const WaitWatch(
               operation: 'history.load',

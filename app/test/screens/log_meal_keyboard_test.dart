@@ -96,11 +96,13 @@ void main() {
         await fillWorstCase(tester, 'kurczak');
         expect(find.byType(TodayProgressCard), findsNothing);
         expect(find.byType(LoggedMealRow), findsNothing);
+        expect(find.byKey(const ValueKey('log-nav')), findsNothing);
         _expectAboveKeyboard(tester, kb);
 
         _phone(tester, keyboardPx: 0);
         await settle(tester);
         expect(find.byType(LoggedMealRow), findsOneWidget);
+        expect(find.byKey(const ValueKey('log-nav')), findsOneWidget);
       });
     });
 
@@ -111,25 +113,31 @@ void main() {
       await tester.runAsync(() async {
         await open(tester);
         await fillWorstCase(tester, 'kurczak z ryzem');
-        expect(find.byType(AppBar), findsNothing);
         _expectAboveKeyboard(tester, kb);
+        // Keyboard down: due mode still offers no way out.
+        _phone(tester, keyboardPx: 0);
+        await settle(tester);
+        expect(find.byKey(const ValueKey('log-nav')), findsNothing);
       });
     });
   }
 
-  group('date picker in the app bar', () {
+  group('date picker among the page buttons', () {
     Color tint(WidgetTester tester) {
       final icon = find.byIcon(Icons.edit_calendar);
       return tester.widget<Icon>(icon).color ??
           IconTheme.of(tester.element(icon)).color!;
     }
 
-    testWidgets('leftmost action; no row above the field', (tester) async {
+    testWidgets('leftmost button; no row above the field', (tester) async {
       await tester.runAsync(() async {
         await open(tester);
         final date = find.byIcon(Icons.edit_calendar);
         expect(
-          find.descendant(of: find.byType(AppBar), matching: date),
+          find.descendant(
+            of: find.byKey(const ValueKey('log-nav')),
+            matching: date,
+          ),
           findsOneWidget,
         );
         expect(find.byIcon(Icons.date_range), findsNothing);
@@ -146,7 +154,7 @@ void main() {
       await tester.runAsync(() async {
         await open(tester);
         final gold = Theme.of(
-          tester.element(find.byType(AppBar)),
+          tester.element(find.byKey(const ValueKey('log-nav'))),
         ).colorScheme.primary;
         const badge = ValueKey<String>('log-date-badge');
         expect(tint(tester), isNot(gold));

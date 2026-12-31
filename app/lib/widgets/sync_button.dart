@@ -1,4 +1,4 @@
-/// App bar button that syncs now and shows how it went.
+/// Page action that syncs now and shows how it went.
 library;
 
 import 'package:design_system/design_system.dart';

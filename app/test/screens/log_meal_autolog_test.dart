@@ -62,7 +62,7 @@ void main() {
       // A restaurant glyph and an undo per row; nothing is due any more.
       expect(find.byIcon(Icons.restaurant), findsNWidgets(2));
       expect(byIconLabel('Undo'), findsNWidgets(2));
-      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.byKey(const ValueKey('log-nav')), findsOneWidget);
     });
   });
 
@@ -87,7 +87,11 @@ void main() {
       live = await LogStorageService.instance.todayEntries();
       expect(live.map((e) => e.desc), ['Danie 2']);
       expect(find.byIcon(Icons.restaurant), findsNothing);
-      expect(find.byType(AppBar), findsNothing, reason: 'still due');
+      expect(
+        find.byKey(const ValueKey('log-nav')),
+        findsNothing,
+        reason: 'still due',
+      );
     });
   });
 

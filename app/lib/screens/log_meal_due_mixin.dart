@@ -1,7 +1,7 @@
 /// Due mode: some slot has elapsed with nothing logged.
 ///
 /// The log screen then strips everything that is not "log this meal now" (the
-/// app bar, sync warning, date row), hides the Android status bar, and targets
+/// sync warning, navigation row), hides the Android status bar, and targets
 /// the oldest due slot with both the check and the sparkle. Its own file
 /// because `log_meal_screen.dart` is at the repo's 250-line ceiling.
 ///
@@ -23,7 +23,7 @@ import 'package:material_ui/material_ui.dart';
 /// A hook rather than a constructor argument so the whole screen suite can pin
 /// it once (`flutter_test_config.dart` pins 07:00, before the first slot);
 /// otherwise every nav and slot test would pass at night and fail by day, once
-/// due mode hides the app bar.
+/// due mode hides the navigation row.
 @visibleForTesting
 DateTime Function() logMealClock = DateTime.now;
 
@@ -44,7 +44,7 @@ Future<void> _setBars({required bool hidden}) => hidden
 /// Due-mode state and slot targeting for the log screen's state.
 mixin LogMealDueMixin<T extends StatefulWidget> on LogMealSyncMixin<T> {
   /// Whether the first read of today's log has finished. Until then the
-  /// screen draws neither mode, so it never flashes the app bar and drops it.
+  /// screen draws neither mode: the navigation row never flashes and goes.
   bool slotsLoaded = false;
 
   bool _statusBarHidden = false;

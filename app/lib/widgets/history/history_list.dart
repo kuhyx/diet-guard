@@ -5,6 +5,7 @@ library;
 
 import 'dart:async';
 
+import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/models/food_entry.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
@@ -39,6 +40,8 @@ class GroupedList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
+      // The end stays clear of the page's buttons in the corner.
+      padding: AppPage.room,
       itemCount: items.length,
       itemBuilder: (context, index) {
         final item = items[index];

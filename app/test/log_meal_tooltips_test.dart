@@ -3,12 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('logMealAppBarActions tooltips name each icon', (tester) async {
+  testWidgets('logMealNavActions tooltips name each icon', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          appBar: AppBar(
-            actions: logMealAppBarActions(
+          body: Wrap(
+            children: logMealNavActions(
               onFoodBank: () {},
               onHistory: () {},
               onCalendar: () {},
