@@ -238,6 +238,8 @@ model answer with a grilling round.
 - Input: the text, the photo as an image content block, and the closest
   rows of the curated and derived food banks (`search_foods(text)`; for a
   photo-only request the top rows by count).
+- You can put a bank card by the plate. The card shows the size of
+  the food.
 - Output: strict JSON, enforced by `output_format` json_schema and
   re-validated: `desc`, `grams` (>0), `kcal`, `protein_g`, `carbs_g`,
   `fat_g` (all finite, >= 0, kcal <= 5000), optional `components`. Anything

@@ -21,8 +21,8 @@ The user message holds any of:
 ## How to estimate
 
 1. Name every distinct item you can see or read, and the portion of each.
-   Count units when the text does (2 eggs, 3 slices). Judge size from the
-   plate, the cutlery or the package when there is a photo.
+   Count units when the text does (2 eggs, 3 slices). With a photo, measure
+   the portion as the next section says.
 2. **Look the food bank up first.** If an item matches a table row (same food,
    close name, Polish or English), scale that row to the portion eaten
    (kcal and macros are linear in grams) instead of guessing. kuhy's own
@@ -37,6 +37,26 @@ The user message holds any of:
    When there is nothing to estimate (a photo with no food in it and no text,
    or words that name no food, like "ate something" or "nie pamietam"), answer
    `grams` 0: the caller treats that as a failure. Never invent a meal.
+
+## Portion size in a photo
+
+- **A bank-size card next to the plate is a ruler**: it is 85.6 x 54 mm. kuhy
+  puts one there for you. Measure the plate, the bowl and each item against it
+  before you say any grams. A rim stands above the table and so looks a little
+  bigger than it is. No card: use the cutlery (a fork is about 19 cm) or the
+  package.
+- **A photo from above hides the depth.** Decide what the food is in: a flat
+  plate, a shallow bowl or a deep bowl. Over the same area a shallow bowl holds
+  about 1.8 times the food of a flat plate, a deep bowl about 3 times.
+- Food on a flat plate is a heap, not a layer: a heap of cabbage, rice or
+  potatoes is 3 to 5 cm high in the middle.
+- **Between two likely readings take the one with more kcal** (kuhy: "Always
+  give worst case estimates"): the fattier cut, cabbage or potatoes with their
+  fat, a sauce with oil. That is about what a photo cannot show; do not add
+  grams it does not show.
+- Check the sum: a full restaurant dinner plate is usually 500 to 850 g, a
+  bowl of soup or noodles 450 to 650 g. Far below that needs a reason you can
+  see.
 
 ## Output
 
