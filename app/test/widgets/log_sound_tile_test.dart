@@ -42,14 +42,14 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(home: Scaffold(body: LogSoundTile())),
       );
-      final tile = find.byType(SwitchListTile);
+      final tile = find.byType(CheckboxListTile);
       expect(find.bySemanticsLabel('Sound on log'), findsOneWidget);
-      expect(tester.widget<SwitchListTile>(tile).value, isTrue);
+      expect(tester.widget<CheckboxListTile>(tile).value, isTrue);
 
       await tester.tap(tile);
       await Future<void>.delayed(const Duration(milliseconds: 100));
       await tester.pump();
-      expect(tester.widget<SwitchListTile>(tile).value, isFalse);
+      expect(tester.widget<CheckboxListTile>(tile).value, isFalse);
 
       AppSettingsService.resetForTesting();
       await AppSettingsService.initForTesting(FileDocumentStore(dir));

@@ -21,7 +21,7 @@ class _LogSoundTileState extends State<LogSoundTile> {
   }
 
   @override
-  Widget build(BuildContext context) => SwitchListTile(
+  Widget build(BuildContext context) => CheckboxListTile(
     contentPadding: EdgeInsets.zero,
     title: Align(
       alignment: Alignment.centerLeft,
@@ -31,6 +31,6 @@ class _LogSoundTileState extends State<LogSoundTile> {
       ),
     ),
     value: _on,
-    onChanged: _onChanged,
+    onChanged: (on) => _onChanged(on!),
   );
 }
