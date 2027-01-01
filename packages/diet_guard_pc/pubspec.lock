@@ -331,11 +331,11 @@ packages:
     dependency: "direct main"
     description:
       path: rtdb_relay_dart
-      ref: "rtdb_relay_dart-v0.2.0"
-      resolved-ref: "54651e371b3e5a9111eb760629b824426ae8cc3d"
+      ref: "rtdb_relay_dart-v0.2.1"
+      resolved-ref: "92923ac239c4463afc8de8fced67f46a6ef29321"
       url: "https://github.com/kuhyx/utils.git"
     source: git
-    version: "0.2.0"
+    version: "0.2.1"
   shelf:
     dependency: transitive
     description:

@@ -45,7 +45,7 @@ dependencies:
     git:
       url: https://github.com/kuhyx/utils.git
       path: rtdb_relay_dart
-      ref: rtdb_relay_dart-v0.2.0
+      ref: rtdb_relay_dart-v0.2.1
   sickdays:
     git:
       url: https://github.com/kuhyx/utils.git
