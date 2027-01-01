@@ -80,6 +80,7 @@ const Map<String, Arguments> kCommands = {
     },
   ),
   'claude-worker': Arguments(),
+  'mcp': Arguments(),
 };
 
 final Map<String, List<String>> _choices = {

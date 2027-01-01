@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dart_mcp/stdio.dart';
 import 'package:diet_guard_pc/src/claude/worker.dart';
 import 'package:diet_guard_pc/src/cli/diet_cli.dart';
 import 'package:diet_guard_pc/src/cli/lock_window.dart';
@@ -12,6 +13,8 @@ import 'package:diet_guard_pc/src/cli/sync_commands.dart';
 import 'package:diet_guard_pc/src/diet_home.dart';
 import 'package:diet_guard_pc/src/gate_check.dart';
 import 'package:diet_guard_pc/src/kuchnia.dart';
+import 'package:diet_guard_pc/src/mcp/meal_server.dart';
+import 'package:diet_guard_pc/src/mcp/meal_tools.dart';
 import 'package:diet_guard_pc/src/nutrition_lookup.dart';
 import 'package:diet_guard_pc/src/publisher.dart';
 import 'package:diet_guard_pc/src/sync/diet_sync.dart';
@@ -63,6 +66,14 @@ DietCli dietCli(
         pull: shared.tryPullMeals,
         publish: publisher.publish,
       ).run(),
+      'mcp': (_) async {
+        final server = MealMcpServer(
+          stdioChannel(input: stdin, output: stdout),
+          MealTools(check, NutritionLookup(home), publish: publisher.publish),
+        );
+        await server.done;
+        return 0;
+      },
     },
   );
 }

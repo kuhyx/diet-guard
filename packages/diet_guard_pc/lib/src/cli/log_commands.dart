@@ -6,7 +6,6 @@ import 'package:diet_guard/models/meal_schedule.dart';
 import 'package:diet_guard/models/period_average.dart';
 import 'package:diet_guard/models/slot.dart';
 import 'package:diet_guard/models/slot_early.dart';
-import 'package:diet_guard/services/average_service.dart';
 import 'package:diet_guard/services/body_calc.dart';
 import 'package:diet_guard_pc/src/body_store.dart';
 import 'package:diet_guard_pc/src/budget_store.dart';
@@ -17,6 +16,7 @@ import 'package:diet_guard_pc/src/gate_check.dart';
 import 'package:diet_guard_pc/src/log_edits.dart';
 import 'package:diet_guard_pc/src/nutrition_lookup.dart';
 import 'package:diet_guard_pc/src/python_math.dart';
+import 'package:diet_guard_pc/src/recent_averages.dart';
 import 'package:diet_guard_pc/src/staples.dart';
 import 'package:diet_guard_pc/src/today.dart';
 import 'package:python_compat/python_compat.dart';
@@ -164,24 +164,7 @@ class LogCommands {
       return 1;
     }
     emit('averages exclude today, which is still being logged.');
-    final schedule = _today.budget.schedule(fallback: budget);
-    final now = home.now();
-    final log = {
-      for (final MapEntry(:key, :value) in _today.log.load().entries)
-        key: value.map(toFoodEntry).toList(),
-    };
-    for (final (label, back) in const [('this', 0), ('last', 1)]) {
-      _period(
-        '$label week',
-        weeklyAverage(log, schedule: schedule, weeksAgo: back, today: now),
-      );
-    }
-    for (final (label, back) in const [('this', 0), ('last', 1)]) {
-      _period(
-        '$label month',
-        monthlyAverage(log, schedule: schedule, monthsAgo: back, today: now),
-      );
-    }
+    recentAverages(_today, fallback: budget).forEach(_period);
     return 0;
   }
 
