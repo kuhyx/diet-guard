@@ -183,7 +183,7 @@ class TodayProgressCard extends StatelessWidget {
     final over = remaining < 0;
     final tint = over ? colors.error : colors.onSurface;
     // Bar fill = share of the budget used; past the budget the right-hand
-    // glyph turns red and flips from a flag (room left) to a warning (over) past the budget.
+    // glyph turns red and flips from a flag (room left) to a warning (over).
     final used = progress.budgetKcal > 0
         ? (consumed / progress.budgetKcal).clamp(0.0, 1.0)
         : 1.0;

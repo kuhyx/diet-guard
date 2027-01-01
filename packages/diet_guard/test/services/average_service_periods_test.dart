@@ -1,9 +1,9 @@
+import 'package:diet_guard/models/day_log.dart';
 import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard/models/period_average.dart';
+import 'package:diet_guard/services/average_service.dart';
 import 'package:diet_guard/services/budget_schedule.dart';
-import 'package:diet_guard_app/services/average_service.dart';
-import 'package:diet_guard_app/services/log_storage_service.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:test/test.dart';
 
 FoodEntry buildEntry({required double kcal, bool deleted = false}) => FoodEntry(
   time: '2026-01-01T12:00:00',

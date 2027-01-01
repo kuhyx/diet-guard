@@ -1,10 +1,10 @@
+import 'package:diet_guard/models/day_log.dart';
 import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard/models/local_time.dart';
 import 'package:diet_guard/models/slot.dart';
+import 'package:diet_guard/services/day_status_service.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
-import 'package:diet_guard_app/services/day_status_service.dart';
-import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/widgets/today_progress_card.dart';
 import 'package:flutter/widgets.dart';

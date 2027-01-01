@@ -10,6 +10,7 @@
 /// was focusable at all.
 library;
 
+import 'package:diet_guard/models/day_log.dart';
 import 'dart:io';
 
 import 'package:design_system/design_system.dart';

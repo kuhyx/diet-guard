@@ -30,10 +30,11 @@
 library;
 
 import 'dart:convert';
+
 import 'package:crdt_sync/crdt_sync.dart';
 import 'package:crypto/crypto.dart';
+import 'package:diet_guard/models/day_log.dart';
 import 'package:diet_guard/models/food_entry.dart';
-import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
 
 // The bank and budget adapters moved out for file size. Re-exported here so

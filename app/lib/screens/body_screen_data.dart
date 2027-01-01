@@ -1,12 +1,12 @@
 /// Pure data helpers behind the Body screen (split out for the 250-line cap).
 library;
 
+import 'package:diet_guard/models/day_log.dart';
 import 'package:diet_guard/services/activity_kcal.dart';
 import 'package:diet_guard/services/body_accuracy.dart';
 import 'package:diet_guard/services/body_calc.dart';
 import 'package:diet_guard/services/body_steps.dart';
 import 'package:diet_guard_app/services/body_service.dart';
-import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:material_ui/material_ui.dart' show IconData, Icons;
 

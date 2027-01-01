@@ -15,6 +15,7 @@ library;
 import 'dart:developer';
 
 import 'package:crdt_sync/crdt_sync.dart';
+import 'package:diet_guard/models/day_log.dart';
 import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard_app/services/export_keyring_default.dart';
 import 'package:diet_guard_app/services/export_keyring_sync.dart';

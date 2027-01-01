@@ -3,6 +3,7 @@ library;
 
 import 'dart:convert';
 
+import 'package:diet_guard/models/day_log.dart';
 import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard/models/local_time.dart';
 import 'package:diet_guard/models/meal_component.dart';
@@ -15,9 +16,6 @@ import 'package:diet_guard_app/services/log_entry_lookup.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
-
-/// The on-disk log shape: date key (`YYYY-MM-DD`) to that day's entries.
-typedef DayLog = Map<String, List<FoodEntry>>;
 
 /// Singleton service reading/writing `food_log.json` verbatim.
 ///

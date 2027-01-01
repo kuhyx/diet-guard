@@ -5,6 +5,7 @@
 // preserves the app's merge semantics exactly, mirroring
 // `test_sync_merge.py`'s equivalent Python-side proof.
 
+import 'package:diet_guard/models/day_log.dart';
 import 'dart:convert';
 
 import 'package:crdt_sync/crdt_sync.dart';

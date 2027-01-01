@@ -18,11 +18,11 @@
 /// matrix above is trivially testable with synthetic data.
 library;
 
+import 'package:diet_guard/models/day_log.dart';
 import 'package:diet_guard/models/day_status.dart';
 import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard/services/budget_schedule.dart';
 import 'package:diet_guard/services/rough.dart';
-import 'package:diet_guard_app/services/log_storage_service.dart';
 
 /// The multiplier defining the top of the "yellow" band above budget: a 20%
 /// margin, mirroring `diet_guard._constants.BUDGET_WARN_FRACTION` (0.80)'s

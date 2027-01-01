@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:diet_guard/models/day_log.dart';
 import 'package:diet_guard/site_app.dart';
 import 'package:diet_guard_app/services/background_tasks.dart';
 import 'package:diet_guard_app/services/due_slot_check.dart';
