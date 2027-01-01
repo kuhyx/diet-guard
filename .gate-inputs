@@ -18,4 +18,4 @@ ci-mirror-flutter-test-10: app !app/pubspec.yaml packages tests .fvmrc scripts/c
 ci-mirror-flutter-test-11: app !app/pubspec.yaml packages tests .fvmrc scripts/ci_mirror.sh
 ci-mirror-flutter-test-12: app !app/pubspec.yaml packages tests .fvmrc scripts/ci_mirror.sh
 # diet_guard_pc compares itself with the live Python code.
-ci-mirror-package-test: packages diet_guard tests/fixtures .fvmrc scripts/ci_mirror.sh
+ci-mirror-package-test: packages diet_guard tests/fixtures skills app/assets .fvmrc scripts/ci_mirror.sh

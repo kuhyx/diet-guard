@@ -9,7 +9,7 @@
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
-creds="$(/usr/bin/python3 "$repo/scripts/claude_send_live_creds.py")"
+creds="$(cd "$repo/packages/diet_guard_pc" && dart run tool/claude_send_live_creds.dart)"
 DG_LIVE_DB="$(sed -n 's/^DB=//p' <<<"$creds")"
 DG_LIVE_TOKEN="$(sed -n 's/^TOKEN=//p' <<<"$creds")"
 DG_LIVE_KEY="$(sed -n 's/^KEY=//p' <<<"$creds")"

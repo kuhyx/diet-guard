@@ -79,4 +79,4 @@ You tap `Log meal` to save it.
 At each start, the app also stops the old phone job.
 The PC keeps a shot that waits for it.
 We give the PC and the phone the same rules.
-We build `app/assets/phone_meal_prompt.json` with `scripts/build_phone_meal_prompt.py`.
+We build `app/assets/phone_meal_prompt.json` in `packages/diet_guard_pc` with `dart run tool/phone_meal_prompt.dart`.
