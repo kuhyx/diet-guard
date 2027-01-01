@@ -8,13 +8,13 @@ import 'package:diet_guard/models/period_average.dart';
 import 'package:diet_guard/models/slot.dart';
 import 'package:diet_guard/models/slot_early.dart';
 import 'package:diet_guard_pc/src/budget_store.dart';
+import 'package:diet_guard_pc/src/clock_text.dart';
 import 'package:diet_guard_pc/src/food_log.dart';
 import 'package:diet_guard_pc/src/gate_check.dart';
 import 'package:diet_guard_pc/src/nutrition_lookup.dart';
 import 'package:diet_guard_pc/src/publisher.dart';
 import 'package:diet_guard_pc/src/recent_averages.dart';
 import 'package:diet_guard_pc/src/today.dart';
-import 'package:python_compat/python_compat.dart';
 
 /// An answer, as JSON.
 typedef Answer = Map<String, Object?>;
@@ -28,24 +28,12 @@ class SlotError implements Exception {
   final String message;
 }
 
-final _clock = RegExp(r'^([0-9]{1,2})(?::([0-9]{2}))?$');
-
-/// The minute of the day in a typed time such as `7` or `07:15`.
-int minuteOfTyped(String text) {
-  final match = _clock.firstMatch(pythonStrip(text));
-  if (match == null) {
-    throw SlotError(
-      'invalid time ${pythonReprOf(text)}, expected HH:MM (e.g. 07:15) or HH',
-    );
+int _minuteOf(String text) {
+  try {
+    return minuteOfText(text);
+  } on FormatException catch (error) {
+    throw SlotError(error.message);
   }
-  final hour = int.parse(match[1]!);
-  final minute = int.parse(match[2] ?? '0');
-  if (hour >= 24 || minute >= 60) {
-    throw SlotError(
-      'invalid time ${pythonReprOf(text)}: hour must be 0-23 and minutes 0-59',
-    );
-  }
-  return hour * 60 + minute;
 }
 
 /// The tools over one home folder.
@@ -165,7 +153,7 @@ class MealTools {
       return slotForMeal(gate.home.now(), logged, schedule);
     }
     final minute = switch (slot) {
-      final String typed => minuteOfTyped(typed),
+      final String typed => _minuteOf(typed),
       final int hour when hour >= 0 && hour < 24 => hour * 60,
       _ => throw SlotError(
         "slot $slot is not an hour 0-23; pass a time like '07:15'",
