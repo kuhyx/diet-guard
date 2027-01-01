@@ -11,6 +11,12 @@ environment:
 
 dependencies:
   collection: 1.19.1
+  crdt_sync:
+    git:
+      url: https://github.com/kuhyx/utils.git
+      path: crdt_sync_dart
+      ref: crdt_sync_dart-v0.15.0
+  crypto: 3.0.8
   diet_guard:
     path: ../diet_guard
   freedays:

@@ -86,6 +86,27 @@ class DietHome {
   /// Weight, steps, workouts and the body profile.
   File get body => File('$data/body.json');
 
+  /// What the last sync sent and saw.
+  File get syncState => File('$data/sync_state.json');
+
+  /// The key and the copy marker of the encrypted store.
+  Directory get sealedState => Directory('$data/e2e');
+
+  /// The name of this device in the sync.
+  File get deviceId => File('$data/.device_id');
+
+  /// The GitHub token of the sync.
+  File get syncToken => File('$config/sync_token');
+
+  /// The Firebase login of this program.
+  File get firebaseLogin => File('$config/firebase_auth.json');
+
+  /// The Firebase project that all programs of the user share.
+  File get firebaseConfig => File('$home/.config/crdt-sync/firebase.json');
+
+  /// The sync password that all programs of the user share.
+  File get syncPassword => File('$home/.config/crdt-sync/password');
+
   /// The time now, in local time.
   DateTime now() => clock().toLocal();
 }
