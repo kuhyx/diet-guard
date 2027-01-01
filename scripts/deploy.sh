@@ -38,6 +38,7 @@ if git -C "$UTILS" fetch -q --tags origin 2>/dev/null; then
         GIT_CONFIG_VALUE_0=https://github.com/kuhyx/utils)
 fi
 env "${utils_here[@]}" "$PY" -m pip install --user --break-system-packages -q -e "$REPO"
+bash "$REPO/scripts/keep_sickdays_cli.sh"
 
 # The tree is written into the folder itself, so a lost folder is built again.
 pc_tree="$(git -C "$REPO" rev-parse HEAD:packages HEAD:skills HEAD:scripts/build_pc.sh | sha1sum | cut -d' ' -f1)"

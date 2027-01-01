@@ -53,6 +53,7 @@ mkdir -p "$HOME/.local/bin"
 ln -sfn "$PC_DIR/diet_guard" "$HOME/.local/bin/diet_guard"
 echo "  Installing the Python one for /usr/bin/python..."
 /usr/bin/python3 -m pip install --user --break-system-packages -e "$REPO_DIR"
+bash "$REPO_DIR/scripts/keep_sickdays_cli.sh"
 echo "  Installed. Verifying import..."
 /usr/bin/python3 -c "import diet_guard; import gatelock; import Xlib.display; import claude_agent_sdk, rtdb_relay, httpx" \
     && echo "  diet_guard, gatelock and the Claude relay deps import cleanly from the system interpreter."
