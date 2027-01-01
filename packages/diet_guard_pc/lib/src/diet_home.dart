@@ -77,6 +77,12 @@ class DietHome {
   /// The dishes of the last delivery.
   File get kuchniaDelivery => File('$data/kuchnia_delivery.json');
 
+  /// There while a change has not reached the other devices.
+  File get publishPending => File('$data/.publish_pending');
+
+  /// Locked by the one gate that is on the screen.
+  File get gateLock => File('$data/.gate.lock');
+
   /// Weight, steps, workouts and the body profile.
   File get body => File('$data/body.json');
 

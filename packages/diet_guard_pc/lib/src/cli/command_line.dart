@@ -62,6 +62,24 @@ const Map<String, Arguments> kCommands = {
   'plan-week': Arguments(
     options: {'--target': _integer, '--day': Option(again: true)},
   ),
+  'kuchnia': Arguments(options: {'--log': _flag, '--yes': _flag}),
+  'meal-plan': Arguments(
+    places: [
+      (name: 'action', kind: Kind.text, optional: true),
+      (name: 'target', kind: Kind.text, optional: true),
+    ],
+    options: {'--id': _text, '--title': _text, '--from': _text, '--to': _text},
+  ),
+  'gate': Arguments(options: {'--check': _flag, '--demo': _flag}),
+  'sync': Arguments(),
+  'prune-peers': Arguments(
+    options: {
+      '--keep': Option(again: true),
+      '--backup-dir': _text,
+      '--apply': _flag,
+    },
+  ),
+  'claude-worker': Arguments(),
 };
 
 final Map<String, List<String>> _choices = {
@@ -70,6 +88,7 @@ final Map<String, List<String>> _choices = {
   '--time-unit': timeUnits.keys.toList(),
   '--activity': activityChoices,
   '--sex': const ['m', 'f'],
+  'action': const ['list', 'show', 'add', 'delete'],
 };
 
 /// The values of [command], by the name of the place or the option.
