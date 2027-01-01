@@ -21,7 +21,8 @@ Object? runPython(String home, String code, {required double now}) {
     ['-c', '$_clock\n$code'],
     environment: {
       'HOME': home,
-      'PYTHONPATH': '${repoRoot.path}:$_userPackages',
+      'PYTHONPATH': repoRoot.path,
+      'TWIN_PACKAGES': _userPackages,
       'TWIN_NOW': '$now',
       'PYTHONDONTWRITEBYTECODE': '1',
     },
@@ -31,7 +32,8 @@ Object? runPython(String home, String code, {required double now}) {
   return text.isEmpty ? null : jsonDecode(text);
 }
 
-// The packages sit under the real home, which the twin does not see.
+// The packages sit under the real home, which the twin does not see. Some are
+// links that only `addsitedir` follows.
 final String _userPackages =
     (Process.runSync('/usr/bin/python3', [
               '-c',
@@ -41,7 +43,8 @@ final String _userPackages =
         .trim();
 
 const _clock = '''
-import datetime as _d, json, os
+import datetime as _d, json, os, site
+site.addsitedir(os.environ['TWIN_PACKAGES'])
 _now = float(os.environ['TWIN_NOW'])
 class _Fixed(_d.datetime):
     @classmethod

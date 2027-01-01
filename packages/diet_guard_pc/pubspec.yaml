@@ -10,6 +10,7 @@ environment:
   sdk: ^3.13.5
 
 dependencies:
+  collection: 1.19.1
   diet_guard:
     path: ../diet_guard
   freedays:
@@ -39,6 +40,7 @@ dependencies:
       path: sickdays_dart
       ref: sickdays_dart-v0.1.0
   uuid: 4.7.0
+  xml: 7.4.0
 
 dev_dependencies:
   test: 1.34.0
