@@ -29,7 +29,7 @@ dependencies:
     git:
       url: https://github.com/kuhyx/utils.git
       path: gatelock_dart
-      ref: gatelock_dart-v0.1.1
+      ref: gatelock_dart-v0.1.3
   holds:
     git:
       url: https://github.com/kuhyx/utils.git
@@ -52,7 +52,7 @@ dependencies:
       path: sickdays_dart
       ref: sickdays_dart-v0.1.0
   uuid: 4.7.0
-  xml: 7.4.0
+  xml: 7.2.0
 
 dev_dependencies:
   stream_channel: 2.1.4

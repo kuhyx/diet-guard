@@ -1,0 +1,42 @@
+name: diet_guard_gate
+description: >-
+  The lock window of diet_guard on the PC, in Flutter for Linux on X11. What it
+  does is in ../diet_guard_pc; here are only the widgets and the program.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  design_system:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: design_system-v0.13.1
+      path: design_system
+  diet_guard:
+    path: ../diet_guard
+  diet_guard_pc:
+    path: ../diet_guard_pc
+  flutter:
+    sdk: flutter
+  gatelock_window:
+    git:
+      url: https://github.com/kuhyx/utils.git
+      path: gatelock_window
+      ref: gatelock_window-v0.1.5
+  kuhy_credit:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: kuhy-credit-v0.4.18
+      path: kuhy_credit/flutter
+  material_ui: 1.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  http: 1.7.0
+  very_good_analysis: ^11.1.0
+
+flutter:
+  uses-material-design: true

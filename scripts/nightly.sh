@@ -20,6 +20,13 @@ check() {
 }
 
 package_tests() { (cd "packages/$1" && dart analyze && dart test --reporter=compact); }
+gate_tests() { (cd packages/diet_guard_gate && flutter analyze && flutter test --reporter=compact); }
+# The real lock, old and new, on hidden X servers. It needs two meals that are
+# owed by now, and there are none right after midnight.
+gate_nested() {
+	while ((10#$(date +%H%M) < 30)); do sleep 60; done
+	packages/diet_guard_gate/scripts/verify_nested.sh
+}
 app_tests() { (cd app && flutter test --reporter=compact); }
 
 scripts/ci_mirror.sh venv
@@ -29,6 +36,8 @@ check "pre-commit" env SKIP=dependency-freshness scripts/ci_mirror.sh precommit
 check "pytest" scripts/ci_mirror.sh pytest -n auto -p no:sugar -q
 check "shared package tests" package_tests diet_guard
 check "PC package tests" package_tests diet_guard_pc
+check "lock window tests" gate_tests
+check "lock on a hidden screen" gate_nested
 check "app tests" app_tests
 
 if ((${#failed[@]})); then

@@ -8,6 +8,13 @@ import 'package:gatelock/gatelock.dart';
 /// The exit code of the lock program when it showed no lock.
 const int kNothingShown = 3;
 
+/// Printed when another gate holds the screen.
+const String kAlreadyRunning = 'the gate is already running.';
+
+/// Printed when the meals came from another device before the lock showed.
+const String kLoggedElsewhere =
+    'logged on another device while waiting; no lock needed.';
+
 /// The lock is a program of its own, as it needs Flutter and the checks before
 /// it do not.
 class LockWindow {

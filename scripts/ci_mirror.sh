@@ -140,7 +140,8 @@ run_flutter_test() {
     (cd "$APP_DIR" && flutter_clean_env test) || fail "flutter test"
 }
 
-# The pure Dart packages: what the app and the PC programs share, and the PC side.
+# The pure Dart packages (what the app and the PC programs share, and the PC
+# side), then the lock window of the PC, which is a Flutter one.
 run_package_test() {
     local package
     for package in diet_guard diet_guard_pc; do
@@ -148,6 +149,9 @@ run_package_test() {
         (cd "$ROOT/packages/$package" && dart pub get && dart analyze && dart test) \
             || fail "packages/$package"
     done
+    log "flutter analyze + flutter test (packages/diet_guard_gate)"
+    (cd "$ROOT/packages/diet_guard_gate" && flutter_clean_env analyze \
+        && flutter_clean_env test) || fail "packages/diet_guard_gate"
 }
 
 run_flutter_gates() {

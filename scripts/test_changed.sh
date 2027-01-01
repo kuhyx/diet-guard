@@ -51,9 +51,11 @@ for f in "${CHANGED[@]}"; do
     case "$f" in
         */conftest.py | conftest.py | pyproject.toml | requirements*.txt | pytest.ini | setup.cfg) full=1 ;;
         packages/diet_guard/test/*) packages+=(diet_guard) ;;
-        packages/diet_guard_pc/*) packages+=(diet_guard_pc) ;;
+        packages/diet_guard_gate/*) packages+=(diet_guard_gate) ;;
+        packages/diet_guard_pc/test/*) packages+=(diet_guard_pc) ;;
+        packages/diet_guard_pc/*) packages+=(diet_guard_pc diet_guard_gate) ;;
         # The app is built on the package, so its whole suite runs too.
-        packages/diet_guard/*) packages+=(diet_guard diet_guard_pc) dart_full=1 ;;
+        packages/diet_guard/*) packages+=(diet_guard diet_guard_pc diet_guard_gate) dart_full=1 ;;
         app/test/*_test.dart) dart_tests+=("${f#app/}") ;;
         app/lib/*.dart)
             base="$(basename "$f" .dart)"
@@ -77,7 +79,9 @@ done
 if [[ ${#CHANGED[@]} -eq 0 ]]; then echo "no changes vs HEAD: nothing to test"; exit 0; fi
 rc=0
 while IFS= read -r package; do
-    [[ -z "$package" ]] || (cd "packages/$package" && dart test --reporter=compact) || rc=1
+    tool=dart
+    [[ "$package" != diet_guard_gate ]] || tool=flutter
+    [[ -z "$package" ]] || (cd "packages/$package" && "$tool" test --reporter=compact) || rc=1
 done < <(printf '%s\n' "${packages[@]}" | sort -u)
 if [[ $dart_full -eq 1 ]]; then flutter_run || rc=1
 elif [[ ${#dart_tests[@]} -gt 0 ]]; then flutter_run "${dart_tests[@]}" || rc=1; fi
