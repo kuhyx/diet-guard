@@ -10,4 +10,4 @@ Type=oneshot
 # the gate is a *blocking* oneshot that holds the lock open until a meal is
 # logged, so running sync on the same schedule would mean sync silently
 # stalls for as long as a lock is showing.
-ExecStart=/usr/bin/python -m diet_guard sync
+ExecStart=%h/.local/lib/diet_guard/diet_guard sync

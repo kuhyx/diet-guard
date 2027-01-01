@@ -122,7 +122,6 @@ class DietCli {
       emit(_usage(commands.keys));
       return 0;
     }
-    final Map<String, Object> values;
     try {
       if (name == null) {
         throw const UsageError('the following arguments are required: command');
@@ -133,7 +132,8 @@ class DietCli {
           '(choose from ${commands.keys.join(', ')})',
         );
       }
-      values = readArguments(name, arguments.sublist(1));
+      // `plan-week` reads its days itself, so the command runs in here too.
+      return await commands[name]!(readArguments(name, arguments.sublist(1)));
     } on HelpAsked {
       emit(_usageOf(name!));
       return 0;
@@ -141,7 +141,6 @@ class DietCli {
       complain('diet_guard: error: ${error.message}');
       return 2;
     }
-    return await commands[name]!(values);
   }
 
   static String _usage(Iterable<String> commands) => [

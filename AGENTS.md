@@ -12,13 +12,13 @@ show adherence, streaks, a YTD tally and weekly/monthly averages, all derived fr
 
 ## Commands
 
-- One sync tick: `python -m diet_guard sync`
+- One sync tick: `diet_guard sync`
 - Make the phone sync now, nothing opens there: `adb shell am broadcast -n com.kuhy.diet_guard_app/.SyncNowReceiver` ([when it syncs by itself](docs/DOCS-sync-events.md))
-- Averages: `python -m diet_guard averages`; Body: `body`, `weight KG`, `profile`, `plan-week`
-- Prune dead sync peers (dry run): `python -m diet_guard prune-peers`
-- "Send to Claude" worker: `python -m diet_guard claude-worker` ([relay](docs/DOCS-claude-relay.md), [screen](docs/DOCS-log-screen.md))
+- Averages: `diet_guard averages`; Body: `body`, `weight KG`, `profile`, `plan-week`
+- Prune dead sync peers (dry run): `diet_guard prune-peers`
+- "Send to Claude" worker: `diet_guard claude-worker` ([relay](docs/DOCS-claude-relay.md), [screen](docs/DOCS-log-screen.md))
 - Install: `bash install.sh` (production); app: `cd app && bash install_arch.sh`; run app: `bash run.sh`; phone: `flutter build apk --release`
-- run: `python -m diet_guard gate --demo`
+- run: `diet_guard gate --demo`
 - tk stall check: `xvfb-run -a -s "-screen 0 1600x1200x24" python scripts/verify_gate_grab.py` (34 s; writes the longest Tk loop gap, must be under 1 s; `--no-xlib` / `--no-vt-guard` reproduce the two `perf.slow tk.mainloop` causes: a held X grab without python-xlib, and gatelock's 30 s `setxkbmap` re-assert on the Tk thread, moved to a worker by `_vt_guard.py`; `--vt-switch`, 20 s, freezes X as a terminal switch does: logged, not reported)
 - claude send check: `bash scripts/verify_claude_send.sh` (~4 s; live RTDB, times the "Ask Claude" spinner from tap to request stored, must be under 1 s; `perf.slow claude.estimate`)
 - claude send check: `bash scripts/verify_claude_send.sh` (~4 s; live RTDB, times the "Ask Claude" spinner from tap to request stored, must be under 1 s; `perf.slow claude.estimate`)
@@ -29,7 +29,7 @@ show adherence, streaks, a YTD tally and weekly/monthly averages, all derived fr
 - test-changed: `scripts/test_changed.sh` (maps py and app/ dart changes to their tests, no coverage)
 - lint: n/a: dropped (kuhy, 2026-11-27)
 - coverage: `.venv/bin/python -m pytest -n auto -p no:sugar -q --cov --cov-branch --cov-report=lcov:coverage.lcov`
-- deploy: `bash scripts/deploy.sh` (pull ~/src/diet-guard, system-Python install, desktop app; health-checked)
+- deploy: `bash scripts/deploy.sh` (pull ~/src/diet-guard, the Dart program into `~/.local/lib/diet_guard`, the Python way back, desktop app; health-checked)
 - coverage-gaps: `coverage-gaps coverage.lcov`
 
 ## Scheduling
@@ -38,7 +38,7 @@ show adherence, streaks, a YTD tally and weekly/monthly averages, all derived fr
 boot-relative — a boot-relative timer collided with fullscreen games grabbing input.
 `diet-guard-gate.service` is `Type=oneshot` and exits 0 at once when no lock is due (free/sick day:
 [docs/DOCS-sick-days.md](docs/DOCS-sick-days.md)). Needs `DISPLAY`/`XAUTHORITY`; see the unit file
-and `wait_for_display()`.
+and `waitForXServer()`.
 
 ## Cross-device sync
 
@@ -47,20 +47,22 @@ and **re-signed on every merge**. On the PC, sync is event-driven (no timer). Th
 what the tests patch are in [docs/CLAUDE-sync.md](docs/CLAUDE-sync.md): read it before touching sync,
 the phone's tick, the food banks or any new network entry point.
 
-## Production dependency installation
+## The PC side is Dart, Python is the way back
 
-`diet-guard-gate.service` runs `/usr/bin/python`, **not** a venv. Any new non-stdlib dependency must
-go into system Python's user site-packages:
+The units run `~/.local/lib/diet_guard/diet_guard` (AOT, built by `scripts/build_pc.sh`): the commands, the
+gate check, the Claude worker and the MCP server are in `packages/diet_guard_pc`, the lock window is
+`packages/diet_guard_gate`. Both versions use the same files, so they can run side by side.
 
-```bash
-/usr/bin/python3 -m pip install --user --break-system-packages -e .
-```
+- **Way back**: `bash scripts/pc_side.sh python` (drop-ins for the three units), `dart` to return, `status`.
+- `diet_guard/` stays until nobody needs the way back: change both, the twin tests in
+  `packages/diet_guard_pc/test` compare them (words, exit codes, bytes of the files).
+- The Python one runs from `/usr/bin/python`, **not** a venv: a new dependency goes into the user
+  site-packages (`/usr/bin/python3 -m pip install --user --break-system-packages -e .`, as `deploy.sh` does).
+  Installing only into `.venv` caused a 3-day outage (2026-06-19).
+- After a change to the gate: `packages/diet_guard_gate/scripts/verify_nested.sh` (25 s, 16 cases: lock,
+  unlock, crash, stop, broken log, hold, on hidden X servers; never on the real screen).
 
-Verify against `/usr/bin/python3 -c "import <dep>"`, not the dev venv. Installing only into `.venv`
-caused a 3-day production outage (2026-06-19).
-
-Run `install.sh` from a **durable** clone (`~/src/diet-guard`), never a scratch dir — it does `pip
-install -e`, so the clone must persist for `git pull` to reach the running service.
+Run `install.sh` from a **durable** clone (`~/src/diet-guard`), never a scratch dir.
 
 ## Operational gotchas
 

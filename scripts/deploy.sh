@@ -2,9 +2,10 @@
 # ============================================================================
 # Deploy main everywhere it runs on this PC, then prove it.
 #
-#   1. Pull the durable clone the gate timer runs from (editable install).
-#   2. Reinstall it into system Python's user site: diet-guard-gate.service
-#      runs /usr/bin/python, not a venv (CLAUDE.md, the 2026-06-19 outage).
+#   1. Pull the durable clone.
+#   2. Build the program of the services into ~/.local/lib/diet_guard, when
+#      packages/ or skills/ changed since the last build, and reinstall the
+#      Python package, the way back (scripts/pc_side.sh python).
 #   3. Rebuild and reinstall the desktop app package (app/install_arch.sh),
 #      when app/ or packages/ changed since the last install or the package is another
 #      version.
@@ -20,6 +21,7 @@ set -euo pipefail
 readonly REPO="$HOME/src/diet-guard"
 readonly PY=/usr/bin/python3
 readonly UTILS="$HOME/src/utils"
+readonly PC_DIR="$HOME/.local/lib/diet_guard"
 readonly APP_MARKER="$HOME/.local/state/diet-guard/app_tree"
 
 fail() {
@@ -36,6 +38,22 @@ if git -C "$UTILS" fetch -q --tags origin 2>/dev/null; then
         GIT_CONFIG_VALUE_0=https://github.com/kuhyx/utils)
 fi
 env "${utils_here[@]}" "$PY" -m pip install --user --break-system-packages -q -e "$REPO"
+
+# The tree is written into the folder itself, so a lost folder is built again.
+pc_tree="$(git -C "$REPO" rev-parse HEAD:packages HEAD:skills HEAD:scripts/build_pc.sh | sha1sum | cut -d' ' -f1)"
+[[ -z "$(git -C "$REPO" status --porcelain -- packages skills scripts/build_pc.sh)" ]] || pc_tree=edited
+if [[ "$pc_tree" != edited && "$(cat "$PC_DIR/tree" 2>/dev/null)" == "$pc_tree" ]]; then
+    echo "deploy: program unchanged since its last build (tree ${pc_tree:0:10}); build skipped"
+else
+    bash "$REPO/scripts/build_pc.sh" "$PC_DIR"
+    echo "$pc_tree" > "$PC_DIR/tree"
+fi
+mkdir -p "$HOME/.local/bin"
+ln -sfn "$PC_DIR/diet_guard" "$HOME/.local/bin/diet_guard"
+for unit in gate.service gate.timer claude.service sync.service; do
+    cp "$REPO/diet-guard-$unit" "$HOME/.config/systemd/user/diet-guard-$unit"
+done
+systemctl --user daemon-reload
 
 want="$(sed -n 's/^version:[[:space:]]*\([^+]*\).*/\1/p' "$REPO/app/pubspec.yaml")"
 desktop_version() { pacman -Q diet-guard-app 2>/dev/null | awk '{print $2}'; }
@@ -57,7 +75,9 @@ if systemctl --user is-enabled --quiet "$WORKER"; then
     systemctl --user restart "$WORKER"
 fi
 
-# Health: the gate's own interpreter imports the code the timer will run...
+# Health: the program answers, its window is there, and the way back works...
+"$PC_DIR/diet_guard" status > /dev/null || fail "the program does not run"
+[[ -x "$PC_DIR/gate/diet_guard_gate" ]] || fail "the lock window is missing"
 "$PY" -c 'import diet_guard._cli, diet_guard._errors, diet_guard._gatelock, Xlib.display' \
     || fail "system python cannot import the gate"
 systemctl --user is-enabled --quiet diet-guard-gate.timer \
@@ -69,4 +89,4 @@ fi
 # ...and the desktop package is the version this checkout builds.
 have="$(desktop_version)"
 [[ "$have" == "$want-1" ]] || fail "desktop app is $have, want $want-1"
-echo "deploy: ok (gate imports, timer enabled, worker restarted=$worker_on, desktop app $have)"
+echo "deploy: ok (program runs, timer enabled, worker restarted=$worker_on, desktop app $have)"

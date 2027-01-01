@@ -11,9 +11,10 @@ It also tracks a sealed budget of calories and macros for each day.
 bash install.sh
 ```
 
-The script puts the package and the code it needs in `site-packages`.
-It picks the user `site-packages` of the main Python on the PC.
-The `systemd` job calls `/usr/bin/python` straight and skips the `venv` (see `CLAUDE.md`).
+The script builds the Dart program into `~/.local/lib/diet_guard`, so it needs Flutter.
+The `systemd` jobs run that program, and you type `diet_guard`.
+It also puts the old Python code in the user `site-packages`.
+`bash scripts/pc_side.sh python` brings that code back.
 The script also sets up the `systemd` user timer.
 It seals your budget for each day.
 Then it locks the budget file, so no one can change it.
@@ -21,9 +22,9 @@ Then it locks the budget file, so no one can change it.
 ## These calls run the app
 
 ```bash
-python -m diet_guard init          # it runs once: it works out the budget for this day and seals it
-python -m diet_guard gate --demo   # it tests the lock window, and you can shut it with no harm
-python -m diet_guard averages      # it shows the mean kcal of each week and month next to the budget
+diet_guard init          # it runs once: it works out the budget for this day and seals it
+diet_guard gate --demo   # it tests the lock window, and you can shut it with no harm
+diet_guard averages      # it shows the mean kcal of each week and month next to the budget
 ```
 
 ### `averages` shows the mean of each week and month
@@ -65,10 +66,7 @@ It lets an MCP client ask what you ate this day.
 Claude Code and its sub agents can play that role.
 That client can also log meals through typed tools.
 It does not need to call the CLI through a shell.
-The server has its own `venv` (`~/.venvs/diet-guard-mcp`).
-The CLI calls the main Python of the PC.
-That Python needs few other kits.
-So the `mcp` kit can't change that lean Python path.
+The `diet_guard` program holds the server.
 
 The server gives these tools:
 
@@ -100,12 +98,7 @@ They also hide the sealed `.budget` file and the shared HMAC key.
 They hide the sync key too.
 The design keeps the budget out of sight.
 
-This script sets up the server:
-
-```bash
-bash scripts/setup_mcp.sh   # it makes the `venv` and installs `diet_guard[mcp]`
-```
-
+The server is part of the program, so `install.sh` sets it up (`diet_guard mcp`).
 Then you start Claude Code once more in this repo.
 You then give your yes to the MCP server.
 The `.mcp.json` file holds that server for the repo.

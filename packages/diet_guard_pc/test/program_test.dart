@@ -80,6 +80,11 @@ void main() {
     final homes = TwinHomes();
     expect(await dietCli(homes.ours, folder).run(['status']), 0);
     expect(await dietCli(homes.ours, folder).run(['nonsense']), 2);
+    // The command itself reads these, after the arguments are split.
+    expect(
+      await dietCli(homes.ours, folder).run(['plan-week', '--day', '2=1800']),
+      2,
+    );
   });
 
   test('claude is found without the PATH of the user', () {

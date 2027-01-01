@@ -182,9 +182,8 @@ The phone can then ask its own Claude.
 
 ## 6. The worker
 
-`python -m diet_guard claude-worker`, run by `diet-guard-claude.service`
-(systemd `--user`, `Restart=on-failure`, `WantedBy=default.target`; the
-unit lives at the repo root with the other two, `install.sh` installs it).
+`diet-guard-claude.service` runs `diet_guard claude-worker`.
+The `install.sh` script sets it up.
 
 - Event-driven: one SSE stream on `R/requests`. Reconnects forever with
   1/2/5/10/30 s backoff; `auth_revoked` reconnects at once; `cancel` (the
@@ -249,9 +248,8 @@ model answer with a grilling round.
 
 ## 9. Deploy (not done by the implementation)
 
-1. `/usr/bin/python3 -m pip install --user --break-system-packages -e .`
-   from `~/src/diet-guard` (new deps: `claude-agent-sdk`, `rtdb-relay`,
-   `httpx`); verify `/usr/bin/python3 -c "import claude_agent_sdk, rtdb_relay, httpx"`.
+1. `bash scripts/deploy.sh` builds the program.
+   `bash scripts/pc_side.sh python` brings the old one back.
 2. `bash install.sh` (copies and enables `diet-guard-claude.service` once
    the sync session file exists; no Google consent needed).
 3. Phone side: [DOCS-claude-relay-phone.md](DOCS-claude-relay-phone.md).

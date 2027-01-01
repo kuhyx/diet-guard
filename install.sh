@@ -6,10 +6,9 @@
 #
 # What it does:
 #   1. Ensures system deps (setxkbmap for VT-disable, requests for OFF lookups)
-#   2. pip-installs this package + gatelock into system Python's user
-#      site-packages (the systemd service runs /usr/bin/python directly, not
-#      a venv, so the package must live where that interpreter can find it —
-#      see CLAUDE.md's "Production dependency installation" section)
+#   2. Builds the PC side in Dart into ~/.local/lib/diet_guard (needs Flutter),
+#      with the command in ~/.local/bin, and pip-installs the Python package
+#      into system Python: the way back (scripts/pc_side.sh python)
 #   3. Installs + enables the systemd user timer that fires the gate every ~15m
 #   4. Installs + enables the systemd user timer that syncs the log every ~15m
 #      (the sync itself stays unconfigured -- and a no-op -- until you create
@@ -24,6 +23,7 @@ set -euo pipefail
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 readonly SCRIPT_DIR
 readonly REPO_DIR="$SCRIPT_DIR"
+readonly PC_DIR="$HOME/.local/lib/diet_guard"
 readonly SERVICE_SRC="$SCRIPT_DIR/diet-guard-gate.service"
 readonly TIMER_SRC="$SCRIPT_DIR/diet-guard-gate.timer"
 readonly SYNC_SERVICE_SRC="$SCRIPT_DIR/diet-guard-sync.service"
@@ -46,8 +46,12 @@ else
     echo "  setxkbmap present"
 fi
 
-# 2. Install this package + its dependencies into system Python -------------
-echo "[2/5] Installing diet_guard + dependencies for /usr/bin/python..."
+# 2. The program of the services, and the Python one as the way back --------
+echo "[2/5] Building diet_guard into ~/.local/lib/diet_guard..."
+bash "$REPO_DIR/scripts/build_pc.sh" "$PC_DIR"
+mkdir -p "$HOME/.local/bin"
+ln -sfn "$PC_DIR/diet_guard" "$HOME/.local/bin/diet_guard"
+echo "  Installing the Python one for /usr/bin/python..."
 /usr/bin/python3 -m pip install --user --break-system-packages -e "$REPO_DIR"
 echo "  Installed. Verifying import..."
 /usr/bin/python3 -c "import diet_guard; import gatelock; import Xlib.display; import claude_agent_sdk, rtdb_relay, httpx" \
@@ -76,7 +80,7 @@ rm -f "$SYSTEMD_USER_DIR/diet-guard-sync.timer"
 # (`systemctl --user start diet-guard-sync`). Only the timer is retired.
 cp "$SYNC_SERVICE_SRC" "$SYSTEMD_USER_DIR/diet-guard-sync.service"
 systemctl --user daemon-reload
-echo "  Periodic sync timer removed; 'python -m diet_guard sync' still works."
+echo "  Periodic sync timer removed; 'diet_guard sync' still works."
 if [[ -e "$SYNC_TOKEN_FILE" ]]; then
     echo "  Sync token already present at $SYNC_TOKEN_FILE."
 else
@@ -110,10 +114,10 @@ else
     echo "  Enter your biometrics (used once then discarded to compute a"
     echo "  starting value; you can change the number itself any time from"
     echo "  the gate's calendar tab or the phone app):"
-    python -m diet_guard init
+    "$PC_DIR/diet_guard" init
 fi
 
 echo "=== Installation complete ==="
 echo "The gate checks every ~15 min and locks until you log a meal once a meal"
 echo "slot passes unlogged (08:00/12:00/16:00/20:00 by default; editable)."
-echo "Test the lock now (safe, closeable): python -m diet_guard gate --demo"
+echo "Test the lock now (safe, closeable): diet_guard gate --demo"
