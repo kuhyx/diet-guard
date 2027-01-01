@@ -13,7 +13,8 @@ declare -rA COMMANDS=([gate]=gate [claude]=claude-worker [sync]=sync)
 status() {
     local unit
     for unit in "${!COMMANDS[@]}"; do
-        if [[ -e "$UNITS/diet-guard-$unit.service.d/python.conf" ]]; then
+        # What systemd would start, not what the files should say.
+        if [[ "$(systemctl --user show -p ExecStart "diet-guard-$unit")" == *python* ]]; then
             echo "diet-guard-$unit: python"
         else
             echo "diet-guard-$unit: dart"
