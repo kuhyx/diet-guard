@@ -1,0 +1,29 @@
+name: diet_guard_pc
+description: >-
+  The PC side of diet_guard: its files under ~/.local/share/diet_guard, the
+  command line and the workers. The Python twin is in ../../diet_guard and uses
+  the same files.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  diet_guard:
+    path: ../diet_guard
+  gatelock:
+    git:
+      url: https://github.com/kuhyx/utils.git
+      path: gatelock_dart
+      ref: gatelock_dart-v0.1.0
+  python_compat:
+    git:
+      url: https://github.com/kuhyx/utils.git
+      path: python_compat_dart
+      ref: python_compat_dart-v0.1.0
+  uuid: 4.7.0
+
+dev_dependencies:
+  test: 1.34.0
+  very_good_analysis: ^11.1.0

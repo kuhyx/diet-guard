@@ -12,7 +12,7 @@
 #      changes (hash-gated so day-to-day pushes stay fast);
 #   2. `pre-commit run --all-files`;
 #   3. `python -m pytest` inside that clean venv;
-#   4. `dart analyze` + `dart test` for packages/diet_guard, then
+#   4. `dart analyze` + `dart test` for both folders in packages/, then
 #      `flutter analyze` + `flutter test` for the companion app in app/.
 #
 # The app is gated here rather than only by pre-commit because pre-commit has
@@ -140,11 +140,14 @@ run_flutter_test() {
     (cd "$APP_DIR" && flutter_clean_env test) || fail "flutter test"
 }
 
-# The pure Dart package that the app and the PC programs share.
+# The pure Dart packages: what the app and the PC programs share, and the PC side.
 run_package_test() {
-    log "dart analyze + dart test (packages/diet_guard)"
-    (cd "$ROOT/packages/diet_guard" && dart pub get && dart analyze && dart test) \
-        || fail "packages/diet_guard"
+    local package
+    for package in diet_guard diet_guard_pc; do
+        log "dart analyze + dart test (packages/$package)"
+        (cd "$ROOT/packages/$package" && dart pub get && dart analyze && dart test) \
+            || fail "packages/$package"
+    done
 }
 
 run_flutter_gates() {
