@@ -175,5 +175,20 @@ void main() {
             'profile, so relocating it hides the entire local food log.',
       );
     });
+
+    test('the launcher waits for a stop signal, as servers do', () {
+      final source = File(
+        '${_appDir.path}/bin/diet_guard_desktop.dart',
+      ).readAsStringSync();
+      for (final signal in ['sigint', 'sigterm']) {
+        expect(
+          source.contains('ProcessSignal.$signal.watch().first,'),
+          isTrue,
+          reason:
+              'Without this wait the build queue takes the launcher for a '
+              'build, and it holds a build slot while its window is open.',
+        );
+      }
+    });
   });
 }

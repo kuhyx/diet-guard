@@ -106,12 +106,26 @@ Future<void> main(List<String> args) async {
         'Browser returned immediately (handed off to an existing window). '
         'Still serving on http://localhost:$port -- Ctrl-C to stop.',
       );
-      return;
+      await _untilStopped();
     }
     // Otherwise the browser owned the session: its window closed, so we exit.
-    await server.stop();
+  } else {
+    // `--serve --serve-seconds 0`.
+    await _untilStopped();
   }
+  await server.stop();
+  exit(0);
 }
+
+/// Waits for Ctrl-C or a plain `kill`, so that the server stops in order.
+///
+/// This program serves for as long as its window is open. The build queue of
+/// this PC reads the waits below as "a server", which needs no build slot; it
+/// once held one for as long as the window was open (perf.heavybuild).
+Future<void> _untilStopped() => Future.any([
+  ProcessSignal.sigint.watch().first,
+  ProcessSignal.sigterm.watch().first,
+]);
 
 /// Fetches the index page once from the running server.
 Future<bool> _smokeCheck(int port) async {
