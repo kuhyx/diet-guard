@@ -8,6 +8,10 @@ import 'package:gatelock/gatelock.dart';
 /// The exit code of the lock program when it showed no lock.
 const int kNothingShown = 3;
 
+/// The exit code of the lock program when the X server ended under it
+/// (`no_wait.h` of its runner).
+const int kScreenGone = 4;
+
 /// Printed when another gate holds the screen.
 const String kAlreadyRunning = 'the gate is already running.';
 
@@ -58,6 +62,12 @@ class LockWindow {
     }
     if (code == 0) return true;
     if (code == kNothingShown) return false;
+    if (code == kScreenGone) {
+      // No fault of the lock: a restart of the display manager ends every
+      // window. The meal is still due, so the next tick locks the new screen.
+      emit('the screen went away; the next timer tick locks the new one.');
+      return false;
+    }
     throw ProcessException(program, const [], 'the lock broke', code);
   }
 }

@@ -62,6 +62,9 @@ gate check, the Claude worker and the MCP server are in `packages/diet_guard_pc`
   unlock, crash, stop, broken log, hold, on hidden X servers; never on the real screen).
 - After a change to its runner or to Flutter: `packages/diet_guard_gate/scripts/verify_dark_monitors.sh` (15 s, in a
   headless gamescope, never on `:0`): no frame may wait for a sleeping monitor (`perf.slow lock.frame`). `--old` shows the fault.
+  Then on Xvfb: X may not flip the lock. A lock that draws without waiting (`vblank_mode=0`) must be redirected by
+  Composite (`linux/runner/no_wait.h`): a flip of it hung nouveau (Xid 56, 2027-01-01) and the session was lost.
+  Exit code 4 of the lock program means that the X server ended; the next tick locks again.
 
 Run `install.sh` from a **durable** clone (`~/src/diet-guard`), never a scratch dir.
 

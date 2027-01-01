@@ -46,6 +46,15 @@ void main() {
     );
   });
 
+  // 2027-01-01: a restart of the display manager was reported as an error of
+  // the gate, "ProcessException: the lock broke".
+  test('a lock whose X server ended is no error', () async {
+    final lines = <String>[];
+    final window = lock('exit 4', emit: lines.add);
+    expect(await window.show(isDemo: false), isFalse);
+    expect(lines.single, contains('the screen went away'));
+  });
+
   test('without a screen no lock starts', () async {
     final lines = <String>[];
     final mark = File('${folder.path}/started');
