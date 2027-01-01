@@ -15,7 +15,7 @@
 import 'dart:convert';
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/nutrition.dart';
 import 'package:diet_guard_app/services/sync_merge.dart';
 import 'package:diet_guard_app/services/sync_service.dart';
 import 'package:flutter_test/flutter_test.dart';

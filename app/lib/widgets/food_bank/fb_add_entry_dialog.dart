@@ -3,7 +3,7 @@
 /// Split out of `food_bank_screen.dart` for the repo's 250-line cap.
 library;
 
-import 'package:diet_guard_app/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
 import 'package:material_ui/material_ui.dart';

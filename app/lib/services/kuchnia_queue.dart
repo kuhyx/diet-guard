@@ -21,11 +21,11 @@
 ///   explicit ask always goes and looks, matching `diet-guard kuchnia`.
 library;
 
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
+import 'package:diet_guard/services/document_store.dart';
+import 'package:diet_guard/services/kuchnia_orders.dart' show isoDay;
 import 'package:diet_guard_app/services/document_store_factory.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';
-import 'package:diet_guard_app/services/kuchnia_orders.dart' show isoDay;
 import 'package:flutter/foundation.dart';
 
 /// Holds today's delivered dishes and hands them out in the caterer's order.

@@ -11,7 +11,7 @@ library;
 import 'dart:convert';
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 
 /// The relay's root `R`; its header is the existing `diet-guard-sync/e2e`.

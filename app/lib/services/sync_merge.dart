@@ -32,7 +32,7 @@ library;
 import 'dart:convert';
 import 'package:crdt_sync/crdt_sync.dart';
 import 'package:crypto/crypto.dart';
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
 

@@ -4,7 +4,7 @@
 library;
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/services/body_calc.dart';
+import 'package:diet_guard/services/body_calc.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A card with [children] stacked in it; [semanticLabel] names it for screen

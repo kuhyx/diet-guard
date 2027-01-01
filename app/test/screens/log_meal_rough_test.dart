@@ -2,8 +2,8 @@
 /// and the question a repeated "nothing" gets.
 library;
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/nutrition.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';

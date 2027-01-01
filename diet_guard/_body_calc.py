@@ -1,7 +1,7 @@
 """BMI, ideal-weight and resting-metabolism formulas -- pure arithmetic.
 
 Every formula the Body tab shows lives here (and, byte-for-byte, in
-``app/lib/services/body_calc.dart``). Nothing here reads a file or a clock:
+``packages/diet_guard/lib/services/body_calc.dart``). Nothing here reads a file or a clock:
 the caller supplies the person's :class:`~._budget_biometrics.Biometrics`.
 
 Both halves are gated by one shared fixture, ``tests/fixtures/body_calc.json``

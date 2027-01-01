@@ -5,7 +5,7 @@ library;
 
 import 'dart:io';
 
-import 'package:diet_guard_app/models/meal_schedule.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
 import 'package:diet_guard_app/screens/log_meal_due_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_nav_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
@@ -14,8 +14,8 @@ import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tracked_store.dart';
 import 'log_meal_test_support.dart' show pinLogMealClock;

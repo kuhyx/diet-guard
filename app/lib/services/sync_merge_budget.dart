@@ -13,8 +13,8 @@ library;
 import 'dart:convert';
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:diet_guard_app/services/budget_schedule.dart';
-import 'package:diet_guard_app/services/meal_schedule_history.dart';
+import 'package:diet_guard/services/budget_schedule.dart';
+import 'package:diet_guard/services/meal_schedule_history.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
 import 'package:diet_guard_app/services/sync_merge_schedule.dart';
 

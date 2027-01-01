@@ -9,7 +9,7 @@
 import 'dart:io';
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
-import 'package:diet_guard_app/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
 import 'package:diet_guard_app/screens/body_screen.dart';
 import 'package:diet_guard_app/screens/calendar_screen.dart';
 import 'package:diet_guard_app/screens/food_bank_screen.dart';
@@ -22,8 +22,8 @@ import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/widgets/food_bank/fb_record_tile.dart';
 import 'package:diet_guard_app/widgets/today_progress_card.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../label_finders.dart';
 

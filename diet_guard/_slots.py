@@ -29,7 +29,7 @@ satisfied.  Making it required lets mypy enumerate the call sites instead.
 Callers resolve the value at the impure edge, mirroring how
 :mod:`diet_guard._daystatus` takes an explicit budget schedule.
 
-KEEP IN SYNC WITH ``app/lib/models/slot.dart``; the shared vectors in
+KEEP IN SYNC WITH ``packages/diet_guard/lib/models/slot.dart``; the shared vectors in
 ``tests/fixtures/meal_schedule_vectors/`` gate the two.
 """
 

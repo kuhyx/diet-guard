@@ -9,7 +9,7 @@ library;
 
 import 'dart:convert';
 
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/services/document_store.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 

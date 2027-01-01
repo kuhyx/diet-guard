@@ -25,9 +25,9 @@ library;
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/meal_component.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/meal_component.dart';
+import 'package:diet_guard/models/nutrition.dart';
 import 'package:phone_claude/phone_claude.dart' show AnsweredBy;
 import 'package:uuid/uuid.dart';
 

@@ -2,7 +2,7 @@
 library;
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard_app/widgets/logged_meal_row.dart';
 import 'package:diet_guard_app/widgets/meal_action_row.dart';
 import 'package:flutter_test/flutter_test.dart';

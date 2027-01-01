@@ -9,7 +9,7 @@
 /// Port of `diet_guard/_body_prefs.py`.
 library;
 
-import 'package:diet_guard_app/services/body_energy.dart';
+import 'package:diet_guard/services/body_energy.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 
 /// The profile field the goal is stored under.

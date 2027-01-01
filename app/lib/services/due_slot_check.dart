@@ -9,13 +9,13 @@
 /// `background_tasks_web.dart`).
 library;
 
-import 'package:diet_guard_app/models/slot.dart';
-import 'package:diet_guard_app/models/slot_early.dart';
+import 'package:diet_guard/models/slot.dart';
+import 'package:diet_guard/models/slot_early.dart';
+import 'package:diet_guard/site_app.dart';
 import 'package:diet_guard_app/services/background_sync_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/services/notification_service.dart';
-import 'package:diet_guard_app/site_app.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 

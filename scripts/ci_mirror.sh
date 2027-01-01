@@ -12,7 +12,8 @@
 #      changes (hash-gated so day-to-day pushes stay fast);
 #   2. `pre-commit run --all-files`;
 #   3. `python -m pytest` inside that clean venv;
-#   4. `flutter analyze` + `flutter test` for the companion app in app/.
+#   4. `dart analyze` + `dart test` for packages/diet_guard, then
+#      `flutter analyze` + `flutter test` for the companion app in app/.
 #
 # The app is gated here rather than only by pre-commit because pre-commit has
 # no Dart hooks at all: without this, the app's tests were never run by
@@ -139,7 +140,15 @@ run_flutter_test() {
     (cd "$APP_DIR" && flutter_clean_env test) || fail "flutter test"
 }
 
+# The pure Dart package that the app and the PC programs share.
+run_package_test() {
+    log "dart analyze + dart test (packages/diet_guard)"
+    (cd "$ROOT/packages/diet_guard" && dart pub get && dart analyze && dart test) \
+        || fail "packages/diet_guard"
+}
+
 run_flutter_gates() {
+    run_package_test
     run_flutter_analyze
     run_flutter_test
 }
@@ -190,6 +199,7 @@ main() {
             ensure_venv
             run_pytest_clean_venv "$@"
             ;;
+        package-test) run_package_test ;;
         flutter-analyze) run_flutter_analyze ;;
         flutter-test)
             [[ "${2:-}" == "--shard" ]] || fail "usage: ci_mirror.sh flutter-test --shard I/N"

@@ -3,7 +3,7 @@
 // wake-alarm ingestion, which only list directories and read/write files.
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/services/document_store.dart';
 
 /// Documents kept in a map.
 class MemoryDocStore implements DocumentStore {

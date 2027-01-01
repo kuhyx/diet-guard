@@ -21,7 +21,7 @@ instead of importing a plausible-looking lie.
 
 That ~1% is how closely the *captured day* happened to agree, **not** the
 threshold: :data:`_ENERGY_TOLERANCE` is 0.35.  The distinction matters now that
-``app/lib/services/kuchnia_parse.dart`` mirrors this check on the phone -- a
+``packages/diet_guard/lib/services/kuchnia_parse.dart`` mirrors this check on the phone -- a
 port that copied "1%" from this paragraph would drop dishes the PC keeps, and
 then each device re-adds what the other dropped, restamping and republishing
 the whole curated bank on every refresh.  Both sides are gated by

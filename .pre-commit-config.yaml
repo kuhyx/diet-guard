@@ -87,6 +87,14 @@ repos:
         always_run: true
         require_serial: true
         stages: [manual]
+      - id: ci-mirror-package-test
+        name: CI mirror 4 (dart test, shared package)
+        entry: bash scripts/ci_mirror.sh package-test
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
       - id: ci-mirror-flutter-test-1
         name: CI mirror 5 (flutter test 1/12)
         entry: bash scripts/ci_mirror.sh flutter-test --shard 0/12

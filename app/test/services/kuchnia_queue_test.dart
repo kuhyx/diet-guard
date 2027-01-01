@@ -13,8 +13,8 @@
 ///   fire many times a day. The test counts fetches, not results.
 library;
 
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
+import 'package:diet_guard/services/document_store.dart';
 import 'package:diet_guard_app/services/kuchnia_queue.dart';
 import 'package:flutter_test/flutter_test.dart';
 

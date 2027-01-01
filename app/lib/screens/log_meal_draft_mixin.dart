@@ -6,7 +6,7 @@ library;
 
 import 'dart:async';
 
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/nutrition.dart';
 import 'package:diet_guard_app/screens/log_meal_due_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_sync_mixin.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';

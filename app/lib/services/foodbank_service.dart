@@ -6,14 +6,14 @@ library;
 
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/food_bank_record.dart';
-import 'package:diet_guard_app/models/food_suggestion.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_suggestion.dart';
+import 'package:diet_guard/models/nutrition.dart';
+import 'package:diet_guard/services/document_store.dart';
+import 'package:diet_guard/services/fuzzy.dart';
+import 'package:diet_guard/services/rough.dart';
 import 'package:diet_guard_app/services/document_store_factory.dart';
-import 'package:diet_guard_app/services/fuzzy.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
-import 'package:diet_guard_app/services/rough.dart';
 import 'package:flutter/foundation.dart';
 
 part 'foodbank_service_manual.dart';

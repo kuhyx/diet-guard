@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:diet_guard/site_app.dart';
 import 'package:diet_guard_app/services/background_tasks.dart';
 import 'package:diet_guard_app/services/due_slot_check.dart';
 import 'package:diet_guard_app/services/firebase_client.dart';
@@ -12,7 +13,6 @@ import 'package:diet_guard_app/services/sync_attempt.dart';
 import 'package:diet_guard_app/services/sync_health.dart';
 import 'package:diet_guard_app/services/sync_service.dart';
 import 'package:diet_guard_app/services/sync_settings.dart';
-import 'package:diet_guard_app/site_app.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 

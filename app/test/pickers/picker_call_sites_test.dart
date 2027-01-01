@@ -2,12 +2,12 @@
 // the dated-value card's day, and the profile's birth date (whose picker
 // opens with the year wheel focused).
 
-import 'package:diet_guard_app/models/local_time.dart';
+import 'package:diet_guard/models/local_time.dart';
 import 'package:diet_guard_app/widgets/body/dated_value_card.dart';
 import 'package:diet_guard_app/widgets/body/profile_card.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../label_finders.dart';
 import '../screens/body_screen_support.dart';

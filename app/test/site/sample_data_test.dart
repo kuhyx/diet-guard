@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/models/nutrition.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';

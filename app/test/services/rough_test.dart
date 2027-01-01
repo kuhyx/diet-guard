@@ -4,9 +4,9 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/services/rough.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
-import 'package:diet_guard_app/services/rough.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 FoodEntry _entry(Object? json) =>

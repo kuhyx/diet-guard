@@ -3,8 +3,8 @@
 /// Split out of `log_storage_service.dart` for the repo's 250-line cap.
 library;
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/local_time.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/local_time.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 
 /// Returns the entry with [id] anywhere in [log], deleted or not, else null.

@@ -9,12 +9,12 @@ library;
 
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/food_suggestion.dart';
-import 'package:diet_guard_app/models/meal_component.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/food_suggestion.dart';
+import 'package:diet_guard/models/meal_component.dart';
+import 'package:diet_guard/models/nutrition.dart';
+import 'package:diet_guard/services/rough.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
-import 'package:diet_guard_app/services/rough.dart';
 import 'package:flutter/services.dart';
 import 'package:phone_claude/phone_claude.dart';
 

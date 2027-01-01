@@ -4,8 +4,8 @@ library;
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/meal_schedule.dart';
-import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
+import 'package:diet_guard/models/slot.dart';
 import 'package:diet_guard_app/widgets/pickers/pickers.dart';
 import 'package:material_ui/material_ui.dart';
 

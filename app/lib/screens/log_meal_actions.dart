@@ -1,7 +1,7 @@
-import 'package:diet_guard_app/models/food_suggestion.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/food_suggestion.dart';
+import 'package:diet_guard/models/nutrition.dart';
+import 'package:diet_guard/site_app.dart';
 import 'package:diet_guard_app/screens/log_meal_progress.dart';
-import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/widgets/macro_input_row.dart';
 import 'package:material_ui/material_ui.dart';
 

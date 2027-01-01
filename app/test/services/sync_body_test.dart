@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/body_document.dart';
+import 'package:diet_guard/models/body_document.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/sync_body.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';

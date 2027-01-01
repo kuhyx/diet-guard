@@ -19,6 +19,7 @@ check() {
 	((rc == 0)) || failed+=("$name")
 }
 
+package_tests() { (cd packages/diet_guard && dart analyze && dart test --reporter=compact); }
 app_tests() { (cd app && flutter test --reporter=compact); }
 
 scripts/ci_mirror.sh venv
@@ -26,6 +27,7 @@ export PATH="$PWD/.ci-mirror-venv/bin:$PATH"
 
 check "pre-commit" env SKIP=dependency-freshness scripts/ci_mirror.sh precommit
 check "pytest" scripts/ci_mirror.sh pytest -n auto -p no:sugar -q
+check "package tests" package_tests
 check "app tests" app_tests
 
 if ((${#failed[@]})); then

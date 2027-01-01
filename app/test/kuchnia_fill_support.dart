@@ -1,9 +1,9 @@
 /// Shared fixtures for the "Fill all with catering" tests.
 library;
 
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
-import 'package:diet_guard_app/services/document_store.dart';
-import 'package:diet_guard_app/services/kuchnia_spread.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
+import 'package:diet_guard/services/document_store.dart';
+import 'package:diet_guard/services/kuchnia_spread.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 
 /// In-memory store, so these tests need no plugin channel or temp dir.

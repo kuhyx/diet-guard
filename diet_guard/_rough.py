@@ -1,6 +1,6 @@
 """Rough notes: entries that say something was eaten without saying how much.
 
-ROUGH NOTE SPEC (keep in sync with ``app/lib/services/rough.dart``; both are
+ROUGH NOTE SPEC (keep in sync with ``packages/diet_guard/lib/services/rough.dart``; both are
 checked against ``tests/fixtures/rough_rules.json``):
 
 An entry's ``source`` can carry one of three states next to the ordinary ones:

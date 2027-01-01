@@ -6,13 +6,13 @@
 /// do not know what". The rules are in `services/rough.dart`.
 library;
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/food_suggestion.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/food_suggestion.dart';
+import 'package:diet_guard/models/nutrition.dart';
+import 'package:diet_guard/services/rough.dart';
+import 'package:diet_guard/site_app.dart';
 import 'package:diet_guard_app/screens/log_meal_actions.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
-import 'package:diet_guard_app/services/rough.dart';
-import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/source_icon.dart';
 import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:diet_guard_app/widgets/macro_input_row.dart';

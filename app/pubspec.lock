@@ -157,20 +157,20 @@ packages:
     dependency: "direct main"
     description:
       path: crdt_sync_dart
-      ref: "crdt_sync_dart-v0.14.3"
-      resolved-ref: "7388a28e0ef048c7f451667d37b9d5ba7cc565b5"
+      ref: "crdt_sync_dart-v0.15.0"
+      resolved-ref: a5d82629924fc26ccec100c69e1c7148678bd417
       url: "https://github.com/kuhyx/utils"
     source: git
-    version: "0.14.3"
+    version: "0.15.0"
   crdt_sync_flutter:
     dependency: "direct main"
     description:
       path: crdt_sync_flutter
-      ref: "crdt_sync_flutter-v0.10.4"
-      resolved-ref: "294c511b0e5a22bdf6b9b234dc4af1388628604b"
+      ref: "crdt_sync_flutter-v0.10.5"
+      resolved-ref: b1dfbfb5e726af4768675b47bc97f373d17303a5
       url: "https://github.com/kuhyx/utils"
     source: git
-    version: "0.10.4"
+    version: "0.10.5"
   cross_file:
     dependency: transitive
     description:
@@ -245,6 +245,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "8.1.0"
+  diet_guard:
+    dependency: "direct main"
+    description:
+      path: "../packages/diet_guard"
+      relative: true
+    source: path
+    version: "0.1.0"
   equatable:
     dependency: transitive
     description:
@@ -712,8 +719,8 @@ packages:
     dependency: "direct main"
     description:
       path: "kuhy_credit/flutter"
-      ref: "kuhy-credit-v0.4.14"
-      resolved-ref: "913319a9b10f1abae989eb554199ecca70178e89"
+      ref: "kuhy-credit-v0.4.17"
+      resolved-ref: "79b5130a5ff7bd618d1e55c3788b1ef46d402777"
       url: "https://github.com/kuhyx/utils"
     source: git
     version: "0.4.14"
@@ -1119,11 +1126,11 @@ packages:
     dependency: "direct main"
     description:
       path: sync_settings_ui
-      ref: "sync_settings_ui-v0.8.13"
-      resolved-ref: "913319a9b10f1abae989eb554199ecca70178e89"
+      ref: "sync_settings_ui-v0.8.14"
+      resolved-ref: b1dfbfb5e726af4768675b47bc97f373d17303a5
       url: "https://github.com/kuhyx/utils"
     source: git
-    version: "0.8.13"
+    version: "0.8.14"
   synchronized:
     dependency: transitive
     description:

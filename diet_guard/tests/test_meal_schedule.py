@@ -5,7 +5,7 @@ The cross-language exact values live in the shared fixture
 ``test_meal_schedule_vectors.py`` (and by its Dart mirror).  This file holds
 the properties: the grid sweep, the hour-formula regression and the clamps a
 human should be able to read without opening the fixture.  The sweep is
-duplicated loop-for-loop in ``app/test/models/meal_schedule_test.dart``.
+duplicated loop-for-loop in ``packages/diet_guard/test/models/meal_schedule_test.dart``.
 """
 
 from __future__ import annotations

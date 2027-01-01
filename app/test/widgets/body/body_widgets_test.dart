@@ -1,13 +1,13 @@
-import 'package:diet_guard_app/services/activity_kcal.dart';
-import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/services/week_plan.dart';
+import 'package:diet_guard/services/activity_kcal.dart';
+import 'package:diet_guard/services/body_calc.dart';
+import 'package:diet_guard/services/week_plan.dart';
 import 'package:diet_guard_app/widgets/body/activity_card.dart';
 import 'package:diet_guard_app/widgets/body/body_stats_cards.dart';
 import 'package:diet_guard_app/widgets/body/week_plan_card.dart';
 import 'package:diet_guard_app/widgets/body/weight_chart.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../label_finders.dart';
 

@@ -2,15 +2,15 @@
 /// again keeps its id.
 library;
 
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/nutrition.dart';
+import 'package:diet_guard/services/rough.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 import 'package:diet_guard_app/services/claude_relay_fake.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/phone_meal_hints.dart';
 import 'package:diet_guard_app/services/phone_meal_note.dart';
-import 'package:diet_guard_app/services/rough.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phone_claude/phone_claude.dart';

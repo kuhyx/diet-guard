@@ -3,7 +3,7 @@
 
 The fixture (``tests/fixtures/kuchnia_day.json``) is read by *both*
 ``diet_guard/tests/test_kuchnia_parity.py`` and
-``app/test/kuchnia_parity_test.dart``.  Two independently written suites from
+``packages/diet_guard/test/kuchnia_parity_test.dart``.  Two independently written suites from
 the same prose is not a gate; one shared input with one shared expected result
 is.
 
@@ -36,6 +36,8 @@ from diet_guard import _kuchnia_log
 from diet_guard._kuchnia_import import dish_to_record
 from diet_guard._kuchnia_parse import Dish, parse_menu
 from diet_guard._kuchnia_spread import SlottedDish, assign_slots
+from diet_guard._meal_schedule import DEFAULT_SCHEDULE
+from diet_guard._slot_wire import slot_fields
 
 FIXTURE = Path(__file__).resolve().parent.parent / "tests/fixtures/kuchnia_day.json"
 
@@ -180,14 +182,21 @@ def _fill_cases(dishes: list[Dish]) -> dict[str, object]:
     """
     plans: dict[str, object] = {}
     for key, case in _PLAN_CASES.items():
-        today = [{"slot": slot} for slot in case["occupied"]]
-        with patch.object(_kuchnia_log, "today_entries", return_value=today):
+        today = [slot_fields(slot) for slot in case["occupied"]]
+        with (
+            patch.object(_kuchnia_log, "today_entries", return_value=today),
+            # Not the schedule of the PC this runs on.
+            patch.object(
+                _kuchnia_log, "current_schedule", return_value=DEFAULT_SCHEDULE
+            ),
+        ):
             kept = _kuchnia_log.fill_plan(_spread(dishes, case))
         plans[key] = {**case, "expected": [[s.dish.name, s.slot] for s in kept]}
     logs: dict[str, object] = {}
     for key, case in _LOG_CASES.items():
+        seen = [{**entry, **slot_fields(entry["slot"])} for entry in case["today"]]
         with (
-            patch.object(_kuchnia_log, "today_entries", return_value=case["today"]),
+            patch.object(_kuchnia_log, "today_entries", return_value=seen),
             patch.object(_kuchnia_log, "log_meal") as fake,
         ):
             _kuchnia_log.log_dishes(_spread(dishes, case))
@@ -212,7 +221,7 @@ def build() -> dict[str, object]:
         "_comment": (
             "Shared parity fixture for the Kuchnia Wikinga catering import. "
             "Read by BOTH diet_guard/tests/test_kuchnia_parity.py and "
-            "app/test/kuchnia_parity_test.dart -- same input, same expected "
+            "packages/diet_guard/test/kuchnia_parity_test.dart -- same input, same expected "
             "result. Regenerate with scripts/build_kuchnia_fixture.py."
         ),
         "payload": payload,
@@ -242,7 +251,7 @@ def main() -> None:
     """
     FIXTURE.parent.mkdir(parents=True, exist_ok=True)
     with FIXTURE.open("w", encoding="utf-8") as handle:
-        json.dump(build(), handle, ensure_ascii=False, indent=2, sort_keys=True)
+        json.dump(build(), handle, ensure_ascii=False, indent=1, sort_keys=True)
         handle.write("\n")
 
 

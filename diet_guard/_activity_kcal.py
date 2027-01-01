@@ -2,7 +2,7 @@
 
 Pure arithmetic over :class:`Session` values; where sessions come from is
 :mod:`diet_guard._activity_sources`. Mirrored in
-``app/lib/services/activity_kcal.dart`` and gated by the shared
+``packages/diet_guard/lib/services/activity_kcal.dart`` and gated by the shared
 ``tests/fixtures/body_calc.json``.
 
 Every formula returns **net** kcal -- energy above resting. The measured

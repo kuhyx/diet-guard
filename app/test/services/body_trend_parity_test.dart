@@ -9,10 +9,10 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:diet_guard_app/services/activity_kcal.dart';
-import 'package:diet_guard_app/services/body_accuracy.dart';
-import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/services/body_trend.dart';
+import 'package:diet_guard/services/activity_kcal.dart';
+import 'package:diet_guard/services/body_accuracy.dart';
+import 'package:diet_guard/services/body_calc.dart';
+import 'package:diet_guard/services/body_trend.dart';
 import 'package:diet_guard_app/widgets/body/weight_chart.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -4,13 +4,13 @@
 /// reached it (auto-maintain), and the accuracy table behind Calibrated.
 library;
 
+import 'package:diet_guard/services/body_accuracy.dart';
+import 'package:diet_guard/services/body_calc.dart';
+import 'package:diet_guard/services/body_energy.dart';
+import 'package:diet_guard/services/body_trend.dart';
 import 'package:diet_guard_app/screens/body_screen_data.dart';
-import 'package:diet_guard_app/services/body_accuracy.dart';
-import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/services/body_energy.dart';
 import 'package:diet_guard_app/services/body_prefs.dart';
 import 'package:diet_guard_app/services/body_service.dart';
-import 'package:diet_guard_app/services/body_trend.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
 import 'package:diet_guard_app/widgets/body/accuracy_card.dart';

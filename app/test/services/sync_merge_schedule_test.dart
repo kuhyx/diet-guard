@@ -6,8 +6,8 @@ library;
 import 'dart:convert';
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:diet_guard_app/models/meal_schedule.dart';
-import 'package:diet_guard_app/services/meal_schedule_history.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
+import 'package:diet_guard/services/meal_schedule_history.dart';
 import 'package:diet_guard_app/services/sync_merge_budget.dart';
 import 'package:diet_guard_app/services/sync_merge_schedule.dart';
 import 'package:flutter_test/flutter_test.dart';

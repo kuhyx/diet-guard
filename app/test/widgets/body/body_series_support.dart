@@ -7,9 +7,9 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/services/body_calc.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/services/body_calc.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';

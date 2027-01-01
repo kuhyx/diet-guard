@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:diet_guard_app/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
+import 'package:diet_guard/services/rough.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/phone_meal_estimate.dart';
-import 'package:diet_guard_app/services/rough.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:phone_claude/phone_claude.dart';
 

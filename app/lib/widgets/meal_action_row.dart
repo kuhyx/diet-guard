@@ -10,7 +10,7 @@ library;
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/site_app.dart';
+import 'package:diet_guard/site_app.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the sparkle button shows.

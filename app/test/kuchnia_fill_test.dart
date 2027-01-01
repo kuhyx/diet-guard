@@ -5,8 +5,8 @@
 /// an empty one still shows "the dish was offered".
 library;
 
+import 'package:diet_guard/services/kuchnia_spread.dart';
 import 'package:diet_guard_app/services/kuchnia_fill.dart';
-import 'package:diet_guard_app/services/kuchnia_spread.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 

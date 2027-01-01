@@ -2,8 +2,8 @@
 /// browser demo's suggestions.
 library;
 
-import 'package:diet_guard_app/models/food_suggestion.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/food_suggestion.dart';
+import 'package:diet_guard/models/nutrition.dart';
 import 'package:fuzzy_search/fuzzy_search.dart';
 
 /// name, grams of one piece, then kcal, protein, carbs and fat per 100 g.

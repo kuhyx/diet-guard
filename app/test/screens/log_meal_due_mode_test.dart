@@ -2,7 +2,7 @@
 /// log lands in, and when the status bar is hidden.
 library;
 
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/nutrition.dart';
 import 'package:diet_guard_app/screens/log_meal_due_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';

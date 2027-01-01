@@ -18,7 +18,7 @@ consumes a schedule in :mod:`diet_guard._slots`, and a log entry's slot
 encoding in :mod:`diet_guard._slot_wire`.  The schedule's own wire encoding
 (:func:`schedule_to_wire`/:func:`schedule_from_wire`) lives here.
 
-KEEP IN SYNC WITH ``app/lib/models/meal_schedule.dart``.  The two must agree on
+KEEP IN SYNC WITH ``packages/diet_guard/lib/models/meal_schedule.dart``.  The two must agree on
 every input, because a device that derives different slots than its peer nags
 for checkpoints the other never offers -- and a slot that can never be
 satisfied is a permanent lock.  ``tests/fixtures/meal_schedule_vectors/``

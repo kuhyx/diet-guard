@@ -12,17 +12,17 @@ library;
 
 import 'dart:io';
 
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:design_system/design_system.dart';
+import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard_app/screens/history_screen.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
-import 'package:design_system/design_system.dart';
 import 'package:diet_guard_app/ui/layout.dart';
 import 'package:diet_guard_app/widgets/day_status_calendar.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'label_finders.dart';
 
 /// Landscape and *short* — the supported floor. Phone-portrait sizes, which is

@@ -15,14 +15,14 @@ library;
 
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/food_bank_record.dart';
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
+import 'package:diet_guard/services/document_store.dart';
+import 'package:diet_guard/services/kuchnia_client.dart';
+import 'package:diet_guard/services/kuchnia_orders.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
-import 'package:diet_guard_app/services/kuchnia_client.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';
-import 'package:diet_guard_app/services/kuchnia_orders.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

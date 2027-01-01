@@ -9,8 +9,8 @@
 /// `DateTime.now()`, so the picked day has to be genuinely in the future.
 library;
 
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/models/nutrition.dart';
 import 'package:diet_guard_app/services/kuchnia_fill_flow.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';
 import 'package:diet_guard_app/services/kuchnia_queue.dart';

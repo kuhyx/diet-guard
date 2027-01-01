@@ -46,9 +46,13 @@ full=0
 tests=()
 dart_tests=()
 dart_full=0
+package=0
 for f in "${CHANGED[@]}"; do
     case "$f" in
         */conftest.py | conftest.py | pyproject.toml | requirements*.txt | pytest.ini | setup.cfg) full=1 ;;
+        packages/diet_guard/test/*) package=1 ;;
+        # The app is built on the package, so its whole suite runs too.
+        packages/diet_guard/*) package=1 dart_full=1 ;;
         app/test/*_test.dart) dart_tests+=("${f#app/}") ;;
         app/lib/*.dart)
             base="$(basename "$f" .dart)"
@@ -71,6 +75,7 @@ done
 
 if [[ ${#CHANGED[@]} -eq 0 ]]; then echo "no changes vs HEAD: nothing to test"; exit 0; fi
 rc=0
+if [[ $package -eq 1 ]]; then (cd packages/diet_guard && dart test --reporter=compact) || rc=1; fi
 if [[ $dart_full -eq 1 ]]; then flutter_run || rc=1
 elif [[ ${#dart_tests[@]} -gt 0 ]]; then flutter_run "${dart_tests[@]}" || rc=1; fi
 if [[ $full -eq 1 ]]; then
@@ -78,7 +83,7 @@ if [[ $full -eq 1 ]]; then
 elif [[ ${#tests[@]} -gt 0 ]]; then pytest_run -q --tb=short "${tests[@]}" || rc=1
 elif printf '%s\n' "${CHANGED[@]}" | grep '\.py$' >/dev/null; then
     echo "no mapped python tests: running full python suite"; pytest_run -q -n auto --tb=short || rc=1
-elif [[ $dart_full -eq 0 && ${#dart_tests[@]} -eq 0 ]]; then
+elif [[ $package -eq 0 && $dart_full -eq 0 && ${#dart_tests[@]} -eq 0 ]]; then
     echo "no python/dart changes: nothing to test"
 fi
 exit "$rc"

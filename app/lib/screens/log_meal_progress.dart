@@ -1,6 +1,6 @@
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/models/slot.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
 import 'package:diet_guard_app/services/day_status_service.dart';

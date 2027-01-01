@@ -9,7 +9,7 @@ included, since it is still in progress -- shares what is left evenly::
     per_day = (target x 7 - sum(known)) / remaining_days
 
 Informational only, like the calorie table: it never touches the budget.
-Pure over its arguments; mirrored in ``app/lib/services/week_plan.dart`` and
+Pure over its arguments; mirrored in ``packages/diet_guard/lib/services/week_plan.dart`` and
 gated by the shared ``tests/fixtures/body_calc.json``.
 """
 

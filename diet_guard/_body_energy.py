@@ -11,7 +11,7 @@ logged -- ``_body_calc.table_bmr``) times an activity factor, or for a
 is ``TDEE -/+ (amount in kg per day) x 7700``. A target below the 1200 kcal
 floor is reported and flagged, never clamped.
 
-Mirrored in ``app/lib/services/body_energy.dart``; gated by the shared
+Mirrored in ``packages/diet_guard/lib/services/body_energy.dart``; gated by the shared
 ``tests/fixtures/body_calc.json``.
 """
 

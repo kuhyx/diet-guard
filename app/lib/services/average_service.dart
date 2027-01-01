@@ -33,11 +33,11 @@
 /// `today` arguments and never reaches into on-disk state.
 library;
 
-import 'package:diet_guard_app/models/period_average.dart';
-import 'package:diet_guard_app/services/budget_schedule.dart';
+import 'package:diet_guard/models/period_average.dart';
+import 'package:diet_guard/services/budget_schedule.dart';
+import 'package:diet_guard/services/rough.dart';
 import 'package:diet_guard_app/services/day_status_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
-import 'package:diet_guard_app/services/rough.dart';
 
 /// Classifies [avgKcal] against [avgBudget].
 AverageBand bandFor(double avgKcal, double avgBudget) {

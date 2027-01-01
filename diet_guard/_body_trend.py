@@ -18,7 +18,7 @@
 * **Auto-maintain** -- a walk over the whole trend: switch to maintain when
   the trend reaches the target, back to lose once it is more than 1 kg above.
 
-Mirrored in ``app/lib/services/body_trend.dart``; gated by the shared
+Mirrored in ``packages/diet_guard/lib/services/body_trend.dart``; gated by the shared
 ``tests/fixtures/body_trend.json``.
 """
 

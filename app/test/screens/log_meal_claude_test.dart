@@ -4,7 +4,7 @@ library;
 import 'dart:typed_data';
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 import 'package:diet_guard_app/services/claude_relay_fake.dart';

@@ -7,7 +7,8 @@ import 'dart:async';
 
 import 'package:crdt_sync/crdt_sync.dart';
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/meal_schedule.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
+import 'package:diet_guard/site_app.dart';
 import 'package:diet_guard_app/screens/github_mirror_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/due_slot_check.dart';
@@ -15,7 +16,6 @@ import 'package:diet_guard_app/services/firebase_backend.dart';
 import 'package:diet_guard_app/services/firebase_client.dart';
 import 'package:diet_guard_app/services/google_sign_in_backend.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
-import 'package:diet_guard_app/site_app.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/layout.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';

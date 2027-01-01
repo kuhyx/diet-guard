@@ -1,7 +1,7 @@
 /// Opens the IndexedDB-backed [DocumentStore] in the browser.
 library;
 
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/services/document_store.dart';
 import 'package:diet_guard_app/services/document_store_indexeddb.dart';
 import 'package:idb_shim/idb_browser.dart';
 

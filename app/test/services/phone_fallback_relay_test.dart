@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/services/rough.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 import 'package:diet_guard_app/services/claude_relay_fake.dart';
 import 'package:diet_guard_app/services/log_entry_lookup.dart';
@@ -8,7 +9,6 @@ import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/phone_fallback_relay.dart';
 import 'package:diet_guard_app/services/phone_meal_hints.dart';
 import 'package:diet_guard_app/services/phone_meal_note.dart';
-import 'package:diet_guard_app/services/rough.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:phone_claude/phone_claude.dart';

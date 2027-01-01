@@ -9,9 +9,9 @@
 /// "the entry exists" passes happily while the guard is broken.
 library;
 
-import 'package:diet_guard_app/models/food_bank_record.dart';
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
+import 'package:diet_guard/services/document_store.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';
 import 'package:flutter_test/flutter_test.dart';

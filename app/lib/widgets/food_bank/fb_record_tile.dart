@@ -1,7 +1,7 @@
 /// The full-detail row for one banked food, shown in the tile's sheet.
 library;
 
-import 'package:diet_guard_app/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
 import 'package:material_ui/material_ui.dart';
 

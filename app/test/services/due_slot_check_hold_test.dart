@@ -3,7 +3,7 @@ library;
 
 import 'dart:io';
 
-import 'package:diet_guard_app/models/nutrition.dart';
+import 'package:diet_guard/models/nutrition.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';

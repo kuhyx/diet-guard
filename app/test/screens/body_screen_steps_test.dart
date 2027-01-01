@@ -1,4 +1,4 @@
-import 'package:diet_guard_app/models/local_time.dart';
+import 'package:diet_guard/models/local_time.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/health_steps.dart';
 import 'package:flutter_test/flutter_test.dart';

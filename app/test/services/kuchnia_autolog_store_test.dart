@@ -4,9 +4,9 @@
 // already fetched today. These tests pass an in-memory store as the disk.
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/services/document_store.dart';
 import 'package:diet_guard_app/services/kuchnia_autolog.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';
 import 'package:flutter_test/flutter_test.dart';

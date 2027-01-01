@@ -4,8 +4,8 @@ library;
 
 import 'dart:async';
 
-import 'package:diet_guard_app/models/food_suggestion.dart';
-import 'package:diet_guard_app/models/local_time.dart';
+import 'package:diet_guard/models/food_suggestion.dart';
+import 'package:diet_guard/models/local_time.dart';
 import 'package:diet_guard_app/screens/log_meal_actions.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';

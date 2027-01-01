@@ -6,7 +6,7 @@
 library;
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/services/body_energy.dart';
+import 'package:diet_guard/services/body_energy.dart';
 import 'package:diet_guard_app/ui/spoken.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart' show whole;
 import 'package:diet_guard_app/widgets/body/goal_icons.dart';

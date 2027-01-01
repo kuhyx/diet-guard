@@ -1,9 +1,9 @@
 // The formula-accuracy card and the Calibrated activity choice it feeds.
 
+import 'package:diet_guard/services/body_accuracy.dart';
+import 'package:diet_guard/services/body_calc.dart';
+import 'package:diet_guard/services/body_energy.dart';
 import 'package:diet_guard_app/screens/body_screen.dart';
-import 'package:diet_guard_app/services/body_accuracy.dart';
-import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/services/body_energy.dart';
 import 'package:diet_guard_app/services/body_prefs.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/widgets/body/accuracy_card.dart';

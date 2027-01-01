@@ -9,7 +9,7 @@ library;
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/local_time.dart';
+import 'package:diet_guard/models/local_time.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 import 'package:diet_guard_app/services/log_entry_lookup.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';

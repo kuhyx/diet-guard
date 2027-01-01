@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/meal_component.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/meal_component.dart';
 import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';

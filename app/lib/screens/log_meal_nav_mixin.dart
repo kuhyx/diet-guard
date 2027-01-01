@@ -1,3 +1,4 @@
+import 'package:diet_guard/site_app.dart';
 import 'package:diet_guard_app/screens/body_screen.dart';
 import 'package:diet_guard_app/screens/calendar_screen.dart';
 import 'package:diet_guard_app/screens/food_bank_screen.dart';
@@ -5,7 +6,6 @@ import 'package:diet_guard_app/screens/history_screen.dart';
 import 'package:diet_guard_app/screens/log_meal_actions.dart';
 import 'package:diet_guard_app/screens/meal_plans_screen.dart';
 import 'package:diet_guard_app/screens/settings_screen.dart';
-import 'package:diet_guard_app/site_app.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 

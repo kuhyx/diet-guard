@@ -1,6 +1,6 @@
 """The Python half of the cross-language meal-slot parity gate.
 
-``app/test/models/meal_schedule_vectors_test.dart`` asserts the *same*
+``packages/diet_guard/test/models/meal_schedule_vectors_test.dart`` asserts the *same*
 expectations against the *same* ``tests/fixtures/meal_schedule_vectors/``
 (one ``<section>.json`` per section).
 Two independently written suites from the same prose is not a gate -- one

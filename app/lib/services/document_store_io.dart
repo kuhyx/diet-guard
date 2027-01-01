@@ -3,7 +3,7 @@ library;
 
 import 'dart:io';
 
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/services/document_store.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 

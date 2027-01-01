@@ -21,13 +21,13 @@
 /// only what actually differs.
 library;
 
-import 'package:diet_guard_app/models/food_bank_record.dart';
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
+import 'package:diet_guard/services/kuchnia_client.dart';
+import 'package:diet_guard/services/kuchnia_errors.dart';
+import 'package:diet_guard/services/kuchnia_orders.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
-import 'package:diet_guard_app/services/kuchnia_client.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
-import 'package:diet_guard_app/services/kuchnia_errors.dart';
-import 'package:diet_guard_app/services/kuchnia_orders.dart';
 
 /// The result of one refresh: the dishes, or why there are none.
 class KuchniaRefresh {

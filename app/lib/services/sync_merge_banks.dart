@@ -12,7 +12,7 @@ library;
 import 'dart:convert';
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:diet_guard_app/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
 import 'package:diet_guard_app/services/sync_device_id.dart';
 
 /// Converts the log-derived food bank into a crdt_sync [Log].

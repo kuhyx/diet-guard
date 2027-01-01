@@ -2,9 +2,9 @@
 
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/food_bank_record.dart';
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/meal_schedule.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';

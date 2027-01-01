@@ -5,7 +5,7 @@
 /// without depending on one another.
 library;
 
-import 'package:diet_guard_app/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
 import 'package:fuzzy_search/fuzzy_search.dart';
 
 /// Sort field for the food bank list.

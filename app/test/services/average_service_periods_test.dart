@@ -1,7 +1,7 @@
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/period_average.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/period_average.dart';
+import 'package:diet_guard/services/budget_schedule.dart';
 import 'package:diet_guard_app/services/average_service.dart';
-import 'package:diet_guard_app/services/budget_schedule.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 

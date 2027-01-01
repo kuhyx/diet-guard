@@ -208,12 +208,14 @@ news: it must not talk over the prompt telling the user which slots to fill.
   worse: a checkpoint one device offers and the other does not can never be
   satisfied.
 
-  Gated by **one shared fixture**, `tests/fixtures/kuchnia_day.json`, asserted
-  by `diet_guard/tests/test_kuchnia_parity.py` *and*
-  `app/test/kuchnia_parity_test.dart`. Two suites written independently from
-  the same prose is not a gate; one input with one expected result is.
-  Regenerate it with `scripts/build_kuchnia_fixture.py`, and re-read the diff
-  before committing — the script blesses whatever Python currently does.
+  Both sides read **one test file**: `tests/fixtures/kuchnia_day.json`.
+
+  - `diet_guard/tests/test_kuchnia_parity.py` tests the PC.
+  - `packages/diet_guard/test/kuchnia_parity_test.dart` tests the phone.
+
+  `scripts/build_kuchnia_fixture.py` makes the file.
+  It saves what Python does now, right or wrong.
+  You must read the change before you commit it.
 
   Three traps the fixture pins, each of which passed review once:
   `_ENERGY_TOLERANCE` is **0.35**, not the ~1% the prose above quotes for the
@@ -222,12 +224,11 @@ news: it must not talk over the prompt telling the user which slots to fill.
   where Python's `sorted` is stable, so the Dart comparator carries the payload
   index as a final tiebreak.
 
-- **Bank records still round-trip losslessly through the Dart model.**
-  `FoodBankRecord.fromJson`/`toJson` enumerate a fixed key set — a provenance
-  field written by the PC would be silently dropped on every round-trip,
-  producing an endless re-add/re-strip ping-pong.
-  `app/test/kuchnia_bank_interop_test.dart` round-trips a verbatim capture of a
-  real imported bank through the Dart model, diacritics and `t` stamp included.
+- **The phone keeps each field of a saved food.**
+  `FoodBankRecord` knows a fixed set of fields.
+  If the PC adds a new field, the phone drops it.
+  Then the PC adds it back, and this never ends.
+  `packages/diet_guard/test/kuchnia_bank_interop_test.dart` tests this.
 - **The two devices normalize bank keys with different primitives** — Python
   `str.casefold()`, Dart `String.toLowerCase()`. They agree across the entire
   Polish alphabet and on every real dish name seen so far, and diverge only on

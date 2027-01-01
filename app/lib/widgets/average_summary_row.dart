@@ -1,7 +1,7 @@
 /// Weekly/monthly average-intake summary row for the History screen.
 library;
 
-import 'package:diet_guard_app/models/period_average.dart';
+import 'package:diet_guard/models/period_average.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
 import 'package:material_ui/material_ui.dart';

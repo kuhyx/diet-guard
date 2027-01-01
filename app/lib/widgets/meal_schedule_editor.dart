@@ -3,8 +3,8 @@
 library;
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/meal_schedule.dart';
-import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
+import 'package:diet_guard/models/slot.dart';
 import 'package:diet_guard_app/ui/icon_field.dart';
 import 'package:diet_guard_app/widgets/meal_time_dropdown.dart';
 import 'package:material_ui/material_ui.dart';

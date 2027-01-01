@@ -11,11 +11,11 @@ library;
 
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/body_document.dart';
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/services/activity_kcal.dart';
-import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/models/body_document.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/services/activity_kcal.dart';
+import 'package:diet_guard/services/body_calc.dart';
+import 'package:diet_guard/services/document_store.dart';
 import 'package:diet_guard_app/services/document_store_factory.dart';
 import 'package:flutter/foundation.dart';
 

@@ -10,7 +10,7 @@ near, the meal belongs to the next one.  An uncovered slot always goes first.
 ``slot_for_log`` itself is unchanged, and :func:`satisfied_slots` needs
 nothing: an entry may already claim a slot that has not opened yet.
 
-KEEP IN SYNC WITH ``app/lib/models/slot_early.dart``; the ``early`` section of
+KEEP IN SYNC WITH ``packages/diet_guard/lib/models/slot_early.dart``; the ``early`` section of
 ``tests/fixtures/meal_schedule_vectors/`` gates the two.
 """
 

@@ -2,7 +2,7 @@
 /// the goal reads as a row of icons and numbers instead of a sentence.
 library;
 
-import 'package:diet_guard_app/services/body_energy.dart';
+import 'package:diet_guard/services/body_energy.dart';
 import 'package:diet_guard_app/widgets/body/formula_figure.dart';
 import 'package:material_ui/material_ui.dart';
 

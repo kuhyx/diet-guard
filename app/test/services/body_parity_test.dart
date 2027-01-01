@@ -10,12 +10,12 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:diet_guard_app/services/activity_kcal.dart';
-import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/services/body_energy.dart';
+import 'package:diet_guard/services/activity_kcal.dart';
+import 'package:diet_guard/services/body_calc.dart';
+import 'package:diet_guard/services/body_energy.dart';
+import 'package:diet_guard/services/body_steps.dart';
+import 'package:diet_guard/services/week_plan.dart';
 import 'package:diet_guard_app/services/body_prefs.dart';
-import 'package:diet_guard_app/services/body_steps.dart';
-import 'package:diet_guard_app/services/week_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Directory get _repoRoot {

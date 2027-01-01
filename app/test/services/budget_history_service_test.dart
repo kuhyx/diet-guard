@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:diet_guard/services/budget_schedule.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
-import 'package:diet_guard_app/services/budget_schedule.dart';
 import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,7 +1,7 @@
-import 'package:diet_guard_app/models/period_average.dart';
+import 'package:diet_guard/models/period_average.dart';
 import 'package:diet_guard_app/widgets/average_summary_row.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import '../label_finders.dart';
 
 PeriodAverage period({double? avgKcal, AverageBand? band}) => PeriodAverage(

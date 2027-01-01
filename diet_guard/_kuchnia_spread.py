@@ -16,13 +16,13 @@ arithmetic (``docs/DOCS-meal-schedule.md``): Python's banker's rounding and Dart
 half-away-from-zero disagree on ``.5``, and a slot one device offers while the
 other does not is a checkpoint that can never be satisfied.
 
-**The mirror now exists**: ``app/lib/services/kuchnia_spread.dart`` runs this
+**The mirror now exists**: ``packages/diet_guard/lib/services/kuchnia_spread.dart`` runs this
 same mapping on the phone, which fetches the catering menu itself rather than
 waiting for the PC to bank it.  The parity risk stopped being theoretical the
 day that landed, so the two implementations are gated by one shared fixture,
 ``tests/fixtures/kuchnia_day.json``, asserted by
 ``diet_guard/tests/test_kuchnia_parity.py`` *and*
-``app/test/kuchnia_parity_test.dart`` -- same input, same expected slots.
+``packages/diet_guard/test/kuchnia_parity_test.dart`` -- same input, same expected slots.
 
 One Dart-only hazard has no Python counterpart and is easy to reintroduce:
 ``List.sort`` is not stable while :func:`sorted` is, so the Dart comparator

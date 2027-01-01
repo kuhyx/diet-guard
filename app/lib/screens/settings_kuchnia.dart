@@ -17,7 +17,7 @@ library;
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/services/kuchnia_client.dart';
+import 'package:diet_guard/services/kuchnia_client.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';
 import 'package:diet_guard_app/ui/cues.dart';

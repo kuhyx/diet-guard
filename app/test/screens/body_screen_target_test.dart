@@ -1,8 +1,8 @@
 // The target weight (Ideal weight card), the goal row's "@ n kg", and
 // auto-maintain once the trend reaches the target.
 
-import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/services/body_energy.dart';
+import 'package:diet_guard/services/body_calc.dart';
+import 'package:diet_guard/services/body_energy.dart';
 import 'package:diet_guard_app/services/body_prefs.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/ui/cues.dart';

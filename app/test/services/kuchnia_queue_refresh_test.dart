@@ -13,7 +13,7 @@ library;
 
 import 'dart:convert';
 
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/services/document_store.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/kuchnia_credential_service.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';

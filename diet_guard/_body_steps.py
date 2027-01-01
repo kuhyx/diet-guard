@@ -11,7 +11,7 @@ of ordinary daily movement. The rest are walking at the per-km rate
 (``_activity_kcal``: 0.5 kcal per kg per km, net of resting), over a stride
 estimated from height.
 
-KEEP IN SYNC WITH ``app/lib/services/body_steps.dart``.
+KEEP IN SYNC WITH ``packages/diet_guard/lib/services/body_steps.dart``.
 """
 
 from __future__ import annotations

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:diet_guard_app/models/body_document.dart';
+import 'package:diet_guard/models/body_document.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/wake_alarm_weights.dart';
 import 'package:flutter_test/flutter_test.dart';

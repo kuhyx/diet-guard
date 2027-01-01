@@ -7,10 +7,10 @@
 library;
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/models/meal_schedule.dart';
-import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
+import 'package:diet_guard/models/slot.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/ui/spoken.dart';

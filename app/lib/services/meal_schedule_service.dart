@@ -9,10 +9,10 @@ library;
 
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/meal_schedule.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
+import 'package:diet_guard/services/document_store.dart';
+import 'package:diet_guard/services/meal_schedule_history.dart';
 import 'package:diet_guard_app/services/document_store_factory.dart';
-import 'package:diet_guard_app/services/meal_schedule_history.dart';
 import 'package:flutter/foundation.dart';
 
 /// Singleton owning the meal-schedule history document.

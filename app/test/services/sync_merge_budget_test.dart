@@ -6,8 +6,8 @@
 // `test_sync_merge.py`'s equivalent Python-side proof.
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/services/budget_schedule.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/services/budget_schedule.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/sync_merge.dart';
 import 'package:flutter_test/flutter_test.dart';

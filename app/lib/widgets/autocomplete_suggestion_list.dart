@@ -1,7 +1,7 @@
 /// Renders ranked food-bank autocomplete suggestions.
 library;
 
-import 'package:diet_guard_app/models/food_suggestion.dart';
+import 'package:diet_guard/models/food_suggestion.dart';
 import 'package:diet_guard_app/ui/macro_kind.dart';
 import 'package:material_ui/material_ui.dart';
 

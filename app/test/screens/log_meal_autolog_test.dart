@@ -2,7 +2,7 @@
 /// delivered dishes without a tap (kuhy's override of 2026-11-17).
 library;
 
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
 import 'package:diet_guard_app/screens/log_meal_due_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/kuchnia_autolog.dart';

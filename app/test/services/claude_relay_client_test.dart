@@ -3,7 +3,7 @@ library;
 
 import 'dart:async';
 
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard_app/services/claude_relay_client.dart';
 import 'package:diet_guard_app/services/claude_relay_fake.dart';
 import 'package:flutter_test/flutter_test.dart';

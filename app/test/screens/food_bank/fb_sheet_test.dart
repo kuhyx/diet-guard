@@ -1,10 +1,10 @@
-import 'package:diet_guard_app/models/food_bank_record.dart';
-import 'package:diet_guard_app/models/food_entry.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_entry.dart';
 import 'package:diet_guard_app/screens/food_bank_screen.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/widgets/food_bank/fb_filter_sheet.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../label_finders.dart';
 import 'fb_test_support.dart';

@@ -9,8 +9,8 @@ library;
 
 import 'dart:io';
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/meal_component.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/meal_component.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Directory get _appDir {

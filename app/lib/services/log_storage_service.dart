@@ -3,16 +3,16 @@ library;
 
 import 'dart:convert';
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/models/meal_component.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
-import 'package:diet_guard_app/models/slot.dart';
-import 'package:diet_guard_app/services/document_store.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/models/meal_component.dart';
+import 'package:diet_guard/models/nutrition.dart';
+import 'package:diet_guard/models/slot.dart';
+import 'package:diet_guard/services/document_store.dart';
+import 'package:diet_guard/services/slot_waiver.dart';
 import 'package:diet_guard_app/services/document_store_factory.dart';
 import 'package:diet_guard_app/services/log_entry_lookup.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
-import 'package:diet_guard_app/services/slot_waiver.dart';
 import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 

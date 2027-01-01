@@ -1,10 +1,10 @@
-import 'package:diet_guard_app/models/body_document.dart';
-import 'package:diet_guard_app/services/body_energy.dart';
+import 'package:diet_guard/models/body_document.dart';
+import 'package:diet_guard/services/body_energy.dart';
 import 'package:diet_guard_app/services/body_prefs.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/ui/cues.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../label_finders.dart';
 import 'body_screen_support.dart';

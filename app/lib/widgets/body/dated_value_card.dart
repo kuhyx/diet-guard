@@ -3,7 +3,7 @@
 library;
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/local_time.dart';
+import 'package:diet_guard/models/local_time.dart';
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
 import 'package:diet_guard_app/widgets/body/weight_chart.dart';

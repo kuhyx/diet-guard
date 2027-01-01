@@ -1,10 +1,10 @@
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/meal_schedule.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
 import 'package:diet_guard_app/widgets/meal_schedule_editor.dart';
 import 'package:diet_guard_app/widgets/meal_time_dropdown.dart';
 import 'package:diet_guard_app/widgets/pickers/time_dialog.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../label_finders.dart';
 import '../pickers/picker_test_support.dart';

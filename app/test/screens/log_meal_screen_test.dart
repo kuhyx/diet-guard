@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/meal_schedule.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
 import 'package:diet_guard_app/screens/log_meal_nav_mixin.dart';
 import 'package:diet_guard_app/screens/log_meal_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
@@ -10,8 +10,8 @@ import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:diet_guard_app/widgets/today_progress_card.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../label_finders.dart';
 import '../tracked_store.dart';

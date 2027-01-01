@@ -8,9 +8,9 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
+import 'package:diet_guard/services/kuchnia_parse.dart';
 import 'package:diet_guard_app/services/kuchnia_autolog.dart';
-import 'package:diet_guard_app/services/kuchnia_parse.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> _fixture() {

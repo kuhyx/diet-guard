@@ -1,4 +1,4 @@
-import 'package:diet_guard_app/models/food_bank_record.dart';
+import 'package:diet_guard/models/food_bank_record.dart';
 import 'package:diet_guard_app/widgets/food_bank/fb_filter.dart';
 import 'package:flutter_test/flutter_test.dart';
 

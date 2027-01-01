@@ -9,7 +9,7 @@ Every input is an argument, so it stays clock-free and file-free like
 :mod:`diet_guard._slots`; :func:`diet_guard._state_today.logged_slots_today`
 supplies the real history and log.
 
-KEEP IN SYNC WITH ``app/lib/services/slot_waiver.dart``.
+KEEP IN SYNC WITH ``packages/diet_guard/lib/services/slot_waiver.dart``.
 """
 
 from __future__ import annotations

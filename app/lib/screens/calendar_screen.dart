@@ -11,8 +11,8 @@ import 'dart:async';
 
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart' show WaitWatch;
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/day_status.dart';
-import 'package:diet_guard_app/models/period_average.dart';
+import 'package:diet_guard/models/day_status.dart';
+import 'package:diet_guard/models/period_average.dart';
 import 'package:diet_guard_app/screens/history_screen.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/average_service.dart';

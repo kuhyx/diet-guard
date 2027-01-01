@@ -6,7 +6,7 @@
 #   2. Reinstall it into system Python's user site: diet-guard-gate.service
 #      runs /usr/bin/python, not a venv (CLAUDE.md, the 2026-06-19 outage).
 #   3. Rebuild and reinstall the desktop app package (app/install_arch.sh),
-#      when app/ changed since the last install or the package is another
+#      when app/ or packages/ changed since the last install or the package is another
 #      version.
 #   4. Restart the long-running Claude worker so it loads the new code (the
 #      gate is a oneshot timer and picks it up on its next tick).
@@ -40,8 +40,8 @@ env "${utils_here[@]}" "$PY" -m pip install --user --break-system-packages -q -e
 want="$(sed -n 's/^version:[[:space:]]*\([^+]*\).*/\1/p' "$REPO/app/pubspec.yaml")"
 desktop_version() { pacman -Q diet-guard-app 2>/dev/null | awk '{print $2}'; }
 # Not committed: a build of edited files must not count as the commit's build.
-app_tree="$(git -C "$REPO" rev-parse HEAD:app)"
-[[ -z "$(git -C "$REPO" status --porcelain -- app)" ]] || app_tree=edited
+app_tree="$(git -C "$REPO" rev-parse HEAD:app HEAD:packages | sha1sum | cut -d' ' -f1)"
+[[ -z "$(git -C "$REPO" status --porcelain -- app packages)" ]] || app_tree=edited
 if [[ "$app_tree" != edited && "$(cat "$APP_MARKER" 2>/dev/null)" == "$app_tree" \
     && "$(desktop_version)" == "$want-1" ]]; then
     echo "deploy: desktop app unchanged since its last install (tree ${app_tree:0:10}); build skipped"

@@ -2,7 +2,7 @@
 library;
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/models/day_status.dart';
+import 'package:diet_guard/models/day_status.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Monthly calendar widget that colors each day by its [DayStatus].

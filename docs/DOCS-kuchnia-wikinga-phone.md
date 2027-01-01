@@ -60,11 +60,15 @@ values into one comma-joined string, so the parser splits on both `,` and `;`.
 
 ### What the parity gate covers, and what it does not
 
-`tests/fixtures/kuchnia_day.json` is one payload with one expected result, read
-by **both** `diet_guard/tests/test_kuchnia_parity.py` and
-`app/test/kuchnia_parity_test.dart`. It pins the dish list, the dropped dishes,
-the slot assignment, the bank keys and the encoded records. A second fixture,
-`kuchnia_credential.json`, does the same for the credential adapter.
+The PC and the phone read one test file: `tests/fixtures/kuchnia_day.json`.
+
+- `diet_guard/tests/test_kuchnia_parity.py` tests the PC.
+- `packages/diet_guard/test/kuchnia_parity_test.dart` tests the phone.
+
+The file holds a day of food and what both sides must find.
+It holds the list of meals, and the meals we drop.
+It holds the time of each meal, and what we save.
+`kuchnia_credential.json` does the same for the sign in.
 
 Three traps it exists for, each of which passed review once:
 

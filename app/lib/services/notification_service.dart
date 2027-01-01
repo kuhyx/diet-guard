@@ -4,8 +4,8 @@
 /// rather than fired once.
 library;
 
-import 'package:diet_guard_app/models/meal_schedule.dart';
-import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
+import 'package:diet_guard/models/slot.dart';
 import 'package:diet_guard_app/services/notification_backend.dart';
 import 'package:diet_guard_app/services/notification_backend_factory.dart';
 import 'package:flutter/foundation.dart';

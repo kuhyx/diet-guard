@@ -1,4 +1,4 @@
-import 'package:diet_guard_app/services/body_trend.dart';
+import 'package:diet_guard/services/body_trend.dart';
 import 'package:diet_guard_app/widgets/body/weight_chart.dart';
 import 'package:diet_guard_app/widgets/body/weight_chart_projection.dart';
 import 'package:fl_chart/fl_chart.dart';

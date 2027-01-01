@@ -3,7 +3,7 @@
 /// means "back to the default".
 library;
 
-import 'package:diet_guard_app/services/body_energy.dart' show formatG;
+import 'package:diet_guard/services/body_energy.dart' show formatG;
 import 'package:diet_guard_app/ui/cues.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';

@@ -4,7 +4,7 @@
 The fixture (``tests/fixtures/meal_schedule_vectors/``, one ``<section>.json``
 per top-level section) is read by *both*
 ``diet_guard/tests/test_meal_schedule_vectors.py`` and
-``app/test/models/meal_schedule_vectors_test.dart``: one shared input, one
+``packages/diet_guard/test/models/meal_schedule_vectors_test.dart``: one shared input, one
 shared expected result, so the PC and the phone derive the same slot minutes,
 attribute a meal to the same slot and read the same wire fields.  A slot one
 device offers while the other does not is a checkpoint that can never be

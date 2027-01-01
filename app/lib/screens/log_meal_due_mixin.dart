@@ -11,8 +11,8 @@ library;
 
 import 'dart:async';
 
-import 'package:diet_guard_app/models/slot.dart';
-import 'package:diet_guard_app/models/slot_early.dart';
+import 'package:diet_guard/models/slot.dart';
+import 'package:diet_guard/models/slot_early.dart';
 import 'package:diet_guard_app/screens/log_meal_sync_mixin.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:flutter/services.dart';

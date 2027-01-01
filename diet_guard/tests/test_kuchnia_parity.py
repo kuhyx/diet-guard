@@ -1,6 +1,6 @@
 """The Python half of the cross-language catering parity gate.
 
-``app/test/kuchnia_parity_test.dart`` asserts the *same* expectations against
+``packages/diet_guard/test/kuchnia_parity_test.dart`` asserts the *same* expectations against
 the *same* ``tests/fixtures/kuchnia_day.json``.  Two independently written
 suites from the same prose is not a gate -- one shared input with one shared
 expected result is, because a divergence has to show up as a failure on one

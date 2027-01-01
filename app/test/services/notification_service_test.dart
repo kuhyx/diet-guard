@@ -1,4 +1,4 @@
-import 'package:diet_guard_app/models/meal_schedule.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
 import 'package:diet_guard_app/services/notification_backend.dart';
 import 'package:diet_guard_app/services/notification_backend_io.dart';
 import 'package:diet_guard_app/services/notification_service.dart';

@@ -1,18 +1,18 @@
 import 'dart:io';
 
 import 'package:crdt_sync/crdt_sync.dart';
-import 'package:diet_guard_app/models/meal_schedule.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
 import 'package:diet_guard_app/screens/settings_screen.dart';
-import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/app_settings_service.dart';
 import 'package:diet_guard_app/services/budget_history_service.dart';
+import 'package:diet_guard_app/services/document_store_io.dart';
 import 'package:diet_guard_app/services/firebase_backend.dart';
 import 'package:diet_guard_app/services/foodbank_service.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kuhy_credit/kuhy_credit.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sync_settings_ui/sync_settings_ui.dart' show SyncSettingsScreen;

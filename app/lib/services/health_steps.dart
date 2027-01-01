@@ -18,9 +18,9 @@ library;
 
 import 'dart:developer';
 
-import 'package:diet_guard_app/models/body_document.dart';
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/services/activity_kcal.dart';
+import 'package:diet_guard/models/body_document.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/services/activity_kcal.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/services/health_steps_source.dart';
 

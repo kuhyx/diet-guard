@@ -16,7 +16,7 @@ import 'dart:developer';
 import 'package:crdt_sync/crdt_sync.dart';
 import 'package:crdt_sync_flutter/crdt_sync_flutter.dart'
     show keystoreCredentialStore, mirrorLoginEntry, syncLoginMirror;
-import 'package:diet_guard_app/site_app.dart';
+import 'package:diet_guard/site_app.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// The shared `kuhy-syncs` project.

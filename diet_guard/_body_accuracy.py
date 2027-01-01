@@ -16,7 +16,7 @@ known (``_body_trend.daily_trend``):
   Mifflin(mean trend)) x 1.2, offered with >= :data:`MIN_CALIBRATION_DAYS`
   food-logged days that also have a weigh-in.
 
-Mirrored in ``app/lib/services/body_accuracy.dart``; gated by
+Mirrored in ``packages/diet_guard/lib/services/body_accuracy.dart``; gated by
 ``tests/fixtures/body_trend.json``.
 """
 

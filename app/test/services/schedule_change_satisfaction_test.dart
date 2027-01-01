@@ -2,9 +2,9 @@
 // schedule must never un-log a meal already eaten, on this device or in the
 // reminders it posts.
 
-import 'package:diet_guard_app/models/meal_schedule.dart';
-import 'package:diet_guard_app/models/nutrition.dart';
-import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard/models/meal_schedule.dart';
+import 'package:diet_guard/models/nutrition.dart';
+import 'package:diet_guard/models/slot.dart';
 import 'package:diet_guard_app/services/due_slot_check.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';

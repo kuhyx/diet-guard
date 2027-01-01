@@ -11,12 +11,12 @@
 /// with an injected clock and fetch.
 library;
 
-import 'package:diet_guard_app/models/local_time.dart';
-import 'package:diet_guard_app/models/slot.dart';
+import 'package:diet_guard/models/local_time.dart';
+import 'package:diet_guard/models/slot.dart';
+import 'package:diet_guard/services/kuchnia_spread.dart';
 import 'package:diet_guard_app/services/kuchnia_fill.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';
 import 'package:diet_guard_app/services/kuchnia_queue.dart';
-import 'package:diet_guard_app/services/kuchnia_spread.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/meal_schedule_service.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;

@@ -4,7 +4,7 @@
 /// cannot drift apart; [WeightCard] and [BodyFatCard] only configure it.
 library;
 
-import 'package:diet_guard_app/models/body_document.dart';
+import 'package:diet_guard/models/body_document.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/widgets/body/dated_value_card.dart';
 import 'package:material_ui/material_ui.dart';

@@ -16,7 +16,7 @@ older build reads only that field.  So the wire rule is additive:
 ``int`` but Dart's does not, and a value one device accepts while the other
 ignores is the cross-device split brain the shared fixture exists to catch.
 
-KEEP IN SYNC WITH ``app/lib/models/slot.dart`` (``slotFields``,
+KEEP IN SYNC WITH ``packages/diet_guard/lib/models/slot.dart`` (``slotFields``,
 ``entrySlotMinute``); ``tests/fixtures/meal_schedule_vectors/`` gates both.
 """
 

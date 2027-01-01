@@ -1,15 +1,15 @@
 /// Catering auto-log: due slots log their dish without a tap, exactly once.
 library;
 
-import 'package:diet_guard_app/models/food_entry.dart';
-import 'package:diet_guard_app/models/kuchnia_dish.dart';
+import 'package:crdt_sync/crdt_sync.dart';
+import 'package:diet_guard/models/food_entry.dart';
+import 'package:diet_guard/models/kuchnia_dish.dart';
 import 'package:diet_guard_app/services/kuchnia_autolog.dart';
 import 'package:diet_guard_app/services/kuchnia_fill.dart';
 import 'package:diet_guard_app/services/kuchnia_import.dart';
 import 'package:diet_guard_app/services/log_entry_lookup.dart';
 import 'package:diet_guard_app/services/log_storage_service.dart';
 import 'package:diet_guard_app/services/sync_merge.dart';
-import 'package:crdt_sync/crdt_sync.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../kuchnia_fill_support.dart';

@@ -7,8 +7,8 @@ library;
 import 'dart:async';
 
 import 'package:design_system/design_system.dart';
-import 'package:diet_guard_app/services/body_calc.dart';
-import 'package:diet_guard_app/services/body_energy.dart' show formatG;
+import 'package:diet_guard/services/body_calc.dart';
+import 'package:diet_guard/services/body_energy.dart' show formatG;
 import 'package:diet_guard_app/services/body_prefs.dart';
 import 'package:diet_guard_app/services/body_service.dart';
 import 'package:diet_guard_app/widgets/body/body_section.dart';
