@@ -117,11 +117,11 @@ packages:
     dependency: transitive
     description:
       path: earned_time_dart
-      ref: "earned_time_dart-v0.1.0"
-      resolved-ref: a5d82629924fc26ccec100c69e1c7148678bd417
+      ref: "earned_time_dart-v0.1.1"
+      resolved-ref: ab66df1c86f67600184fbe5f419181c4ace90892
       url: "https://github.com/kuhyx/utils.git"
     source: git
-    version: "0.1.0"
+    version: "0.1.1"
   ffi:
     dependency: transitive
     description:
@@ -167,11 +167,11 @@ packages:
     dependency: "direct main"
     description:
       path: gatelock_dart
-      ref: "gatelock_dart-v0.1.0"
-      resolved-ref: a5d82629924fc26ccec100c69e1c7148678bd417
+      ref: "gatelock_dart-v0.1.1"
+      resolved-ref: adfc38dfa44eafa2c7f23fe9a9a021e5d6d128b8
       url: "https://github.com/kuhyx/utils.git"
     source: git
-    version: "0.1.0"
+    version: "0.1.1"
   glob:
     dependency: transitive
     description:
@@ -311,6 +311,15 @@ packages:
       url: "https://github.com/kuhyx/utils.git"
     source: git
     version: "0.1.0"
+  rtdb_relay_dart:
+    dependency: "direct main"
+    description:
+      path: rtdb_relay_dart
+      ref: "rtdb_relay_dart-v0.2.0"
+      resolved-ref: "54651e371b3e5a9111eb760629b824426ae8cc3d"
+      url: "https://github.com/kuhyx/utils.git"
+    source: git
+    version: "0.2.0"
   shelf:
     dependency: transitive
     description:

@@ -1,0 +1,56 @@
+/// Starts the program that locks the screen, and waits for it.
+library;
+
+import 'dart:io';
+
+import 'package:gatelock/gatelock.dart';
+
+/// The exit code of the lock program when it showed no lock.
+const int kNothingShown = 3;
+
+/// The lock is a program of its own, as it needs Flutter and the checks before
+/// it do not.
+class LockWindow {
+  /// Starts [program].
+  const new(
+    this.program, {
+    required this.emit,
+    this.waitForScreen = _waitForScreen,
+  });
+
+  /// The lock program.
+  final String program;
+
+  /// Prints one line.
+  final void Function(String) emit;
+
+  /// Waits for the X server; false when it did not come.
+  final Future<bool> Function() waitForScreen;
+
+  static Future<bool> _waitForScreen() =>
+      waitForXServer(limit: const Duration(minutes: 1));
+
+  /// Shows the lock until it is satisfied. False when none was shown; why is
+  /// printed by then.
+  Future<bool> show({required bool isDemo}) async {
+    if (!await waitForScreen()) {
+      emit('display not ready yet; will retry on the next timer tick.');
+      return false;
+    }
+    final lock = await Process.start(program, [
+      if (isDemo) '--demo',
+    ], mode: ProcessStartMode.inheritStdio);
+    // Who stops this program stops the lock: it must not stay there alone.
+    final signals = [
+      for (final signal in [ProcessSignal.sigterm, ProcessSignal.sigint])
+        signal.watch().listen(lock.kill),
+    ];
+    final code = await lock.exitCode;
+    for (final signal in signals) {
+      await signal.cancel();
+    }
+    if (code == 0) return true;
+    if (code == kNothingShown) return false;
+    throw ProcessException(program, const [], 'the lock broke', code);
+  }
+}
