@@ -6,9 +6,9 @@ library;
 
 import 'package:diet_guard/models/local_time.dart';
 import 'package:diet_guard/models/nutrition.dart';
-import 'package:diet_guard/models/slot.dart';
 import 'package:diet_guard_pc/src/diet_home.dart';
 import 'package:diet_guard_pc/src/json_file.dart';
+import 'package:diet_guard_pc/src/log_edits.dart';
 import 'package:diet_guard_pc/src/python_math.dart';
 import 'package:python_compat/python_compat.dart';
 import 'package:uuid/uuid.dart';
@@ -74,17 +74,11 @@ class FoodLog {
     if (when != null && when.isBefore(home.now())) {
       throw ArgumentError('cannot log a meal in the past');
     }
-    return store(const Uuid().v4(), when ?? home.now(), {
-      'desc': description,
-      'grams': nutrition.grams,
-      'kcal': nutrition.kcal,
-      'protein_g': nutrition.proteinG,
-      'carbs_g': nutrition.carbsG,
-      'fat_g': nutrition.fatG,
-      'source': nutrition.source,
-      if (slot != null) ...slotFields(slot),
-      'components': ?components,
-    });
+    return store(
+      const Uuid().v4(),
+      when ?? home.now(),
+      mealFields(description, nutrition, slot: slot, components: components),
+    );
   }
 
   /// Signs the row and appends it to its day.

@@ -147,7 +147,7 @@ packages:
     source: hosted
     version: "1.1.1"
   freedays:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: freedays_dart
       ref: "freedays_dart-v0.1.0"
@@ -180,8 +180,17 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  holds:
+    dependency: "direct main"
+    description:
+      path: holds_dart
+      ref: "holds_dart-v0.1.0"
+      resolved-ref: a5d82629924fc26ccec100c69e1c7148678bd417
+      url: "https://github.com/kuhyx/utils.git"
+    source: git
+    version: "0.1.0"
   http:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: http
       sha256: "79f17b885a65319586e991fd2a5adaf1cb5d42e2a5c284ed9eb214fb7fa0346c"
@@ -327,7 +336,7 @@ packages:
     source: hosted
     version: "3.0.0"
   sickdays:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: sickdays_dart
       ref: "sickdays_dart-v0.1.0"

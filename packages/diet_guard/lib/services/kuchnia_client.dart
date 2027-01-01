@@ -85,6 +85,7 @@ class KuchniaSession {
   KuchniaSession({
     required this.username,
     required this.password,
+    this.passwordPlace = 'Settings',
     http.Client? client,
     DateTime? startedAt,
   }) : _client = client ?? http.Client(),
@@ -95,6 +96,9 @@ class KuchniaSession {
 
   /// The panel password.
   final String password;
+
+  /// Where a wrong password is put right, for the error text.
+  final String passwordPlace;
 
   final http.Client _client;
   final DateTime _deadline;
@@ -137,7 +141,7 @@ class KuchniaSession {
       // is Settings. A 403 that survives the handshake is the panel's
       // protection; any other status is the panel's problem, not the user's.
       final hint = switch (response.statusCode) {
-        401 => ' — check the password in Settings',
+        401 => ' — check the password in $passwordPlace',
         403 =>
           " — the panel's CSRF/bot protection refused it, "
               'not a password problem',
@@ -195,7 +199,7 @@ class KuchniaSession {
       );
     }
     try {
-      return jsonDecode(response.body);
+      return jsonDecode(utf8.decode(response.bodyBytes));
     } on FormatException {
       throw KuchniaError('catering panel returned a non-JSON body for $path');
     }

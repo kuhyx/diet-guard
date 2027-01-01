@@ -12,16 +12,32 @@ environment:
 dependencies:
   diet_guard:
     path: ../diet_guard
+  freedays:
+    git:
+      url: https://github.com/kuhyx/utils.git
+      path: freedays_dart
+      ref: freedays_dart-v0.1.0
   gatelock:
     git:
       url: https://github.com/kuhyx/utils.git
       path: gatelock_dart
       ref: gatelock_dart-v0.1.0
+  holds:
+    git:
+      url: https://github.com/kuhyx/utils.git
+      path: holds_dart
+      ref: holds_dart-v0.1.0
+  http: 1.7.0
   python_compat:
     git:
       url: https://github.com/kuhyx/utils.git
       path: python_compat_dart
       ref: python_compat_dart-v0.1.0
+  sickdays:
+    git:
+      url: https://github.com/kuhyx/utils.git
+      path: sickdays_dart
+      ref: sickdays_dart-v0.1.0
   uuid: 4.7.0
 
 dev_dependencies:

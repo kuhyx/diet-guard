@@ -52,6 +52,34 @@ class DietHome {
   /// When the meals are, and when that changed.
   File get mealSchedule => File('$data/.meal_schedule');
 
+  /// The foods that were logged, each with its last numbers.
+  File get foodBank => File('$data/food_bank.json');
+
+  /// The foods that kuhy or the catering import added by hand.
+  File get manualBank => File('$data/food_bank_manual.json');
+
+  /// The meal plans.
+  File get mealPlans => File('$data/meal_plans.json');
+
+  /// The mail address and the password of the catering panel, one on a line.
+  File get kuchniaCredentials => File('$config/kuchnia_credentials');
+
+  /// The same, as the phone sent it.
+  File get kuchniaSyncedCredential =>
+      File('$config/kuchnia_synced_credential.json');
+
+  /// The login that the catering panel gave.
+  File get kuchniaSession => File('$config/kuchnia_session.json');
+
+  /// The day of the last import.
+  File get kuchniaLastImport => File('$config/kuchnia_last_import');
+
+  /// The dishes of the last delivery.
+  File get kuchniaDelivery => File('$data/kuchnia_delivery.json');
+
+  /// Weight, steps, workouts and the body profile.
+  File get body => File('$data/body.json');
+
   /// The time now, in local time.
   DateTime now() => clock().toLocal();
 }
