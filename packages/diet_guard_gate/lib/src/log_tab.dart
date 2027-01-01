@@ -136,12 +136,15 @@ class _LogTabState extends State<LogTab> {
         ]),
         line(theme, [
           _macro(.kcal, 'kcal', kText),
-          _macro(.protein, Sign.protein, AppPalette.success),
-          _macro(.carbs, Sign.carbs, AppPalette.warning),
-          _macro(.fat, Sign.fat, AppPalette.danger),
+          _macro(.protein, Sign.protein, context.statusColors.success),
+          _macro(.carbs, Sign.carbs, context.statusColors.warning),
+          _macro(.fat, Sign.fat, Theme.of(context).colorScheme.error),
         ]),
         _said(form.projection, theme.label(kText, bold: true)),
-        _said(form.preview, theme.body(AppPalette.accent, bold: true)),
+        _said(
+          form.preview,
+          theme.body(Theme.of(context).colorScheme.primary, bold: true),
+        ),
         line(theme, [
           button(Sign.ok, form.submit, isMain: true),
           button(form.claudeLabel, () => unawaited(form.claude())),
@@ -151,14 +154,19 @@ class _LogTabState extends State<LogTab> {
         ]),
         _said(
           form.status,
-          theme.label(form.isError ? AppPalette.danger : kText),
+          theme.label(
+            form.isError ? Theme.of(context).colorScheme.error : kText,
+          ),
         ),
         if (form.isAskingNothing)
           line(theme, [
             for (final source in [kSkippedSource, kUnsureSource])
               button(sourceSign(source), () => form.pickNothing(source)),
           ]),
-        _said(form.headline, theme.title(AppPalette.accent, bold: true)),
+        _said(
+          form.headline,
+          theme.title(Theme.of(context).colorScheme.primary, bold: true),
+        ),
         Text(
           form.dashboard,
           style: theme.caption(kMuted).copyWith(fontFamily: 'DejaVu Sans Mono'),

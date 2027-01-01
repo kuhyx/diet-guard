@@ -33,7 +33,7 @@ class SyncHealthWarning extends StatelessWidget {
         child: AppCard(
           padding: EdgeInsets.zero,
           child: ListTile(
-            leading: Icon(Icons.cloud_off, color: AppPillTone.warning.color),
+            leading: Icon(Icons.cloud_off, color: context.statusColors.warning),
             title: Text(status?.agoShort ?? ''),
           ),
         ),

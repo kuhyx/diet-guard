@@ -6,6 +6,7 @@ import 'package:diet_guard_gate/src/bits.dart';
 import 'package:diet_guard_pc/gate_window.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gatelock_window/gatelock_window.dart';
+import 'package:material_ui/material_ui.dart' show ColorScheme;
 
 const double _dash = 6;
 const double _gap = 4;
@@ -13,7 +14,18 @@ const double _gap = 4;
 /// Paints one graph, scaled to the room that it gets.
 class GraphPainter extends CustomPainter {
   /// Paints [graph], or the sign for nothing.
-  const new(this.graph, this.theme);
+  const new(
+    this.graph,
+    this.theme, {
+    required this.scheme,
+    required this.status,
+  });
+
+  /// The colours of the app's theme.
+  final ColorScheme scheme;
+
+  /// The status colours of the app's theme.
+  final AppStatusColors status;
 
   /// The graph; null: nothing to draw.
   final WeightGraph? graph;
@@ -84,7 +96,7 @@ class GraphPainter extends CustomPainter {
     if (graph.band case (final top, final bottom)) {
       canvas.drawRect(
         Rect.fromLTRB(left, top, right, bottom),
-        Paint()..color = AppPalette.success.withValues(alpha: 0.25),
+        Paint()..color = status.success.withValues(alpha: 0.25),
       );
       _write(
         canvas,
@@ -98,7 +110,7 @@ class GraphPainter extends CustomPainter {
       canvas.drawLine(
         Offset(left, y),
         Offset(right, y),
-        _line(AppPalette.lineDark, 1),
+        _line(scheme.outlineVariant, 1),
       );
       _write(canvas, text, small, Offset(left - 6, y), const Offset(1, 0.5));
     }
@@ -123,29 +135,29 @@ class GraphPainter extends CustomPainter {
   void _paintValues(Canvas canvas, WeightGraph graph) {
     canvas.drawPath(
       _path(graph.points),
-      _line(graph.hasOutlook ? kMuted : AppPalette.accent, 1),
+      _line(graph.hasOutlook ? kMuted : scheme.primary, 1),
     );
     for (final (x, y) in graph.points) {
-      canvas.drawCircle(Offset(x, y), 3, Paint()..color = AppPalette.accent);
+      canvas.drawCircle(Offset(x, y), 3, Paint()..color = scheme.primary);
     }
   }
 
   void _paintOutlook(Canvas canvas, WeightGraph graph) {
     final box = graph.box;
-    final target = _line(AppPalette.success, 1);
-    final words = theme.label(AppPalette.success, bold: true);
+    final target = _line(status.success, 1);
+    final words = theme.label(status.success, bold: true);
     canvas.drawPath(
       _path(graph.fan, isClosed: true),
-      Paint()..color = AppPalette.accent.withValues(alpha: 0.3),
+      Paint()..color = scheme.primary.withValues(alpha: 0.3),
     );
     if (graph.targetY case final y?) {
       _dashed(canvas, _path([(box.x(0), y), (box.x(1), y)]), target);
     }
-    canvas.drawPath(_path(graph.trend), _line(AppPalette.accent, 3));
-    _dashed(canvas, _path(graph.central), _line(AppPalette.accent, 2));
+    canvas.drawPath(_path(graph.trend), _line(scheme.primary, 3));
+    _dashed(canvas, _path(graph.central), _line(scheme.primary, 2));
     if (graph.marker case (at: (final x, final y), :final label)) {
       _dashed(canvas, _path([(x, y), (x, box.y(0))]), target);
-      canvas.drawCircle(Offset(x, y), 4, Paint()..color = AppPalette.success);
+      canvas.drawCircle(Offset(x, y), 4, Paint()..color = status.success);
       _write(canvas, label, words, Offset(x - 6, y - 6), const Offset(1, 1));
     }
     if (graph.cue case final cue?) {
@@ -154,5 +166,6 @@ class GraphPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(GraphPainter old) => old.graph != graph;
+  bool shouldRepaint(GraphPainter old) =>
+      old.graph != graph || old.scheme != scheme || old.status != status;
 }

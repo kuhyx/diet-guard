@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Height of one wheel item.
-const double kWheelItemExtent = 40;
+const double kWheelItemExtent = 44;
 
 /// A wheel of the values `offset .. offset + count - 1`, optionally looping.
 ///
@@ -150,7 +150,18 @@ class _NumeralWheelState extends State<NumeralWheel> {
     return KeyEventResult.handled;
   }
 
-  Widget _item(BuildContext context, int index) {
+  // A Builder, so that each number follows a change of theme by itself.
+  Widget _item(BuildContext _, int index) =>
+      Builder(builder: (context) => _number(context, index));
+
+  /// The allowed value [step] away from the shown one, or the shown one.
+  int _stepped(int step) {
+    final next = _centred + step;
+    final inList = widget.loop || (next >= 0 && next < widget.count);
+    return inList && _ok(_valueAt(next)) ? _valueAt(next) : _valueAt(_centred);
+  }
+
+  Widget _number(BuildContext context, int index) {
     final value = _valueAt(index);
     final ok = _ok(value);
     final scheme = Theme.of(context).colorScheme;
@@ -186,6 +197,13 @@ class _NumeralWheelState extends State<NumeralWheel> {
     return Semantics(
       label: widget.semanticLabel,
       container: true,
+      // The wheel speaks its value and steps it; its numbers are pictures of
+      // that to a screen reader.
+      value: '${_valueAt(_centred)}',
+      increasedValue: '${_stepped(1)}',
+      decreasedValue: '${_stepped(-1)}',
+      onIncrease: () => _goTo(_indexOf(_stepped(1))),
+      onDecrease: () => _goTo(_indexOf(_stepped(-1))),
       child: Focus(
         autofocus: widget.autofocus,
         onKeyEvent: _key,
@@ -213,23 +231,25 @@ class _NumeralWheelState extends State<NumeralWheel> {
                 }
                 return false;
               },
-              child: ScrollConfiguration(
-                behavior: behavior,
-                child: ListWheelScrollView.useDelegate(
-                  controller: _controller,
-                  itemExtent: kWheelItemExtent,
-                  physics: const FixedExtentScrollPhysics(),
-                  diameterRatio: 1.6,
-                  onSelectedItemChanged: _centre,
-                  childDelegate: widget.loop
-                      ? LoopWheelDelegate(
-                          widget.count,
-                          (i) => _item(context, i),
-                        )
-                      : ListWheelChildBuilderDelegate(
-                          childCount: widget.count,
-                          builder: _item,
-                        ),
+              child: ExcludeSemantics(
+                child: ScrollConfiguration(
+                  behavior: behavior,
+                  child: ListWheelScrollView.useDelegate(
+                    controller: _controller,
+                    itemExtent: kWheelItemExtent,
+                    physics: const FixedExtentScrollPhysics(),
+                    diameterRatio: 1.6,
+                    onSelectedItemChanged: _centre,
+                    childDelegate: widget.loop
+                        ? LoopWheelDelegate(
+                            widget.count,
+                            (i) => _item(context, i),
+                          )
+                        : ListWheelChildBuilderDelegate(
+                            childCount: widget.count,
+                            builder: _item,
+                          ),
+                  ),
                 ),
               ),
             ),

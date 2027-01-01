@@ -45,9 +45,13 @@ class HistoryTab extends StatelessWidget {
     ]);
   }
 
-  Widget _status(EditStatus said) => Text(
+  Widget _status(BuildContext context, EditStatus said) => Text(
     said.text,
-    style: theme.label(said.isError ? AppPalette.danger : AppPalette.success),
+    style: theme.label(
+      said.isError
+          ? Theme.of(context).colorScheme.error
+          : context.statusColors.success,
+    ),
   );
 
   Widget _cell(MonthCell cell) {
@@ -84,7 +88,7 @@ class HistoryTab extends StatelessWidget {
             theme: theme,
           ),
         ]),
-        _status(_model.budgetStatus),
+        _status(context, _model.budgetStatus),
         line(theme, [
           Text(Sign.clock, style: label),
           _time(.first),
@@ -99,7 +103,7 @@ class HistoryTab extends StatelessWidget {
           ),
         ]),
         Text(_model.times, style: label),
-        _status(_model.scheduleStatus),
+        _status(context, _model.scheduleStatus),
         line(theme, [
           GateButton('◀', () => _model.turn(-1), theme: theme),
           Text(_model.monthLabel, style: theme.subtitle(kText, bold: true)),
@@ -114,7 +118,9 @@ class HistoryTab extends StatelessWidget {
                 child: Text(
                   dot,
                   textAlign: TextAlign.center,
-                  style: theme.caption(index < 5 ? kMuted : AppPalette.accent),
+                  style: theme.caption(
+                    index < 5 ? kMuted : Theme.of(context).colorScheme.primary,
+                  ),
                 ),
               ),
           ],

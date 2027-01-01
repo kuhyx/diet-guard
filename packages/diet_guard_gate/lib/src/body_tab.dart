@@ -53,7 +53,7 @@ class BodyTab extends StatelessWidget {
     ),
   );
 
-  Widget _goal() {
+  Widget _goal(BuildContext context) {
     final goal = _model.goal;
     return line(theme, [
       GateChoice(
@@ -93,12 +93,16 @@ class BodyTab extends StatelessWidget {
         theme: theme,
       ),
       _button(Sign.ok, _model.setGoal, isMain: true),
-      Text(_model.answer, style: theme.title(AppPalette.accent, bold: true)),
+      Text(
+        _model.answer,
+        style: theme.title(Theme.of(context).colorScheme.primary, bold: true),
+      ),
     ]);
   }
 
   Widget _extras() => line(theme, [
     Checkbox(
+      semanticLabel: 'Automatic pace',
       value: _model.goal.auto,
       onChanged: (isOn) => _model.setGoal(auto: isOn ?? false),
     ),
@@ -130,11 +134,16 @@ class BodyTab extends StatelessWidget {
     _button(Sign.delete, delete),
   ]);
 
-  Widget _graph() => CustomPaint(
+  Widget _graph(BuildContext context) => CustomPaint(
     size:
         Size(_graphWidth, _graphWidth * kGraphBox.height / kGraphBox.width) *
         theme.density,
-    painter: GraphPainter(_model.graph, theme),
+    painter: GraphPainter(
+      _model.graph,
+      theme,
+      scheme: Theme.of(context).colorScheme,
+      status: context.statusColors,
+    ),
   );
 
   List<Widget> _profile() => [
@@ -154,7 +163,7 @@ class BodyTab extends StatelessWidget {
     _block(.summary),
   ];
 
-  Widget _weights() => _column([
+  Widget _weights(BuildContext context) => _column([
     if (_model.isProfileFirst) ..._profile(),
     _dated(
       '${Sign.amount} kg',
@@ -176,7 +185,7 @@ class BodyTab extends StatelessWidget {
         theme: theme,
       ),
     ]),
-    _graph(),
+    _graph(context),
     Text(_model.status, style: theme.label(kMuted)),
     _block(.outlook),
     if (!_model.isProfileFirst) ..._profile(),
@@ -221,13 +230,13 @@ class BodyTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _column([
-    _goal(),
+    _goal(context),
     _extras(),
     Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: theme.md,
-      children: [_weights(), _numbers(), _week()],
+      children: [_weights(context), _numbers(), _week()],
     ),
   ]);
 }

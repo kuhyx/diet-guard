@@ -48,7 +48,11 @@ class _DateDialogState extends State<DateDialog> {
     context,
   ).pop<Object>(_sel.range ? _sel.dateRange : _sel.start);
 
-  KeyEventResult _key(FocusNode _, KeyEvent event) {
+  KeyEventResult _key(FocusNode node, KeyEvent event) {
+    // Space on a focused day belongs to that day, not to the cursor.
+    if (event.logicalKey == LogicalKeyboardKey.space && !node.hasPrimaryFocus) {
+      return KeyEventResult.ignored;
+    }
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
       return KeyEventResult.ignored;
     }

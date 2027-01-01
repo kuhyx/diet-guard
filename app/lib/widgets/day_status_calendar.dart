@@ -24,6 +24,9 @@ class DayStatusCalendar extends StatelessWidget {
     super.key,
   });
 
+  /// The side of a day: the smallest target WCAG 2.2 AAA allows.
+  static const double _cell = 44;
+
   /// Per-day status, keyed `YYYY-MM-DD`. A past-or-today date absent from
   /// this map is treated as [DayStatus.notLogged].
   final Map<String, DayStatus> statusByDate;
@@ -77,6 +80,8 @@ class DayStatusCalendar extends StatelessWidget {
     final rows = (totalCells / 7).ceil();
 
     return AppCard(
+      // No side padding: seven 44 px days need 308 of a 320 px window.
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       child: Column(
         children: [
           Row(
@@ -119,7 +124,7 @@ class DayStatusCalendar extends StatelessWidget {
             children: [
               for (var col = 0; col < 7; col++)
                 SizedBox(
-                  width: 30,
+                  width: _cell,
                   child: Center(
                     child: Icon(
                       Icons.circle,
@@ -140,7 +145,7 @@ class DayStatusCalendar extends StatelessWidget {
                 final cell = row * 7 + col;
                 final day = cell - firstWeekday + 1;
                 if (day < 1 || day > daysInMonth) {
-                  return const SizedBox(width: 30, height: 30);
+                  return const SizedBox.square(dimension: _cell);
                 }
                 final status = _statusFor(year, m, day);
                 final date = DateTime(year, m, day);
@@ -148,7 +153,7 @@ class DayStatusCalendar extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.symmetric(vertical: 2),
                   child: SizedBox.square(
-                    dimension: 30,
+                    dimension: _cell,
                     child: AppDayCell(
                       '$day',
                       tone: _tone(status),

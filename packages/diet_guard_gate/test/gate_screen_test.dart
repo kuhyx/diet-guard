@@ -3,6 +3,7 @@ library;
 
 import 'dart:async';
 
+import 'package:design_system/testing.dart';
 import 'package:diet_guard_gate/src/bits.dart';
 import 'package:diet_guard_gate/src/gate_screen.dart';
 import 'package:diet_guard_gate/src/gate_state.dart';
@@ -122,6 +123,17 @@ void main() {
         });
       }
     }
+  }
+
+  for (final isFull in [false, true]) {
+    testWidgets('every tab holds WCAG AAA, full: $isFull', (tester) async {
+      await open(tester, isFull: isFull, isDemo: true);
+      for (var tab = 0; tab < Sign.tabs.length; tab++) {
+        state.tab = tab;
+        await tester.pumpAndSettle();
+        await expectWcagAaa(tester);
+      }
+    });
   }
 
   testWidgets('typing a meal and Enter logs it, once per slot', (tester) async {

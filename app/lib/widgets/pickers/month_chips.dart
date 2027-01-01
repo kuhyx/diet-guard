@@ -31,7 +31,8 @@ class MonthChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = MaterialLocalizations.of(context);
-    return numeralRows(6, aspectRatio: 1.6, [
+    // 44 px to tap, inside the cell's 2 px gap on each side.
+    return numeralRows(6, height: 48, [
       for (var m = 1; m <= 12; m++)
         NumeralCell(
           key: ValueKey('month-$m'),

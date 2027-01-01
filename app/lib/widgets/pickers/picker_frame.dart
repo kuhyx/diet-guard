@@ -36,8 +36,15 @@ class PickerFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    insetPadding: const EdgeInsets.all(AppSpacing.md),
-    contentPadding: const EdgeInsets.all(AppSpacing.md),
+    // Narrow sides: seven days and the year wheel need the width for 44 px.
+    insetPadding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.xs,
+      vertical: AppSpacing.md,
+    ),
+    contentPadding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.xs,
+      vertical: AppSpacing.md,
+    ),
     // A fixed width, so the dialog never asks a wheel or pager for its own.
     content: SizedBox(
       width: AppWidth.picker,

@@ -1,7 +1,6 @@
 /// The lock on one monitor: the three tabs, and what stands in the corners.
 library;
 
-import 'package:design_system/design_system.dart';
 import 'package:diet_guard_gate/src/bits.dart';
 import 'package:diet_guard_gate/src/body_tab.dart';
 import 'package:diet_guard_gate/src/gate_state.dart';
@@ -78,7 +77,10 @@ class GateScreen extends StatelessWidget {
                 top: 0,
                 child: Text(
                   Sign.warn,
-                  style: theme.title(AppPalette.danger, bold: true),
+                  style: theme.title(
+                    Theme.of(context).colorScheme.error,
+                    bold: true,
+                  ),
                 ),
               ),
             if (state.form.isDemo)

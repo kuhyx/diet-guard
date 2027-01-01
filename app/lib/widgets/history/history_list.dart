@@ -103,30 +103,36 @@ class DayHeaderTile extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 2),
-          Row(
+          // Wraps: the four totals are wider than a 320 px window.
+          Wrap(
+            spacing: 8,
+            runSpacing: 2,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Icon(
-                MacroKind.kcal.icon,
-                size: 14,
-                color: kcalColor,
-                semanticLabel: 'kcal',
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    MacroKind.kcal.icon,
+                    size: 14,
+                    color: kcalColor,
+                    semanticLabel: 'kcal',
+                  ),
+                  const SizedBox(width: 3),
+                  Text(
+                    '${header.totalKcal.round()} / $goal',
+                    style: textTheme.bodySmall?.copyWith(color: kcalColor),
+                  ),
+                ],
               ),
-              const SizedBox(width: 3),
-              Text(
-                '${header.totalKcal.round()} / $goal',
-                style: textTheme.bodySmall?.copyWith(color: kcalColor),
-              ),
-              const SizedBox(width: 12),
               MacroFigure(
                 kind: MacroKind.protein,
                 value: '${header.totalProtein.round()}g',
               ),
-              const SizedBox(width: 8),
               MacroFigure(
                 kind: MacroKind.carbs,
                 value: '${header.totalCarbs.round()}g',
               ),
-              const SizedBox(width: 8),
               MacroFigure(
                 kind: MacroKind.fat,
                 value: '${header.totalFat.round()}g',

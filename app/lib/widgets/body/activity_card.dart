@@ -88,7 +88,9 @@ class ActivityCard extends StatelessWidget {
         if (lastDay != null && stepKcal != null)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-            child: Row(
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacing.xs,
               children: [
                 Icon(
                   Icons.directions_walk,
@@ -96,9 +98,7 @@ class ActivityCard extends StatelessWidget {
                   color: muted,
                   semanticLabel: 'Steps outside workouts',
                 ),
-                const SizedBox(width: AppSpacing.xs),
                 Text('${steps[lastDay]}  $lastDay'),
-                const Spacer(),
                 Icon(Icons.add, size: 16, color: muted),
                 MacroFigure(
                   kind: MacroKind.kcal,
@@ -202,41 +202,48 @@ class _SessionTile extends StatelessWidget {
               ],
             ],
           ),
-          Row(
+          // Wraps whole figures, so that none is cut off in a narrow window.
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
             children: [
-              Icon(
-                Icons.timer_outlined,
-                size: 16,
-                color: muted,
-                semanticLabel: 'minutes',
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.timer_outlined,
+                    size: 16,
+                    color: muted,
+                    semanticLabel: 'minutes',
+                  ),
+                  Text(' ${whole(session.minutes)}'),
+                ],
               ),
-              Text(' ${whole(session.minutes)}'),
-              if (km != null) ...[
-                const SizedBox(width: AppSpacing.md),
-                Icon(Icons.route, size: 16, color: muted, semanticLabel: 'km'),
-                Text(' ${oneDecimal(km)}'),
-              ],
-              const SizedBox(width: AppSpacing.md),
+              if (km != null)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.route,
+                      size: 16,
+                      color: muted,
+                      semanticLabel: 'km',
+                    ),
+                    Text(' ${oneDecimal(km)}'),
+                  ],
+                ),
               Icon(
                 MacroKind.kcal.icon,
                 size: 16,
                 color: MacroKind.kcal.color,
                 semanticLabel: 'kcal',
               ),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: Wrap(
-                  spacing: AppSpacing.sm,
-                  children: [
-                    for (final name in activityFormulas)
-                      FormulaFigure(
-                        name,
-                        whole(result.kcal[name]!),
-                        fallback: result.fallback.contains(name),
-                      ),
-                  ],
+              for (final name in activityFormulas)
+                FormulaFigure(
+                  name,
+                  whole(result.kcal[name]!),
+                  fallback: result.fallback.contains(name),
                 ),
-              ),
             ],
           ),
         ],

@@ -44,12 +44,14 @@ class GoalMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: spoken,
-      child: OutlinedButton(
-        onPressed: onTap,
-        child: ExcludeSemantics(child: child),
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        label: spoken,
+        child: OutlinedButton(
+          onPressed: onTap,
+          child: ExcludeSemantics(child: child),
+        ),
       ),
     );
   }

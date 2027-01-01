@@ -59,33 +59,28 @@ class NumeralCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      label: semanticLabel,
-      button: true,
-      selected: selected,
-      enabled: enabled,
-      // excludeSemantics drops the cell's own tap action, so the node offers
-      // it here or a screen reader cannot pick a day.
-      onTap: enabled ? onTap : null,
-      excludeSemantics: true,
-      child: ColoredBox(
-        // Translucent, not primaryContainer: in this theme that equals
-        // primary, which hid the filled range ends inside the band.
-        color: band
-            ? scheme.primary.withValues(alpha: kBandAlpha)
-            : Colors.transparent,
-        child: Padding(
-          padding: const EdgeInsets.all(2),
-          child: Opacity(
-            opacity: enabled ? 1 : kDisabledAlpha,
-            // The grid has its own keyboard cursor, drawn below.
-            child: ExcludeFocus(
+    // AppDayCell is the one node: it names the cell and takes the keyboard.
+    return MergeSemantics(
+      child: Semantics(
+        selected: selected,
+        enabled: enabled,
+        child: ColoredBox(
+          // Translucent, not primaryContainer: in this theme that equals
+          // primary, which hid the filled range ends inside the band.
+          color: band
+              ? scheme.primary.withValues(alpha: kBandAlpha)
+              : Colors.transparent,
+          child: Padding(
+            padding: const EdgeInsets.all(2),
+            child: Opacity(
+              opacity: enabled ? 1 : kDisabledAlpha,
               child: AppDayCell(
                 label,
+                label: semanticLabel,
                 onTap: enabled ? onTap : null,
                 selected: selected,
                 today: ring || focused,
-                // The cursor has a wash too, so it reads apart from today.
+                // The grid's cursor has a wash, so it reads apart from today.
                 color: focused ? scheme.primary : null,
                 muted: dot,
                 below: dot
@@ -102,25 +97,27 @@ class NumeralCell extends StatelessWidget {
   }
 }
 
-/// Lays [cells] out in rows of [columns] equal-width cells, each
-/// [aspectRatio] wide per unit of height; a short last row is padded.
-Widget numeralRows(int columns, List<Widget> cells, {double aspectRatio = 1}) =>
-    Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var r = 0; r < cells.length; r += columns)
-          Row(
-            children: [
-              for (var c = r; c < r + columns; c++)
-                Expanded(
-                  child: AspectRatio(
-                    aspectRatio: aspectRatio,
-                    child: c < cells.length
-                        ? cells[c]
-                        : const SizedBox.shrink(),
-                  ),
-                ),
-            ],
-          ),
-      ],
-    );
+/// Lays [cells] out in rows of [columns] equal-width square cells;
+/// a short last row is padded.
+/// A [height] replaces the ratio, for rows that must stay tappable.
+Widget numeralRows(int columns, List<Widget> cells, {double? height}) => Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    for (var r = 0; r < cells.length; r += columns)
+      Row(
+        children: [
+          for (var c = r; c < r + columns; c++)
+            Expanded(
+              child: _sized(
+                height,
+                c < cells.length ? cells[c] : const SizedBox.shrink(),
+              ),
+            ),
+        ],
+      ),
+  ],
+);
+
+Widget _sized(double? height, Widget cell) => height == null
+    ? AspectRatio(aspectRatio: 1, child: cell)
+    : SizedBox(height: height, child: cell);

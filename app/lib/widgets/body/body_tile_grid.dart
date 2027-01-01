@@ -90,12 +90,12 @@ class _Tile extends StatelessWidget {
     final theme = Theme.of(context);
     final value = spec.value;
     final valueIcon = spec.valueIcon;
-    return Semantics(
-      button: true,
-      label: spec.semanticLabel,
-      child: AppCard(
-        onTap: () => _open(context),
-        padding: const EdgeInsets.all(AppSpacing.sm),
+    // The name is inside the card, so that it names the card's own button.
+    return AppCard(
+      onTap: () => _open(context),
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Semantics(
+        label: spec.semanticLabel,
         child: Row(
           children: [
             ExcludeSemantics(

@@ -165,7 +165,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return AppPage(
       name: 'Calendar',
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        // Narrow sides leave the calendar room for its 44 px days.
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 16),
         child: Column(
           children: [
             _BudgetRow(

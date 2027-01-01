@@ -116,6 +116,8 @@ class SpokenLabel extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) =>
-      Semantics(label: semanticLabel, container: true, child: child);
+  Widget build(BuildContext context) => MergeSemantics(
+    // Merged: a child control's own node would stay unnamed beside the label.
+    child: Semantics(label: semanticLabel, container: true, child: child),
+  );
 }

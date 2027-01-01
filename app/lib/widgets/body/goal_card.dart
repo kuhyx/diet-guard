@@ -212,7 +212,9 @@ class _GoalCardState extends State<GoalCard> {
             semanticLabel: 'That is below the $minTargetKcal kcal floor.',
           ),
         if (tdee != null)
-          Row(
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
             children: [
               Icon(
                 Icons.balance,
@@ -220,9 +222,7 @@ class _GoalCardState extends State<GoalCard> {
                 color: theme.colorScheme.onSurfaceVariant,
                 semanticLabel: 'Maintenance',
               ),
-              const SizedBox(width: AppSpacing.xs),
               MacroFigure(kind: MacroKind.kcal, value: whole(tdee), size: 16),
-              const SizedBox(width: AppSpacing.sm),
               Text(target.bmrName),
             ],
           ),

@@ -70,7 +70,8 @@ void main() {
     final popped = await _open(tester, initial: 10 * 60);
     await tester.drag(
       _wheel('hour'),
-      const Offset(0, -85),
+      // Two numbers of the wheel, 44 px each.
+      const Offset(0, -90),
       kind: PointerDeviceKind.mouse,
     );
     await tester.pumpAndSettle();

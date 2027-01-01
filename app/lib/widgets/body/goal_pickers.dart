@@ -73,32 +73,34 @@ class _OptionButton extends StatelessWidget {
         : selected
         ? scheme.onPrimary
         : scheme.onSurfaceVariant;
-    return Semantics(
-      button: true,
-      enabled: why == null,
-      selected: selected,
-      label: why == null ? option.spoken : '${option.spoken}: $why',
-      child: ChoiceChip(
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        enabled: why == null,
         selected: selected,
-        showCheckmark: false,
-        onSelected: why == null ? (_) => onTap() : null,
-        label: SizedBox(
-          width: 56,
-          child: ExcludeSemantics(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(option.icon, color: tint, size: 28),
-                if (why != null)
-                  Icon(Icons.hourglass_empty, size: 18, color: tint),
-                if (option.caption != null)
-                  Text(
-                    option.caption!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                if (selected) Icon(Icons.check, size: 14, color: tint),
-              ],
+        label: why == null ? option.spoken : '${option.spoken}: $why',
+        child: ChoiceChip(
+          selected: selected,
+          showCheckmark: false,
+          onSelected: why == null ? (_) => onTap() : null,
+          label: SizedBox(
+            width: 56,
+            child: ExcludeSemantics(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(option.icon, color: tint, size: 28),
+                  if (why != null)
+                    Icon(Icons.hourglass_empty, size: 18, color: tint),
+                  if (option.caption != null)
+                    Text(
+                      option.caption!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  if (selected) Icon(Icons.check, size: 14, color: tint),
+                ],
+              ),
             ),
           ),
         ),
