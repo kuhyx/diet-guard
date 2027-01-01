@@ -41,6 +41,17 @@ MCP tool titles in `diet_guard/_mcp.py` and `diet_guard/_mcp_read.py`, and the
 commit text in `diet_guard/_prune_peers.py`: tool metadata and a CLI commit
 message.
 
+The Dart twins keep the same text:
+
+| Where | Text | Why |
+|---|---|---|
+| `packages/diet_guard_pc/lib/src/mcp/meal_server.dart` | `Log` | MCP tool title |
+| `packages/diet_guard_pc/lib/src/sync/device_files.dart` | `diet_guard sync` | commit text |
+| `packages/diet_guard_pc/lib/src/sync/diet_sync.dart` | `diet_guard sync` | commit text |
+| `packages/diet_guard_pc/lib/src/sync/old_devices.dart` | `diet_guard: prune stale device` | commit text |
+| `packages/diet_guard_gate/lib/src/history_tab.dart` | `kcal` | unit by the budget field |
+| `packages/diet_guard_pc/lib/src/workout_sources.dart` | `km` | unit in a workout label |
+
 ## Terminal output (settled: keeps its text)
 
 All `print`/stdout/stderr and `--help` of the Python CLI, `app/bin/` and the
