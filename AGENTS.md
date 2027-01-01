@@ -60,8 +60,8 @@ gate check, the Claude worker and the MCP server are in `packages/diet_guard_pc`
   Installing only into `.venv` caused a 3-day outage (2026-06-19).
 - After a change to the gate: `packages/diet_guard_gate/scripts/verify_nested.sh` (25 s, 16 cases: lock,
   unlock, crash, stop, broken log, hold, on hidden X servers; never on the real screen).
-- After a change to its runner or to Flutter: `packages/diet_guard_gate/scripts/verify_dark_monitors.sh` (15 s, on
-  `:0`, off the screen): no frame may wait for a sleeping monitor (`perf.slow lock.frame`). `--old` shows the fault.
+- After a change to its runner or to Flutter: `packages/diet_guard_gate/scripts/verify_dark_monitors.sh` (15 s, in a
+  headless gamescope, never on `:0`): no frame may wait for a sleeping monitor (`perf.slow lock.frame`). `--old` shows the fault.
 
 Run `install.sh` from a **durable** clone (`~/src/diet-guard`), never a scratch dir.
 

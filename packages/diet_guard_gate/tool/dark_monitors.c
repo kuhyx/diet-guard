@@ -7,6 +7,7 @@
 #include <dlfcn.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <time.h>
 
 enum { kAway = 12000, kTicks = 120, kAsync = 1, kBlinkMs = 500 };
 
@@ -36,6 +37,12 @@ int XSetInputFocus(void* display, unsigned long window, int revert,
   return 1;
 }
 
+static double now_ms(void) {
+  struct timespec now;
+  clock_gettime(CLOCK_MONOTONIC, &now);
+  return now.tv_sec * 1e3 + now.tv_nsec / 1e6;
+}
+
 // The caret of a field does this, but only in a window that has the keys.
 static int blink(void* window) {
   gtk_widget_queue_draw(window);
@@ -48,8 +55,10 @@ void gdk_window_end_draw_frame(void* window, void* context) {
   if (!frames++) {
     g_timeout_add(kBlinkMs, blink, *(void**)gtk_window_list_toplevels());
   }
+  // The buffer swap is in here, and with it the wait for the monitor.
+  double start = now_ms();
   real(window, context);
-  fprintf(stderr, "FRAME\n");
+  fprintf(stderr, "FRAME %.0f ms\n", now_ms() - start);
 }
 
 static Cookie present(const char* name, void* link, uint32_t window,
@@ -81,3 +90,25 @@ static Cookie present(const char* name, void* link, uint32_t window,
 
 WRAP(xcb_present_pixmap)
 WRAP(xcb_present_pixmap_checked)
+
+// The same with explicit sync, which Mesa takes where X has it (Xwayland).
+typedef Cookie (*PresentSynced)(void*, uint32_t, uint32_t, uint32_t, uint32_t,
+                                uint32_t, int16_t, int16_t, uint32_t, uint32_t,
+                                uint32_t, uint64_t, uint64_t, uint32_t,
+                                uint64_t, uint64_t, uint64_t, uint32_t,
+                                const void*);
+Cookie xcb_present_pixmap_synced(
+    void* link, uint32_t window, uint32_t pixmap, uint32_t serial,
+    uint32_t valid, uint32_t update, int16_t x, int16_t y, uint32_t crtc,
+    uint32_t acquire, uint32_t release, uint64_t acquire_at,
+    uint64_t release_at, uint32_t options, uint64_t at, uint64_t divisor,
+    uint64_t remainder, uint32_t count, const void* notifies) {
+  static void* library;
+  if (!library) library = dlopen("libxcb-present.so.0", RTLD_NOW);
+  PresentSynced real = dlsym(library, "xcb_present_pixmap_synced");
+  fprintf(stderr, options & kAsync ? "PRESENT now\n" : "PRESENT at a tick\n");
+  if (!(options & kAsync)) at = 0, divisor = kTicks, remainder = 0;
+  return real(link, window, pixmap, serial, valid, update, x, y, crtc, acquire,
+              release, acquire_at, release_at, options, at, divisor, remainder,
+              count, notifies);
+}
