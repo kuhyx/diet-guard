@@ -27,9 +27,9 @@ show adherence, streaks, a YTD tally and weekly/monthly averages, all derived fr
 - nightly: `scripts/nightly.sh`
 - test-changed: `scripts/test_changed.sh` (maps py and app/ dart changes to their tests, no coverage)
 - lint: n/a: dropped (kuhy, 2026-11-27)
-- coverage: n/a: dropped (kuhy, 2026-11-27)
+- coverage: `.venv/bin/python -m pytest -n auto -p no:sugar -q --cov --cov-branch --cov-report=lcov:coverage.lcov`
 - deploy: `bash scripts/deploy.sh` (pull ~/src/diet-guard, system-Python install, desktop app; health-checked)
-- coverage-gaps: n/a: dropped (kuhy, 2026-11-27)
+- coverage-gaps: `coverage-gaps coverage.lcov`
 
 ## Scheduling
 
