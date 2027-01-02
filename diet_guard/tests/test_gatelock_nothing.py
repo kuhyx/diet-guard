@@ -47,3 +47,12 @@ def test_the_third_nothing_in_a_row_is_asked_about(gate: MealGate) -> None:
     gate._nothing.pick("unsure")
     assert _sources() == ["manual", "manual", "unsure"]
     assert gate._pending == [720]
+
+
+def test_asking_again_reuses_the_same_question(gate: MealGate) -> None:
+    for _ in range(3):
+        _enter(gate, "nothing")
+    first = gate._nothing
+    _enter(gate, "nothing")
+    assert gate._nothing is first
+    assert _sources() == ["manual", "manual"]

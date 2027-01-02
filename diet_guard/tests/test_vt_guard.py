@@ -236,3 +236,21 @@ def test_install_reopens_the_guard_for_the_next_lock(
     _join_worker()
 
     assert mock_subprocess_run.call_args.args[0] == _DISABLE
+
+
+def test_a_reassert_with_no_thread_raises_and_frees_the_slot(
+    monkeypatch: pytest.MonkeyPatch, mock_subprocess_run: MagicMock
+) -> None:
+    """A thread that cannot start is reported, and the next tick may retry."""
+
+    def refuse(_self: threading.Thread) -> None:
+        msg = "can't start new thread"
+        raise RuntimeError(msg)
+
+    monkeypatch.setattr(threading.Thread, "start", refuse)
+
+    with pytest.raises(RuntimeError, match="new thread"):
+        _vt_guard.reassert_in_background()
+
+    mock_subprocess_run.assert_not_called()
+    assert not _vt_guard._IN_FLIGHT.locked()

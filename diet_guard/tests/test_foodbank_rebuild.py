@@ -47,6 +47,22 @@ class TestRebuildFoodBank:
         assert lookup_food("toast") is not None
         assert bank["toast"]["count"] == 1
 
+    def test_skips_a_component_without_a_name(self) -> None:
+        log = {
+            "2026-06-22": [
+                {
+                    "id": "a",
+                    "time": "2026-06-22T08:00:00+02:00",
+                    "desc": "plate",
+                    "kcal": 150.0,
+                    "source": "manual",
+                    "components": [{"kcal": 150.0}],
+                },
+            ],
+        }
+        bank = _foodbank_rebuild.rebuild_food_bank(log)
+        assert list(bank) == ["plate"]
+
     def test_skips_tombstoned_entries(self) -> None:
         log = {
             "2026-06-22": [
