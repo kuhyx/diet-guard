@@ -6,12 +6,12 @@ codespell==2.4.3
 coverage==7.18.1
 crdt-sync @ git+https://github.com/kuhyx/utils@crdt-sync-v0.11.1#subdirectory=crdt-sync
 defusedxml==0.7.1
-freedays @ git+https://github.com/kuhyx/utils@freedays-v0.4.17#subdirectory=freedays
-gatelock[randr] @ git+https://github.com/kuhyx/utils@gatelock-v0.18.15#subdirectory=gatelock
+freedays @ git+https://github.com/kuhyx/utils@freedays-v0.4.18#subdirectory=freedays
+gatelock[randr] @ git+https://github.com/kuhyx/utils@gatelock-v0.18.17#subdirectory=gatelock
 holds @ git+https://github.com/kuhyx/utils@holds-v0.1.0#subdirectory=holds
 httpx==0.29.0
 hypothesis==6.179.0
-kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.4.27#subdirectory=kuhy_credit
+kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.4.28#subdirectory=kuhy_credit
 mcp==2.4.1
 mypy==2.5.0
 pre-commit==4.7.0
@@ -26,4 +26,4 @@ pytest-xvfb==3.1.1
 requests==2.34.2
 rtdb-relay @ git+https://github.com/kuhyx/utils@rtdb-relay-v0.3.6#subdirectory=rtdb_relay
 ruff==0.17.8
-sickdays @ git+https://github.com/kuhyx/utils@sickdays-v0.5.23#subdirectory=sickdays
+sickdays @ git+https://github.com/kuhyx/utils@sickdays-v0.5.24#subdirectory=sickdays

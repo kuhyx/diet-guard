@@ -102,11 +102,11 @@ packages:
     dependency: "direct main"
     description:
       path: design_system
-      ref: "design_system-v0.15.0"
-      resolved-ref: "4059072b1e42818f10a228f786f7856f24204d5f"
+      ref: "design_system-v0.16.0"
+      resolved-ref: a0957c1b4b35a064bcbe8335c196680d672e603a
       url: "https://github.com/kuhyx/utils"
     source: git
-    version: "0.15.0"
+    version: "0.16.0"
   diet_guard:
     dependency: "direct main"
     description:
@@ -195,20 +195,20 @@ packages:
     dependency: transitive
     description:
       path: gatelock_dart
-      ref: "gatelock_dart-v0.1.9"
-      resolved-ref: "6767119c457e17a3b69eb964c485d9ffdc32dac0"
+      ref: "gatelock_dart-v0.1.10"
+      resolved-ref: ce9970e872e804fa704335d7429b62cd57e0490c
       url: "https://github.com/kuhyx/utils.git"
     source: git
-    version: "0.1.9"
+    version: "0.1.10"
   gatelock_window:
     dependency: "direct main"
     description:
       path: gatelock_window
-      ref: "gatelock_window-v0.1.20"
-      resolved-ref: "82274cdb9d4bbc7336de111e05f948e19bbb955c"
+      ref: "gatelock_window-v0.1.23"
+      resolved-ref: "268b56bac332e89f79e2bebe7be613a46957b88b"
       url: "https://github.com/kuhyx/utils.git"
     source: git
-    version: "0.1.20"
+    version: "0.1.23"
   holds:
     dependency: transitive
     description:
@@ -254,11 +254,11 @@ packages:
     dependency: "direct main"
     description:
       path: "kuhy_credit/flutter"
-      ref: "kuhy-credit-v0.4.27"
-      resolved-ref: "4059072b1e42818f10a228f786f7856f24204d5f"
+      ref: "kuhy-credit-v0.4.28"
+      resolved-ref: a0957c1b4b35a064bcbe8335c196680d672e603a
       url: "https://github.com/kuhyx/utils"
     source: git
-    version: "0.4.27"
+    version: "0.4.28"
   kuhy_credit_dart:
     dependency: transitive
     description:
@@ -377,11 +377,11 @@ packages:
     dependency: transitive
     description:
       path: rtdb_relay_dart
-      ref: "rtdb_relay_dart-v0.2.1"
-      resolved-ref: "92923ac239c4463afc8de8fced67f46a6ef29321"
+      ref: "rtdb_relay_dart-v0.2.3"
+      resolved-ref: fa2223f4455bc4caf5d71b1b615f5dd3ffa09a16
       url: "https://github.com/kuhyx/utils.git"
     source: git
-    version: "0.2.1"
+    version: "0.2.3"
   sickdays:
     dependency: transitive
     description:

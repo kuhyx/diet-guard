@@ -29,7 +29,7 @@ dependencies:
     git:
       url: https://github.com/kuhyx/utils.git
       path: gatelock_dart
-      ref: gatelock_dart-v0.1.9
+      ref: gatelock_dart-v0.1.10
   holds:
     git:
       url: https://github.com/kuhyx/utils.git
@@ -45,7 +45,7 @@ dependencies:
     git:
       url: https://github.com/kuhyx/utils.git
       path: rtdb_relay_dart
-      ref: rtdb_relay_dart-v0.2.1
+      ref: rtdb_relay_dart-v0.2.3
   sickdays:
     git:
       url: https://github.com/kuhyx/utils.git

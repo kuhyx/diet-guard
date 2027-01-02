@@ -92,7 +92,7 @@ void main() {
           ),
         ),
       );
-      expect(cellOfDay(tester, '15').tone, AppPillTone.success);
+      expect(cellOfDay(tester, '15').tone, AppTone.success);
     });
 
     testWidgets('colors a yellow day', (tester) async {
@@ -107,7 +107,7 @@ void main() {
           ),
         ),
       );
-      expect(cellOfDay(tester, '15').tone, AppPillTone.warning);
+      expect(cellOfDay(tester, '15').tone, AppTone.warning);
     });
 
     testWidgets('colors a red day', (tester) async {
@@ -122,7 +122,7 @@ void main() {
           ),
         ),
       );
-      expect(cellOfDay(tester, '15').tone, AppPillTone.danger);
+      expect(cellOfDay(tester, '15').tone, AppTone.danger);
     });
 
     testWidgets(
@@ -139,7 +139,7 @@ void main() {
             ),
           ),
         );
-        expect(cellOfDay(tester, '15').tone, AppPillTone.neutral);
+        expect(cellOfDay(tester, '15').tone, AppTone.neutral);
         expect(cellOfDay(tester, '15').muted, isFalse);
       },
     );
@@ -159,7 +159,7 @@ void main() {
           ),
         );
         // Day 25 is after the reference "today" of June 10.
-        expect(cellOfDay(tester, '25').tone, AppPillTone.neutral);
+        expect(cellOfDay(tester, '25').tone, AppTone.neutral);
         expect(cellOfDay(tester, '25').muted, isTrue);
       },
     );
@@ -178,7 +178,7 @@ void main() {
           ),
         ),
       );
-      expect(cellOfDay(tester, '20').tone, AppPillTone.danger);
+      expect(cellOfDay(tester, '20').tone, AppTone.danger);
     });
 
     testWidgets('renders a month starting on Sunday correctly', (tester) async {

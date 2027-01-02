@@ -32,12 +32,12 @@ enum CueKind {
   /// Default glyph for this kind.
   final IconData icon;
 
-  /// The shared pill's tone for this kind.
-  AppPillTone get tone => switch (this) {
-    CueKind.ok => AppPillTone.success,
-    CueKind.info => AppPillTone.neutral,
-    CueKind.warn => AppPillTone.warning,
-    CueKind.error => AppPillTone.danger,
+  /// The tone for this kind.
+  AppTone get tone => switch (this) {
+    CueKind.ok => AppTone.success,
+    CueKind.info => AppTone.neutral,
+    CueKind.warn => AppTone.warning,
+    CueKind.error => AppTone.danger,
   };
 
   /// Tint for this kind from the active theme.
@@ -129,10 +129,20 @@ class _StatusCueState extends State<StatusCue>
             offset: Offset(math.sin(_shake.value * 6 * math.pi) * 8, 0),
             child: child,
           ),
-          child: AppPill(
-            widget.count == null ? '' : '${widget.count}',
-            icon: widget.icon ?? widget.kind.icon,
-            tone: widget.kind.tone,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSpacing.xs,
+            children: [
+              Icon(
+                widget.icon ?? widget.kind.icon,
+                size: 16,
+                color: widget.kind.tone.iconColor(
+                  Theme.of(context).colorScheme,
+                ),
+              ),
+              if (widget.count case final count?)
+                Flexible(child: Text('$count')),
+            ],
           ),
         ),
       ),

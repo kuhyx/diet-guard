@@ -61,11 +61,11 @@ class DayStatusCalendar extends StatelessWidget {
     return statusByDate[_dateKey(year, m, day)] ?? DayStatus.notLogged;
   }
 
-  AppPillTone _tone(DayStatus? status) => switch (status) {
-    null || DayStatus.notLogged => AppPillTone.neutral,
-    DayStatus.red => AppPillTone.danger,
-    DayStatus.yellow => AppPillTone.warning,
-    DayStatus.green => AppPillTone.success,
+  AppTone _tone(DayStatus? status) => switch (status) {
+    null || DayStatus.notLogged => AppTone.neutral,
+    DayStatus.red => AppTone.danger,
+    DayStatus.yellow => AppTone.warning,
+    DayStatus.green => AppTone.success,
   };
 
   @override

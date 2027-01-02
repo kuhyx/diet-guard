@@ -56,10 +56,10 @@ class HistoryTab extends StatelessWidget {
 
   Widget _cell(MonthCell cell) {
     final tone = switch (cell.status) {
-      null || .notLogged => AppPillTone.neutral,
-      .green => AppPillTone.success,
-      .yellow => AppPillTone.warning,
-      .red => AppPillTone.danger,
+      null || .notLogged => AppTone.neutral,
+      .green => AppTone.success,
+      .yellow => AppTone.warning,
+      .red => AppTone.danger,
     };
     final day = cell.day;
     return Container(

@@ -175,11 +175,11 @@ packages:
     dependency: "direct main"
     description:
       path: gatelock_dart
-      ref: "gatelock_dart-v0.1.9"
-      resolved-ref: "6767119c457e17a3b69eb964c485d9ffdc32dac0"
+      ref: "gatelock_dart-v0.1.10"
+      resolved-ref: ce9970e872e804fa704335d7429b62cd57e0490c
       url: "https://github.com/kuhyx/utils.git"
     source: git
-    version: "0.1.9"
+    version: "0.1.10"
   glob:
     dependency: transitive
     description:
@@ -331,11 +331,11 @@ packages:
     dependency: "direct main"
     description:
       path: rtdb_relay_dart
-      ref: "rtdb_relay_dart-v0.2.1"
-      resolved-ref: "92923ac239c4463afc8de8fced67f46a6ef29321"
+      ref: "rtdb_relay_dart-v0.2.3"
+      resolved-ref: fa2223f4455bc4caf5d71b1b615f5dd3ffa09a16
       url: "https://github.com/kuhyx/utils.git"
     source: git
-    version: "0.2.1"
+    version: "0.2.3"
   shelf:
     dependency: transitive
     description:
