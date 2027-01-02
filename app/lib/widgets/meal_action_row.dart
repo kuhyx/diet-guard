@@ -110,7 +110,6 @@ class MealActionRow extends StatelessWidget {
         ],
         Expanded(
           child: FilledButton(
-            style: AppButton.filled(AppButtonTone.success),
             onPressed: canLog ? onLog : null,
             child: const Icon(Icons.check_circle, semanticLabel: 'Log meal'),
           ),
