@@ -112,7 +112,10 @@ def _build_right(col: tk.Misc, vars_: BodyVars, cb: BodyCallbacks) -> None:
     label(line, f"{g.AVERAGE} kcal")
     entry(line, vars_.plan.target, 6)
     # Seven day boxes under dots, the weekend pair larger (no day names).
-    for dot, var in zip(g.WEEKDAY_DOTS, vars_.plan.days, strict=True):
+    for day, (dot, var) in enumerate(zip(g.WEEKDAY_DOTS, vars_.plan.days, strict=True)):
+        # Four days a line: one line of seven fields is wider than the screen.
+        if day % 4 == 0:
+            line = row(col)
         label(line, dot)
         entry(line, var, 5)
     button(line, g.OK, cb.recalc)

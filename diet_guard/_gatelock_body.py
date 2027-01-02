@@ -147,8 +147,8 @@ class BodyTab(BodyLogActions):
         target = None if view.numbers is None else view.numbers.target
         self.vars.goal.answer.set(answer_text(target, self._goal))
         acc = None if view.outlook is None else view.outlook.accuracy
-        state = "normal" if acc is not None and acc.calibrated_ok else "disabled"
-        self._activity_menu["menu"].entryconfigure(_CALIBRATED_INDEX, state=state)
+        calibrated = acc is not None and acc.calibrated_ok
+        self._activity_menu.enable(_CALIBRATED_INDEX, enabled=calibrated)
         texts = {
             "summary": profile_glyphs(view, today),
             "table": target_glyphs(view),

@@ -28,12 +28,12 @@ from diet_guard._body_energy import (
 from diet_guard._gatelock_body_glyphs import ACTIVITY
 from diet_guard._gatelock_body_parts import (
     TOGGLE,
+    Cycle,
     block,
     button,
     entry,
     font,
     label,
-    menu,
     row,
 )
 from diet_guard._gatelock_body_projection import TARGET
@@ -71,23 +71,25 @@ def _extras(parent: tk.Misc, vars_: BodyVars, cb: BodyCallbacks) -> None:
     entry(line, goal.at_kg, 6)
     label(line, "kg")
     button(line, g.OK, cb.goal_changed)
+    # A second line: with 44 px fields one line is wider than the screen.
+    line = row(parent)
     label(line, TARGET, SUBTITLE)
     entry(line, goal.target, 6)
     label(line, "kg")
     button(line, g.SAVE, cb.save_target)
 
 
-def build_goal(parent: tk.Misc, vars_: BodyVars, cb: BodyCallbacks) -> tk.OptionMenu:
+def build_goal(parent: tk.Misc, vars_: BodyVars, cb: BodyCallbacks) -> Cycle:
     """Build both goal rows and the maintenance block; return the activity menu."""
     goal = vars_.goal
     line = row(parent)
-    menu(line, goal.direction, [g.DIRECTION[d] for d in DIRECTIONS], cb)
+    Cycle(line, goal.direction, [g.DIRECTION[d] for d in DIRECTIONS], cb)
     entry(line, goal.amount, 5, SUBTITLE)
-    menu(line, goal.amount, [f"{a:g}" for a in PRESET_AMOUNTS], cb)
-    menu(line, goal.weight_unit, list(WEIGHT_UNITS), cb)
+    Cycle(line, goal.amount, [f"{a:g}" for a in PRESET_AMOUNTS], cb)
+    Cycle(line, goal.weight_unit, list(WEIGHT_UNITS), cb)
     label(line, "/", SUBTITLE)
-    menu(line, goal.time_unit, [g.SPAN[t] for t in TIME_UNITS], cb)
-    activity = menu(line, goal.activity, [ACTIVITY[k] for k in ACTIVITY_CHOICES], cb)
+    Cycle(line, goal.time_unit, [g.SPAN[t] for t in TIME_UNITS], cb)
+    activity = Cycle(line, goal.activity, [ACTIVITY[k] for k in ACTIVITY_CHOICES], cb)
     tk.Label(
         line, textvariable=goal.answer, font=(*font(TITLE), "bold"), bg=BG, fg=_ACCENT
     ).pack(side="left", padx=(MD, 0))

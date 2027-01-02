@@ -29,18 +29,24 @@ if TYPE_CHECKING:
 __all__ = [
     "MONO",
     "TOGGLE",
+    "Cycle",
     "block",
     "button",
     "entry",
     "font",
     "label",
-    "menu",
     "row",
 ]
 
 MONO = ("Courier", LABEL)
 _SECONDARY = ButtonStyle(variant="secondary", bold=False)
-TOGGLE = {"bg": BG, "fg": FG, "selectcolor": _FIELD_BG, "activebackground": BG}
+TOGGLE = {
+    "bg": BG,
+    "fg": FG,
+    "selectcolor": _FIELD_BG,
+    "activebackground": BG,
+    "activeforeground": FG,
+}
 
 
 def font(size: int = LABEL) -> tuple[str, int]:
@@ -89,11 +95,43 @@ def button(parent: tk.Misc, text: str, command: Callable[[], None]) -> None:
     )
 
 
-def menu(
-    parent: tk.Misc, var: tk.StringVar, values: list[str], cb: BodyCallbacks
-) -> tk.OptionMenu:
-    """A drop-down that re-answers the goal whenever a value is picked."""
-    widget = tk.OptionMenu(parent, var, *values, command=lambda _v: cb.goal_changed())
-    widget.config(font=font(SUBTITLE), bg=_FIELD_BG, fg=_ACCENT, highlightthickness=0)
-    widget.pack(side="left", padx=(0, XS))
-    return widget
+class Cycle:
+    """A button that holds one choice and takes the next one on each press.
+
+    Not a ``tk.OptionMenu``: that one is no tab stop, its entries are 20 px
+    high, and its posted menu steals the grab of the lock.
+    """
+
+    def __init__(
+        self,
+        parent: tk.Misc,
+        var: tk.StringVar,
+        values: list[str],
+        cb: BodyCallbacks,
+    ) -> None:
+        """Pack the button, which shows ``var``, to the left."""
+        self.values = values
+        self.disabled: set[str] = set()
+        self._var = var
+        self._changed = cb.goal_changed
+        self.button = make_button(parent, _COLORS, "", self.advance, _SECONDARY)
+        self.button.config(textvariable=var)
+        self.button.pack(side="left", padx=(0, XS))
+
+    def advance(self) -> None:
+        """Take the next choice that is not disabled."""
+        now = self._var.get()
+        start = self.values.index(now) if now in self.values else -1
+        for step in range(1, len(self.values) + 1):
+            value = self.values[(start + step) % len(self.values)]
+            if value not in self.disabled:
+                self._var.set(value)
+                self._changed()
+                return
+
+    def enable(self, index: int, *, enabled: bool) -> None:
+        """Offer or withhold the choice at ``index``."""
+        if enabled:
+            self.disabled.discard(self.values[index])
+        else:
+            self.disabled.add(self.values[index])

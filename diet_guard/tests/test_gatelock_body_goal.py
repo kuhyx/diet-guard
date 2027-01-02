@@ -26,7 +26,7 @@ from diet_guard.tests._tk_fakes import FakeNotebook
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from diet_guard.tests._tk_fakes import FakeCanvas, FakeOptionMenu
+    from diet_guard.tests._tk_fakes import FakeCanvas
 
 
 def _trending(days: int = 60) -> None:
@@ -57,9 +57,8 @@ def tab() -> Iterator[BodyTab]:
 
 
 def _calibrated_state(tab: BodyTab) -> object:
-    # The fake_tk patch puts a FakeOptionMenu where the type says tk.OptionMenu.
-    menu = cast("FakeOptionMenu", tab._activity_menu)
-    return menu["menu"].states[8]
+    menu = tab._activity_menu
+    return "disabled" if menu.values[8] in menu.disabled else "normal"
 
 
 class TestAnswer:

@@ -20,6 +20,8 @@ from diet_guard._week_plan import WEEKDAYS
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from diet_guard._gatelock_body_parts import Cycle
+
 __all__ = [
     "BLOCKS",
     "BodyCallbacks",
@@ -133,4 +135,4 @@ class BodyWidgets:
 
     frame: tk.Frame
     canvas: tk.Canvas
-    activity_menu: tk.OptionMenu
+    activity_menu: Cycle

@@ -17,6 +17,7 @@ from __future__ import annotations
 from tkinter import ttk
 from typing import TYPE_CHECKING
 
+from diet_guard._gatelock_access import hold_access
 from diet_guard._gatelock_calendar_types import (
     _ACCENT,
     _COLORS,
@@ -31,7 +32,7 @@ from diet_guard._gatelock_calendar_types import (
     make_calendar_vars,
 )
 from diet_guard._gatelock_calendar_widgets import build_calendar_frame
-from diet_guard._gatelock_spacing import MD, SM
+from diet_guard._gatelock_spacing import MD
 from diet_guard._gatelock_ui import BG, FG
 
 if TYPE_CHECKING:
@@ -65,6 +66,8 @@ def _style_notebook(root: tk.Misc) -> None:
     built-in ``default``/``alt`` themes on some platforms ignore custom tab
     colors.
     """
+    hold_access(root)
+    ring = _COLORS.palette.focus_ring
     style = ttk.Style(root)
     style.theme_use("clam")
     style.configure("TNotebook", background=BG, borderwidth=0)
@@ -72,13 +75,16 @@ def _style_notebook(root: tk.Misc) -> None:
         "TNotebook.Tab",
         background=_FIELD_BG,
         foreground=FG,
-        padding=(MD, SM),
+        padding=(MD, MD),
         borderwidth=0,
+        focuscolor=ring,
     )
     style.map(
         "TNotebook.Tab",
         background=[("selected", _ACCENT)],
         foreground=[("selected", _COLORS.palette.on_fill)],
+        # The selected tab is filled with the ring's colour: a dark ring on it.
+        focuscolor=[("selected", _COLORS.palette.on_fill)],
     )
     # The meal-schedule row's HH:MM spinboxes.  Locked they are ``disabled``,
     # which clam greys out; mapping the disabled state back to the field
@@ -91,10 +97,13 @@ def _style_notebook(root: tk.Misc) -> None:
         foreground=FG,
         arrowcolor=FG,
         insertcolor=FG,
+        padding=(0, MD),
     )
     style.map(
         "TSpinbox",
         fieldbackground=[("disabled", _FIELD_BG), ("readonly", _FIELD_BG)],
         foreground=[("disabled", FG)],
         arrowcolor=[("disabled", _COLORS.palette.muted)],
+        bordercolor=[("focus", ring)],
+        lightcolor=[("focus", ring)],
     )
