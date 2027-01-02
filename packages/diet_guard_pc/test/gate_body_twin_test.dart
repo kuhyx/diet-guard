@@ -30,8 +30,8 @@ class Canvas:
 
 class Menu:
     state = None
-    def __getitem__(self, _key): return self
-    def entryconfigure(self, _index, state): self.state = state
+    def enable(self, _index, *, enabled):
+        self.state = 'normal' if enabled else 'disabled'
 
 def fields(v):
     return {'birth': v.profile.birth, 'height': v.profile.height,

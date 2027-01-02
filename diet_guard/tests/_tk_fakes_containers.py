@@ -47,6 +47,9 @@ class FakeWidget:
     def destroy(self) -> None:
         self.packed = False
 
+    def option_add(self, *args: object) -> None:
+        """Defaults of Tk are not modelled."""
+
     def focus_set(self) -> None:
         """Focus is not modelled."""
 
