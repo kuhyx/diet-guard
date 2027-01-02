@@ -125,6 +125,7 @@ class DietGuardApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      builder: ClearFocus.builder,
       title: 'Diet Guard',
       theme: buildLightTheme(),
       darkTheme: buildDarkTheme(),
